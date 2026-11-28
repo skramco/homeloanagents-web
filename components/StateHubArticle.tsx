@@ -71,6 +71,7 @@ export function StateHubArticle({ hub }: { hub: StateHub }) {
         </section>
       ))}
       <FaqSection
+        plain
         title={hub.faqTitle}
         items={hub.faqs.map((faq) => ({
           q: faq.q,
