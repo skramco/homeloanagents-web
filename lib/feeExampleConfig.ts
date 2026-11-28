@@ -1,6 +1,9 @@
 /**
- * Daily fee-example figures. Dollar copy renders only when confirmedDate
- * equals today in America/Los_Angeles. Edit this file to update the day or the figures.
+ * Daily fee-example figures. Dollar copy renders when confirmedDate equals
+ * today in America/Los_Angeles, or when today in that zone is Saturday or
+ * Sunday and confirmedDate is the immediately preceding Friday. Weekday is
+ * taken from the Pacific date key, not the local clock. Edit this file to
+ * update the day or the figures.
  * APRs and payments: Sentinel 1:54 PM PT, Nov 27, 2026 (real Vesta fees).
  */
 export const feeExampleConfig = {
@@ -90,8 +93,34 @@ export function pacificDateKey(now = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
+function weekdayFromPacificDateKey(dateKey: string): number {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+}
+
+function addDaysToDateKey(dateKey: string, days: number): string {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const shifted = new Date(Date.UTC(year, month - 1, day + days));
+  const y = String(shifted.getUTCFullYear());
+  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(shifted.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function isFeeCopyConfirmed(now = new Date()): boolean {
-  return pacificDateKey(now) === feeExampleConfig.confirmedDate;
+  const today = pacificDateKey(now);
+  if (today === feeExampleConfig.confirmedDate) {
+    return true;
+  }
+
+  const weekday = weekdayFromPacificDateKey(today);
+  if (weekday === 6) {
+    return addDaysToDateKey(today, -1) === feeExampleConfig.confirmedDate;
+  }
+  if (weekday === 0) {
+    return addDaysToDateKey(today, -2) === feeExampleConfig.confirmedDate;
+  }
+  return false;
 }
 
 export function formatFeeDollars(amount: number): string {
