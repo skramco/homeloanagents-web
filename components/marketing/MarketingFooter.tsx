@@ -74,6 +74,9 @@ export function MarketingFooter() {
                 <Link href="/licensing">About &amp; licensing</Link>
               </li>
               <li>
+                <Link href="/mortgage">State guides</Link>
+              </li>
+              <li>
                 <Link href="/contact">Contact</Link>
               </li>
             </ul>

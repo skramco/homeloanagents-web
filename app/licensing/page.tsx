@@ -99,6 +99,16 @@ export default function LicensingPage() {
                 {text}
               </blockquote>
             ))}
+            {state.id === "california" ? (
+              <p>
+                <Link href="/mortgage/california">California home loans guide</Link>
+              </p>
+            ) : null}
+            {state.id === "texas" ? (
+              <p>
+                <Link href="/mortgage/texas">Texas home loans guide</Link>
+              </p>
+            ) : null}
           </article>
         ))}
       </section>

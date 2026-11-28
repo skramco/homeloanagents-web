@@ -6,7 +6,7 @@ type HeroImage = { src: string; alt: string };
 
 type ContentPageProps = {
   title: string;
-  lead?: string;
+  lead?: ReactNode;
   children: ReactNode;
   cta?: { href: string; label: string };
   heroImage?: HeroImage;

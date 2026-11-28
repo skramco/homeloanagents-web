@@ -1,4 +1,6 @@
-type FaqItem = { q: string; a: string };
+import type { ReactNode } from "react";
+
+type FaqItem = { q: string; a: ReactNode };
 
 type FaqSectionProps = {
   title?: string;

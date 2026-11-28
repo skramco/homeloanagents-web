@@ -6,6 +6,7 @@ import { TAGLINE } from "@/lib/constants";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://homeloanagents.com"),
   title: {
     default: "HomeLoanAgents",
     template: "%s · HomeLoanAgents",
