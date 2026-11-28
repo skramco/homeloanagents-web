@@ -66,9 +66,9 @@ const phone: RichPart = { kind: "phone" };
 const loanLimitLinks: RichBlock = {
   kind: "ul",
   items: [
-    [text("2026 announcement: "), external(FHFA_2026)],
-    [text("2027 announcement: "), external(FHFA_2027)],
-    [text("County lists, map, and CLL page: "), external(FHFA_COUNTY), text(" and "), external(FHFA_CLL)],
+    [external(FHFA_2026, "2026 announcement")],
+    [external(FHFA_2027, "2027 announcement")],
+    [external(FHFA_COUNTY, "County lists and map"), text(" and "), external(FHFA_CLL, "CLL page")],
   ],
 };
 
@@ -187,21 +187,25 @@ const stateHubs: StateHub[] = [
             kind: "ul",
             items: [
               [
-                text("CalHFA homebuyer loan programs (program index): "),
-                external("https://www.calhfa.ca.gov/homebuyer/programs/index.htm"),
+                external(
+                  "https://www.calhfa.ca.gov/homebuyer/programs/index.htm",
+                  "CalHFA homebuyer loan programs (program index)",
+                ),
               ],
               [
-                text("MyHome Assistance Program: "),
-                external("https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm"),
+                external(
+                  "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm",
+                  "MyHome Assistance Program",
+                ),
               ],
-              [text("California Dream For All: "), external("https://www.calhfa.ca.gov/dream/")],
+              [external("https://www.calhfa.ca.gov/dream/", "California Dream For All")],
             ],
           },
           {
             kind: "p",
             parts: [
-              text("CalHFA also explains borrower eligibility, including its first-time homebuyer definition: "),
-              external("https://www.calhfa.ca.gov/homebuyer/borrower.htm"),
+              text("CalHFA also explains borrower eligibility, including its "),
+              external("https://www.calhfa.ca.gov/homebuyer/borrower.htm", "first-time homebuyer definition"),
               text(". Local city, county, and nonprofit programs may also exist; this page does not list every one."),
             ],
           },
@@ -230,8 +234,8 @@ const stateHubs: StateHub[] = [
           {
             kind: "p",
             parts: [
-              text("FHA limits are set by HUD and also vary by county. Use HUD's official lookup: "),
-              external(HUD_LOOKUP),
+              text("FHA limits are set by HUD and also vary by county. Use "),
+              external(HUD_LOOKUP, "HUD's official lookup"),
               text(
                 ". A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
               ),
@@ -246,9 +250,12 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "California purchases typically close through an escrow holder, often a licensed escrow company or a title company offering escrow services, rather than a required attorney closing. The California Department of Real Estate publishes a consumer pamphlet on the escrow process (RE 23): ",
+                "California purchases typically close through an escrow holder, often a licensed escrow company or a title company offering escrow services, rather than a required attorney closing. The California Department of Real Estate publishes a ",
               ),
-              external("https://www.dre.ca.gov/files/pdf/re23.pdf"),
+              external(
+                "https://www.dre.ca.gov/files/pdf/re23.pdf",
+                "consumer pamphlet on the escrow process (RE 23)",
+              ),
               text(
                 ". Who pays which closing charge is set by the purchase contract and local custom, and it can vary by county.",
               ),
@@ -258,10 +265,11 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "California counties may impose a documentary transfer tax when a deed is recorded. Some cities add their own transfer tax. The statutory framework is in Revenue and Taxation Code section 11911: ",
+                "California counties may impose a documentary transfer tax when a deed is recorded. Some cities add their own transfer tax. The statutory framework is in ",
               ),
               external(
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911",
+                "Revenue and Taxation Code section 11911",
               ),
               text(
                 ". This page does not quote a tax amount. Your escrow officer or the county recorder can confirm what applies to a specific property.",
@@ -412,7 +420,7 @@ const stateHubs: StateHub[] = [
               text(" and individual "),
               external(NMLS_INDIVIDUAL, "NMLS #1192984"),
               text(", or visit "),
-              external("https://www.sml.texas.gov/"),
+              external("https://www.sml.texas.gov/", "the Department of Savings and Mortgage Lending"),
               text("."),
             ],
           },
@@ -466,8 +474,7 @@ const stateHubs: StateHub[] = [
           {
             kind: "p",
             parts: [
-              text("Official TDHCA program page: "),
-              external("https://welcomehome.tdhca.texas.gov/programs"),
+              external("https://welcomehome.tdhca.texas.gov/programs", "Official TDHCA program page"),
             ],
           },
           {
@@ -493,8 +500,10 @@ const stateHubs: StateHub[] = [
           {
             kind: "p",
             parts: [
-              text("Official TSAHC page: "),
-              external("https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/"),
+              external(
+                "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
+                "Official TSAHC page",
+              ),
             ],
           },
           {
@@ -530,8 +539,8 @@ const stateHubs: StateHub[] = [
           {
             kind: "p",
             parts: [
-              text("FHA limits are set by HUD and also vary by county. Use HUD's official lookup: "),
-              external(HUD_LOOKUP),
+              text("FHA limits are set by HUD and also vary by county. Use "),
+              external(HUD_LOOKUP, "HUD's official lookup"),
               text(
                 ". A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
               ),
@@ -546,9 +555,9 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "Texas does not have a state real estate transfer tax on a transaction that conveys fee simple title to real property. After January 1, 2016, the Texas Constitution bars new laws that impose that kind of transfer tax (Article VIII, Section 29): ",
+                "Texas does not have a state real estate transfer tax on a transaction that conveys fee simple title to real property. After January 1, 2016, the Texas Constitution bars new laws that impose that kind of transfer tax (",
               ),
-              external("https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm"),
+              external("https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm", "Article VIII, Section 29"),
               text("."),
             ],
           },
@@ -556,11 +565,14 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "Title insurance is not required by Texas law, but a lender often requires a loan title policy. The Texas Department of Insurance promulgates the basic title insurance premium, so the basic premium is the same at title companies that use that schedule. TDI publishes the current promulgated basic premiums (effective March 1, 2026): ",
+                "Title insurance is not required by Texas law, but a lender often requires a loan title policy. The Texas Department of Insurance promulgates the basic title insurance premium, so the basic premium is the same at title companies that use that schedule. TDI publishes the ",
               ),
-              external("https://www.tdi.texas.gov/title/titlerates2026.html"),
-              text(". This page does not quote a premium. See also TDI's title FAQs: "),
-              external("https://tdi.texas.gov/title/titlefaqs.html"),
+              external(
+                "https://www.tdi.texas.gov/title/titlerates2026.html",
+                "current promulgated basic premiums (effective March 1, 2026)",
+              ),
+              text(". This page does not quote a premium. See also "),
+              external("https://tdi.texas.gov/title/titlefaqs.html", "TDI's title FAQs"),
               text("."),
             ],
           },
@@ -576,10 +588,13 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "If you are considering a Texas home-equity loan, often a cash-out refinance secured by a homestead, Article XVI, Section 50(a)(6) of the Texas Constitution sets special rules that do not apply to an ordinary purchase-money mortgage. Review the official statute (",
+                "If you are considering a Texas home-equity loan, often a cash-out refinance secured by a homestead, Article XVI, Section 50(a)(6) of the Texas Constitution sets special rules that do not apply to an ordinary purchase-money mortgage. Review ",
               ),
-              external("https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CN&Value=16.50"),
-              text(") and talk with a licensed loan officer before you rely on a summary."),
+              external(
+                "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CN&Value=16.50",
+                "the official statute",
+              ),
+              text(" and talk with a licensed loan officer before you rely on a summary."),
             ],
           },
         ],

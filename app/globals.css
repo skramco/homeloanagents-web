@@ -126,11 +126,40 @@ a.skip-link:focus {
 .content-page-inner {
   max-width: var(--max-text);
   margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--ink-700);
+}
+
+.content-page-inner h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
+  margin: 48px 0 14px;
+}
+
+.content-page-inner h2:first-child {
+  margin-top: 0;
+}
+
+.content-page-inner p {
+  margin: 0 0 18px;
+}
+
+.content-page-inner ul,
+.content-page-inner ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.content-page-inner li {
+  margin-bottom: 8px;
 }
 
 .content-page-lead {
-  font-size: var(--fs-lead);
-  color: var(--text-muted);
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--ink-700);
+  margin: 0 0 18px;
 }
 
 .compliance-note {
