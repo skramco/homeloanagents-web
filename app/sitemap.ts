@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
+import { getLiveStateHubs, MORTGAGE_INDEX_PATH } from "@/lib/stateHubs";
 
 const baseUrl = "https://homeloanagents.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-11-27");
+  const hubLastModified = new Date("2026-11-28");
   const paths = [
     "",
     "/contact",
@@ -22,8 +24,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/why-homeloanagents",
   ];
 
-  return paths.map((path) => ({
+  const pages = paths.map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified,
   }));
+
+  const hubs = [
+    { url: `${baseUrl}${MORTGAGE_INDEX_PATH}`, lastModified: hubLastModified },
+    ...getLiveStateHubs().map((hub) => ({
+      url: `${baseUrl}${hub.canonicalPath}`,
+      lastModified: hubLastModified,
+    })),
+  ];
+
+  return [...pages, ...hubs];
 }
