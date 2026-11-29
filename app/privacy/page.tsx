@@ -242,6 +242,12 @@ export default function PrivacyPage() {
         <strong>Do Not Track.</strong> Our site does not respond to browser Do Not Track signals. We do not allow third
         parties to collect information about your online activity on our site across other sites.
       </p>
+      <p>
+        Some pages include mortgage calculators provided by Dett.io in an embedded frame. Dett.io may use cookies and
+        analytics tools, including Google Tag Manager and Google Analytics, on its own domain, and records which
+        calculator was loaded and the referring site. HomeLoanAgents does not receive personal information from these
+        calculators. Dett.io&apos;s own privacy policy applies to its use of that data.
+      </p>
 
       <p>
         <strong>Updates.</strong> We review this policy at least once a year.

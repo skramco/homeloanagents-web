@@ -99,6 +99,7 @@ export const buyHubProcessTrust = finishPage({
     },
     { q: "Do you work with first-time buyers?", a: "Yes, when program guidelines are met. See our first-time buyer page for milestone-oriented education." },
   ],
+  embedIllustrativeTool: "affordability",
   closingCompliance,
 });
 
@@ -395,6 +396,7 @@ export const refinanceHubProcessTrust = finishPage({
       a: `Use Get started when the borrower portal launches, or request next steps by ${BORROWER_CONTACT_CHANNELS}.`,
     },
   ],
+  embedIllustrativeTool: "refinance",
   closingCompliance,
 });
 
@@ -579,20 +581,21 @@ export const calculatorsHubProcessTrust = finishPage({
   keyFacts: [
     { k: "Purpose", v: "Education", d: "Hypothetical math for planning conversations with your file team.", highlight: true },
     { k: "Not a", v: "Readiness letter", d: "Starting a calculator does not apply you for a loan." },
-    { k: "Rates", v: "You enter them", d: "Default numbers are placeholders, not advertised offers." },
+    { k: "Rates", v: "Example inputs", d: "Starting rates in the tools are illustrations you can change, not advertised offers." },
     { k: "Next step", v: "Loan Estimate", d: "Formal disclosures show real payments and costs." },
   ],
   fit: {
     headline: "When calculators help",
     lead: "They are useful for comparing scenarios before you commit to an application, not for shopping rates on a marketing site.",
     bodyParagraphs: [
-      "Payment calculators estimate principal and interest from price, down payment, term, and a rate you type in.",
+      "The payment calculator estimates a monthly housing cost from price, down payment, term, taxes, insurance, and other costs you enter.",
       "Affordability calculators use simplified income and debt assumptions. Lenders use verified income and full guidelines.",
       `We follow up on applications by ${BORROWER_CONTACT_CHANNELS}—calculators do not submit personal data.`,
     ],
     siblings: [
-      { href: "/calculators/mortgage-payment", title: "Payment calculator", description: "Principal and interest estimator" },
+      { href: "/calculators/mortgage-payment", title: "Payment calculator", description: "True monthly cost estimator" },
       { href: "/calculators/affordability", title: "Affordability calculator", description: "Rough budget from income and debts" },
+      { href: "/refinance#calculator", title: "Refinance break-even", description: "Compare a current loan with a new one" },
       { href: "/learn/how-much-house-can-i-afford", title: "Affordability guide", description: "How lenders think about DTI" },
       { href: "/pricing", title: "Flat lender fee", description: "Our flat lender origination fee" },
     ].map((l) => ({ ...l, current: l.href === "/calculators" })),
@@ -600,17 +603,17 @@ export const calculatorsHubProcessTrust = finishPage({
   eligibility: {
     headline: "What calculators leave out",
     cards: [
-      { title: "Taxes & insurance", body: "Escrowed property taxes and homeowners insurance can change total payment materially." },
-      { title: "Mortgage insurance", body: "FHA MIP, PMI, or VA funding fees are not modeled unless you add them." },
-      { title: "HOA dues", body: "Condo and HOA fees count in affordability but may be omitted here." },
+      { title: "Taxes & insurance", body: "The monthly cost tool can include taxes and insurance when you enter them. Actual escrow can still differ." },
+      { title: "Mortgage insurance", body: "PMI or a program mortgage insurance charge may apply. Enter what you know. The tool does not decide eligibility." },
+      { title: "HOA dues", body: "Condo and HOA fees count in a real payment. Enter them in the monthly cost tool when they apply." },
       { title: "Points & credits", body: "Optional points and lender credits change rate and fees on your Loan Estimate." },
       { title: "Program rules", body: "FHA, VA, USDA, and jumbo programs have different floors and reserves." },
-      { title: "Credit impact", body: "Scores affect pricing tiers; calculators use only the rate you supply." },
+      { title: "Credit impact", body: "Scores affect pricing. The starting rate is an example you can change." },
     ],
     footnote: "Illustrative results are not offers to lend.",
   },
   faqs: [
-    { q: "Are these rates real?", a: "No. Rates you enter are hypothetical. We do not advertise rates on marketing pages." },
+    { q: "Are these rates real?", a: "The calculators start with an example rate you can change. It is not a HomeLoanAgents rate quote. We do not advertise rates on marketing pages." },
     { q: "Will using a calculator apply me?", a: "No. Apply through Get started when available; calculators run entirely in your browser." },
     { q: "Can I get a Loan Estimate from a calculator?", a: "No. A Loan Estimate requires an application and disclosures." },
     { q: "Why include calculators at all?", a: "They help you sanity-check budget conversations before you share documents." },
@@ -625,7 +628,7 @@ export const mortgagePaymentCalculatorTrust = finishPage({
   path: "/calculators/mortgage-payment",
   metadata: {
     title: "Mortgage payment calculator",
-    description: "Illustrative principal and interest payment estimator. Not a loan offer or rate quote.",
+    description: "Illustrative monthly housing cost estimator. Not a loan offer or rate quote.",
   },
   breadcrumbs: [
     { label: "Home", href: "/" },
@@ -634,22 +637,22 @@ export const mortgagePaymentCalculatorTrust = finishPage({
   ],
   hero: {
     eyebrow: "Illustrative example",
-    h1: "Estimate a principal and interest payment.",
-    lead: "Type a home price, down payment, term, and hypothetical rate. The result is math only—not an underwriting decision, APR quote, or promised payment.",
+    h1: "Estimate a monthly housing cost.",
+    lead: "Enter a home price, down payment, term, and costs such as taxes and insurance. The result is an estimate. It is not an underwriting decision, APR quote, or promised payment.",
     secondaryCta: { href: "/calculators/affordability", label: "Affordability calculator" },
   },
   keyFacts: [
-    { k: "Includes", v: "P&I only", d: "Taxes, insurance, HOA, and mortgage insurance are extra.", highlight: true },
-    { k: "Rate", v: "Your input", d: "Not sourced from live pricing." },
+    { k: "Includes", v: "Monthly cost", d: "Principal, interest, taxes, insurance, HOA, and mortgage insurance when you enter them.", highlight: true },
+    { k: "Rate", v: "Example input", d: "A starting rate is shown for illustration. Change it. It is not a HomeLoanAgents quote." },
     { k: "Offer", v: "Not a loan", d: "Education only." },
     { k: "Lender fee", v: "Flat", d: "Disclosed separately on a real Loan Estimate." },
   ],
   fit: {
     headline: "How to use this tool",
-    lead: "Test multiple down payments and terms to see how principal and interest move—not to pick a lender from a headline.",
+    lead: "Test down payments and terms to see how the monthly housing cost moves. This is not a way to pick a lender from a headline.",
     bodyParagraphs: [
-      "Compare scenarios you control: 15-year vs. 30-year amortization, different down payments, or optional points you might choose later.",
-      "Add mentally for taxes, insurance, and mortgage insurance when judging affordability.",
+      "Compare scenarios you control: term length, down payment, and costs such as taxes, insurance, HOA, and mortgage insurance.",
+      "The result is an estimate. Your Loan Estimate is the official disclosure.",
     ],
     siblings: [
       { href: "/calculators", title: "All calculators", description: "Tool index" },
@@ -669,12 +672,12 @@ export const mortgagePaymentCalculatorTrust = finishPage({
     ],
     footnote: complianceFootnote(),
   },
-  embedIllustrativeTool: "mortgage-payment",
+  embedIllustrativeTool: "mortgage-cost",
   faqs: [
-    { q: "Is this payment exact?", a: "No. It is hypothetical principal and interest from your inputs." },
+    { q: "Is this payment exact?", a: "No. It is an estimate from the numbers in the calculator, including costs you enter." },
     { q: "Does it include our lender fee?", a: "No. Origination and other closing costs appear on a Loan Estimate, not in this monthly math." },
-    { q: "What rate should I enter?", a: "Use a placeholder for planning. We do not publish live rates on marketing pages." },
-    { q: "Why is my real payment higher?", a: "Taxes, insurance, mortgage insurance, and HOA dues are commonly added to P&I." },
+    { q: "What rate should I enter?", a: "The starting rate is an example you can change. We do not publish HomeLoanAgents rates on marketing pages." },
+    { q: "Why might my real payment differ?", a: "Escrow amounts, mortgage insurance, HOA dues, and underwriting can differ from the inputs you used." },
     { q: "Can this issue a readiness letter?", a: "No. A readiness letter requires application, credit authorization, and human review." },
   ],
   closingCompliance,

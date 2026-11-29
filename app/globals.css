@@ -120,6 +120,20 @@ a.skip-link:focus {
   font-size: 1.0625rem;
 }
 
+.dett-rate-note {
+  margin: 0 0 16px;
+  max-width: 72ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+.dett-embed iframe {
+  display: block;
+  max-width: 100%;
+  background: var(--paper);
+}
+
 .content-page {
   padding: var(--section-y) var(--gutter);
 }
