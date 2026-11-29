@@ -1,7 +1,7 @@
 /* Page-level styles for the redesign concept */
 
 /* ---------- HERO ---------- */
-.hero{position:relative;padding:clamp(40px,5vw,72px) 0 clamp(48px,5vw,80px);overflow:hidden;background:
+.hero{position:relative;padding:clamp(60px,calc(5vw + 20px),96px) 0 clamp(48px,5vw,80px);overflow:hidden;background:
  radial-gradient(900px 500px at 85% 10%,rgba(184,246,213,.45),transparent 60%),
  radial-gradient(700px 400px at 0% 100%,rgba(239,232,218,.9),transparent 60%),var(--paper)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:start}
@@ -11,7 +11,7 @@
 /* Desktop only: pull the loan-type tile above a short laptop fold.
    Tablet and mobile keep the clamp padding and 24px copy gap. */
 @media (min-width:1081px){
-  .hero{padding-top:16px;padding-bottom:120px}
+  .hero{padding-top:48px;padding-bottom:120px}
   .hero-grid{gap:clamp(28px,3vw,48px)}
   .hero-copy{gap:10px}
   .hero-copy .h-display{max-width:22ch;font-size:clamp(2.35rem,.85rem + 2.35vw,3.35rem);line-height:1.02}
