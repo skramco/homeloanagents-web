@@ -138,6 +138,22 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
         </div>
       </section>
 
+      {config.embedIllustrativeTool ? (
+        <section className="section" id="calculator">
+          <div className="wrap narrow">
+            <header className="section-head">
+              <p className="eyebrow">Illustrative example only</p>
+              <h2 className="h2">Try the calculator</h2>
+              <p className="lead">
+                This tool is for education only. It is not a loan offer, readiness letter, or rate quote. Actual payments and
+                affordability depend on underwriting, taxes, insurance, and program guidelines.
+              </p>
+            </header>
+            <DettCalculatorEmbed slug={config.embedIllustrativeTool} />
+          </div>
+        </section>
+      ) : null}
+
       <section className="section section-warm" id="eligibility">
         <div className="wrap">
           <header className="section-head">
@@ -266,22 +282,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
           </div>
         </div>
       </section>
-
-      {config.embedIllustrativeTool ? (
-        <section className="section" id="calculator">
-          <div className="wrap narrow">
-            <header className="section-head">
-              <p className="eyebrow">Illustrative example only</p>
-              <h2 className="h2">Try the calculator</h2>
-              <p className="lead">
-                This tool is for education only. It is not a loan offer, readiness letter, or rate quote. Actual payments and
-                affordability depend on underwriting, taxes, insurance, and program guidelines.
-              </p>
-            </header>
-            <DettCalculatorEmbed slug={config.embedIllustrativeTool} />
-          </div>
-        </section>
-      ) : null}
 
       <section className="section section-warm" id="fees">
         <div className="wrap">
