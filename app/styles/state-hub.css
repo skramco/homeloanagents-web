@@ -152,3 +152,16 @@
 .sh-btn-outline-light{color:#fff!important;text-decoration:none!important}
 .sh-btn-outline-light:hover{background:rgba(184,246,213,.12)}
 .sh-page .state-license-verbatim{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem;line-height:1.55;color:var(--ink-800)}
+
+/* Licensing page: same warmer cards, no hero overlap */
+.sh-page.licensing-page .sh-head{margin-top:0;padding-top:4px;border-radius:0;background:transparent}
+.sh-page.licensing-page .licensing-company{margin-top:8px}
+.sh-page.licensing-page .licensing-company .sh-h2{font-size:1.25rem;line-height:1.35;margin:0 0 14px}
+.sh-page.licensing-page .sh-toc-states{margin-top:8px;border:0;padding:0 0 8px}
+.sh-page.licensing-page .sh-toc-states a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px}
+.sh-state-stack{display:flex;flex-direction:column;gap:14px;margin:8px 0 0}
+.sh-state-stack .sh-card h3{margin:0 0 12px;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink-900)}
+.sh-page .state-license-verbatim,
+.sh-page .state-mandatory-verbatim{overflow-wrap:break-word;word-wrap:break-word;white-space:normal;max-width:100%}
+.sh-page .state-mandatory-verbatim{margin:10px 0 0;border:1px solid var(--line);border-left:4px solid var(--emerald-600);border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem;line-height:1.55;color:var(--ink-800);background:var(--cream-100)}
+.sh-page.licensing-page .sh-cta{overflow-wrap:break-word}
