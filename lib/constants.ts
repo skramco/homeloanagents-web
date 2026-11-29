@@ -34,6 +34,10 @@ export const UFF_CONSUMER_PHONE_TEL = "tel:+14175243687";
 export const UFF_CORPORATE_PHONE_OF_RECORD = "(855) 953-2453";
 export const UFF_CORPORATE_PHONE_TEL = "tel:+18559532453";
 
+/** Consumer-facing phone on the site footer, /licensing, and recap mail. */
+export const HLA_CONSUMER_PHONE = "(417) 524-3687";
+export const HLA_CONSUMER_PHONE_TEL = "tel:+14175243687";
+
 /** Day-to-day outbound borrower updates (not live phone calls). */
 export const BORROWER_CONTACT_CHANNELS = "email or text";
 

@@ -16,4 +16,6 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "sample-call-recap-email.html"), html, "utf8");
 writeFileSync(join(outDir, "sample-call-recap-email.txt"), text, "utf8");
 
-console.log("Wrote sample-call-recap-email.html and sample-call-recap-email.txt");
+console.log(
+  `Wrote sample-call-recap-email.html and sample-call-recap-email.txt for property state ${fields.propertyState}`,
+);

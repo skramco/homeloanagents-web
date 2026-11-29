@@ -1,6 +1,6 @@
-import { UFF_CORPORATE_PHONE_OF_RECORD, UFF_PRINCIPAL_OFFICE } from "./constants";
+import { HLA_CONSUMER_PHONE, UFF_PRINCIPAL_OFFICE } from "./constants";
 import {
-  enabledLicensedStateCodes,
+  isTradeNameApproved,
   licensedStatesDisplayList,
   type LicensedStateCode,
 } from "./licensedStates";
@@ -16,47 +16,59 @@ export type StateLicenseBlock = {
   washingtonNmlsLink?: boolean;
 };
 
+/** Code join for internal use. Public copy uses LOANS_AVAILABLE_LINE. */
 export const LICENSED_STATES = licensedStatesDisplayList();
+
+const POWERED_BY = "powered by United Fidelity Funding Corp., NMLS #34381";
+
+function companyWithTradeName(code: LicensedStateCode): string {
+  if (isTradeNameApproved(code)) return "United Fidelity Funding Corp. d/b/a HomeLoanAgents";
+  return `United Fidelity Funding Corp., ${POWERED_BY}`;
+}
+
+function washingtonCompany(): string {
+  if (isTradeNameApproved("WA")) {
+    return "United Fidelity Funding Corp. d/b/a UFF West Funding Corp. and d/b/a HomeLoanAgents";
+  }
+  return `United Fidelity Funding Corp. d/b/a UFF West Funding Corp., ${POWERED_BY}`;
+}
+
+const SHORT_LO = "Loan officer: Mark Ramirez, NMLS #1192984.";
 
 export const licensingPageHeader = {
   company: "United Fidelity Funding Corp. d/b/a HomeLoanAgents",
   nmlsCompanyUrl: "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381",
   address: UFF_PRINCIPAL_OFFICE,
+  phone: HLA_CONSUMER_PHONE,
   loName: "Mark Ramirez",
   loNmls: "1192984",
   loNmlsUrl: "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984",
-  get licensedStates() {
-    return licensedStatesDisplayList();
-  },
-  publicLine: "HomeLoanAgents is a trade name of United Fidelity Funding Corp., NMLS #34381.",
   footerPhrase: "For licensing information, go to: www.nmlsconsumeraccess.org.",
   originatorNote:
-    "A loan originator may only originate mortgage loans on property located in a state where both the company and the originator are licensed. Not all products are available in all states.",
+    "A loan originator may only originate mortgage loans on property located in a state where both the company and the originator are licensed or authorized. Not all products are available in all states.",
 };
 
 export const TEXAS_SML_NOTICE = `TEXAS RESIDENTS: CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A MORTGAGE BANKER OR RESIDENTIAL MORTGAGE LOAN ORIGINATOR LICENSED IN TEXAS SHOULD SEND A COMPLETED COMPLAINT FORM TO THE DEPARTMENT OF SAVINGS AND MORTGAGE LENDING (SML): 2601 N. LAMAR BLVD., SUITE 201, AUSTIN, TEXAS 78705; TEL: 1-877-276-5550. INFORMATION AND FORMS ARE AVAILABLE ON SML'S WEBSITE: SML.TEXAS.GOV.`;
 
-const TA_PENDING = "TA Approved (temporary authority), license # pending state";
-
 const loanOfficerLines: Record<LicensedStateCode, string> = {
-  AL: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
+  AL: SHORT_LO,
   AZ: "Loan officer: Mark Ramirez, NMLS #1192984, AZ Loan Originator License No. LO-1034683.",
   CA: "Loan officer: Mark Ramirez, NMLS #1192984, CA Mortgage Loan Originator License (DFPI) No. CA-DBO1192984.",
-  CO: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
+  CO: SHORT_LO,
   FL: "Loan officer: Mark Ramirez, NMLS #1192984, FL Mortgage Loan Originator License No. LO105507.",
   ID: "Loan officer: Mark Ramirez, NMLS #1192984, ID Mortgage Loan Originator License No. MLO-2081192984.",
   IL: "Loan officer: Mark Ramirez, NMLS #1192984, IL Mortgage Loan Originator License No. 031.0096925.",
   IN: "Loan officer: Mark Ramirez, NMLS #1192984, IN Mortgage Loan Originator License (Indiana-DFI) No. 71837.",
-  KY: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
-  MA: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
-  MO: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
+  KY: SHORT_LO,
+  MA: SHORT_LO,
+  MO: SHORT_LO,
   NV: "Loan officer: Mark Ramirez, NMLS #1192984, NV Mortgage Loan Originator License No. NMLO-101021.",
-  NJ: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
-  NM: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
-  OR: "Loan officer: Mark Ramirez, NMLS #1192984 (OR issues no separate MLO license number; NMLS ID is the identifier).",
+  NJ: SHORT_LO,
+  NM: SHORT_LO,
+  OR: "Loan officer: Mark Ramirez, NMLS #1192984 (Oregon issues no separate MLO license number; the NMLS ID is the identifier).",
   SD: "Loan officer: Mark Ramirez, NMLS #1192984, SD Mortgage Loan Originator License No. 1192984.MLO.",
-  TX: "Loan officer: Mark Ramirez, NMLS #1192984 (TX issues no separate MLO license number; NMLS ID is the identifier).",
-  VA: `Loan officer: Mark Ramirez, NMLS #1192984, ${TA_PENDING}.`,
+  TX: "Loan officer: Mark Ramirez, NMLS #1192984 (Texas issues no separate MLO license number; the NMLS ID is the identifier).",
+  VA: SHORT_LO,
   WA: "Loan officer: Mark Ramirez, NMLS #1192984, WA Mortgage Loan Originator License No. MLO-1192984.",
   WI: "Loan officer: Mark Ramirez, NMLS #1192984, WI Mortgage Loan Originator License No. 1192984.",
 };
@@ -76,7 +88,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "AZ",
     title: "Arizona",
     licenseLines: [
-      "Arizona: United Fidelity Funding Corp. d/b/a HomeLoanAgents, Arizona Mortgage Banker License No. BK-2015110, issued by the Arizona Department of Insurance and Financial Institutions. NMLS #34381.",
+      `Arizona: ${companyWithTradeName("AZ")}, Arizona Mortgage Banker License No. BK-2015110, issued by the Arizona Department of Insurance and Financial Institutions. NMLS #34381.`,
     ],
     loanOfficerLine: loanOfficerLines.AZ,
   },
@@ -94,7 +106,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "CO",
     title: "Colorado",
     licenseLines: [
-      `Colorado: United Fidelity Funding Corp., Mortgage Company Registration, NMLS #34381. Responsible party: Mark Ramirez, NMLS #1192984, ${UFF_CORPORATE_PHONE_OF_RECORD}. Regulated by the Division of Real Estate.`,
+      "Colorado: United Fidelity Funding Corp., Mortgage Company Registration, NMLS #34381. Regulated by the Division of Real Estate.",
     ],
     loanOfficerLine: loanOfficerLines.CO,
   },
@@ -148,7 +160,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "MA",
     title: "Massachusetts",
     licenseLines: [
-      "Massachusetts: United Fidelity Funding Corp. d/b/a HomeLoanAgents, Massachusetts Mortgage Lender License No. ML34381, issued by the Massachusetts Division of Banks. NMLS #34381.",
+      `Massachusetts: ${companyWithTradeName("MA")}, Massachusetts Mortgage Lender License No. ML34381, issued by the Massachusetts Division of Banks. NMLS #34381.`,
     ],
     loanOfficerLine: loanOfficerLines.MA,
   },
@@ -166,7 +178,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "NV",
     title: "Nevada",
     licenseLines: [
-      `Nevada: United Fidelity Funding Corp., Nevada Mortgage Company License No. NMC-1197589, issued by the Nevada Division of Mortgage Lending. NMLS #34381. ${UFF_PRINCIPAL_OFFICE} · ${UFF_CORPORATE_PHONE_OF_RECORD}.`,
+      `Nevada: United Fidelity Funding Corp., Nevada Mortgage Company License No. NMC-1197589, issued by the Nevada Division of Mortgage Lending. NMLS #34381. ${UFF_PRINCIPAL_OFFICE} · ${HLA_CONSUMER_PHONE}.`,
     ],
     loanOfficerLine: loanOfficerLines.NV,
   },
@@ -175,7 +187,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "NJ",
     title: "New Jersey",
     licenseLines: [
-      `New Jersey: United Fidelity Funding Corp., Residential Mortgage Lender License, NMLS #34381. ${UFF_PRINCIPAL_OFFICE} · ${UFF_CORPORATE_PHONE_OF_RECORD}. Licensed by the N.J. Department of Banking and Insurance. NMLS #34381.`,
+      `New Jersey: United Fidelity Funding Corp., Residential Mortgage Lender License, NMLS #34381. ${UFF_PRINCIPAL_OFFICE} · ${HLA_CONSUMER_PHONE}. Licensed by the N.J. Department of Banking and Insurance.`,
     ],
     loanOfficerLine: loanOfficerLines.NJ,
   },
@@ -184,7 +196,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "NM",
     title: "New Mexico",
     licenseLines: [
-      "New Mexico: United Fidelity Funding Corp., Mortgage Loan Company License, NMLS #34381, issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division. NMLS #34381.",
+      "New Mexico: United Fidelity Funding Corp., Mortgage Loan Company License, NMLS #34381, issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division.",
     ],
     loanOfficerLine: loanOfficerLines.NM,
   },
@@ -230,7 +242,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
     stateCode: "WA",
     title: "Washington",
     licenseLines: [
-      "Washington: United Fidelity Funding Corp. d/b/a UFF West Funding Corp. and d/b/a HomeLoanAgents, Consumer Loan Company License No. CL-34381, issued by the Washington Department of Financial Institutions. NMLS #34381",
+      `Washington: ${washingtonCompany()}, Consumer Loan Company License No. CL-34381, issued by the Washington Department of Financial Institutions. NMLS #34381`,
     ],
     loanOfficerLine: loanOfficerLines.WA,
     washingtonNmlsLink: true,
@@ -246,9 +258,7 @@ const allStateLicenseBlocks: StateLicenseBlock[] = [
   },
 ];
 
-const enabledSet = () => new Set(enabledLicensedStateCodes());
-
+/** All 20 blocks. `live` does not remove a state from this page. */
 export function stateLicenseBlocks(): StateLicenseBlock[] {
-  const on = enabledSet();
-  return allStateLicenseBlocks.filter((b) => on.has(b.stateCode));
+  return allStateLicenseBlocks;
 }

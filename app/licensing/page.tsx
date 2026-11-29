@@ -1,35 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { UffPhoneLink, withUffPhoneLinks } from "@/components/UffPhone";
-import { AI_DISCLOSURE, NMLS_CONSUMER_ACCESS } from "@/lib/constants";
-import { PENDING_MLO_LICENSE_STATES, type LicensedStateCode } from "@/lib/licensedStates";
+import { withUffPhoneLinks } from "@/components/UffPhone";
+import { AI_DISCLOSURE, HLA_CONSUMER_PHONE, HLA_CONSUMER_PHONE_TEL, NMLS_CONSUMER_ACCESS } from "@/lib/constants";
 import { licensingPageHeader, stateLicenseBlocks } from "@/lib/licenseStates";
 
 export const metadata: Metadata = {
   title: "Licensing & disclosures",
-};
-
-const MLO_PLACEHOLDER_COMMENT: Record<LicensedStateCode, string> = {
-  AL: "[MARK AL LICENSE # — fill on approval]",
-  AZ: "",
-  CA: "",
-  CO: "[MARK CO LICENSE # — fill on approval]",
-  FL: "",
-  ID: "",
-  IL: "",
-  IN: "",
-  KY: "[MARK KY LICENSE # — fill on approval]",
-  MA: "[MARK MA LICENSE # — fill on approval]",
-  MO: "[MARK MO LICENSE # — fill on approval]",
-  NV: "",
-  NJ: "[MARK NJ LICENSE # — fill on approval]",
-  NM: "[MARK NM LICENSE # — fill on approval]",
-  OR: "",
-  SD: "",
-  TX: "",
-  VA: "[MARK VA LICENSE # — fill on approval]",
-  WA: "",
-  WI: "",
 };
 
 export default function LicensingPage() {
@@ -51,17 +27,14 @@ export default function LicensingPage() {
           </a>
         </p>
         <p>
-          Principal office: {header.address} · <UffPhoneLink corporate />
+          Principal office: {header.address} ·{" "}
+          <a href={HLA_CONSUMER_PHONE_TEL}>{HLA_CONSUMER_PHONE}</a>
         </p>
         <p>
           Loan officer: {header.loName}, MLO, NMLS #{header.loNmls} ·{" "}
           <a href={header.loNmlsUrl} target="_blank" rel="noopener noreferrer">
             View NMLS record
           </a>
-          . Licensed MLO in {header.licensedStates}.
-        </p>
-        <p>
-          <em>{header.publicLine}</em>
         </p>
         <p>{header.footerPhrase}</p>
         <p>{header.originatorNote}</p>
@@ -88,12 +61,6 @@ export default function LicensingPage() {
               </p>
             ))}
             <p className="state-license-verbatim">{withUffPhoneLinks(state.loanOfficerLine)}</p>
-            {PENDING_MLO_LICENSE_STATES.includes(state.stateCode) &&
-            MLO_PLACEHOLDER_COMMENT[state.stateCode] ? (
-              <>
-                {/* INTERNAL – do not publish: {MLO_PLACEHOLDER_COMMENT[state.stateCode]} (add the state-issued MLO number here if the state issues one) */}
-              </>
-            ) : null}
             {state.publicVerbatim?.map((text) => (
               <blockquote key={text.slice(0, 40)} className="state-mandatory-verbatim">
                 {text}

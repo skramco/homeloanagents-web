@@ -1,6 +1,7 @@
 import {
   NAMING_LINE,
   RECAP_PHONE,
+  loanOfficerLineForState,
   transactionalFooterHtml,
   transactionalFooterText,
 } from "@/lib/call-recap/footers";
@@ -8,10 +9,21 @@ import {
 export const RECAP_SUBJECT = "Summary of your call with HomeLoanAgents";
 
 export const AI_PREPARED_LINE =
-  "This message was prepared by an AI assistant. It may contain mistakes. A licensed loan officer is available to confirm anything in it.";
+  "This message was prepared by an AI assistant. It may contain mistakes. A loan officer is available to confirm anything in it.";
 
-export const MARK_FOLLOW_UP_LINE =
-  "Mark Ramirez, NMLS #1192984, is the licensed loan officer who will follow up with you about your question.";
+export const SSN_PARAGRAPH =
+  "Please do not reply with your Social Security number, date of birth, income, account numbers or other financial details. Mark collects those securely when you are ready.";
+
+export const SUMMARY_CLOSE =
+  "This summary is not a Loan Estimate, a rate or fee quote, or a decision on any loan request. Not a commitment to lend. If you apply, your loan terms are disclosed on your Loan Estimate.";
+
+export function markFollowUpSentence(propertyState: string | null | undefined): string {
+  const lo = loanOfficerLineForState(propertyState).replace(/^Loan officer: /, "");
+  return `${lo}, is the loan officer who will follow up with you about your question.`;
+}
+
+/** Non-Washington sentence. Washington property uses markFollowUpSentence. */
+export const MARK_FOLLOW_UP_LINE = markFollowUpSentence(null);
 
 export type RecapFields = {
   askedAbout: string;
@@ -19,8 +31,14 @@ export type RecapFields = {
   followUp: string;
 };
 
+function mentionsTexts(fields: RecapFields): boolean {
+  return /\btexts?\b/i.test(`${fields.askedAbout}\n${fields.followUp}`);
+}
+
 export function buildRecapEmailDocument(fields: RecapFields, recipientName: string | null): string {
   const salutation = recipientName ? escapeHtml(displayName(recipientName)) : "there";
+  const followUp = markFollowUpSentence(fields.propertyState);
+  const footer = transactionalFooterHtml(fields.propertyState, { mentionsTexts: mentionsTexts(fields) });
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -43,16 +61,18 @@ export function buildRecapEmailDocument(fields: RecapFields, recipientName: stri
               <td style="padding:8px 28px 20px;font-size:15px;line-height:1.6;color:#334155;">
                 <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#595959;">${escapeHtml(AI_PREPARED_LINE)}</p>
                 <p style="margin:0 0 16px;">Hi ${salutation},</p>
+                <p style="margin:0 0 8px;">Thank you for calling HomeLoanAgents. Here is a short summary of your call:</p>
                 <p style="margin:0 0 8px;"><strong>What you asked about:</strong> ${escapeHtml(fields.askedAbout)}</p>
                 <p style="margin:0 0 8px;"><strong>Property state:</strong> ${escapeHtml(fields.propertyState)}</p>
                 <p style="margin:0 0 16px;"><strong>How we will follow up:</strong> ${escapeHtml(fields.followUp)}</p>
-                <p style="margin:0 0 12px;">${escapeHtml(MARK_FOLLOW_UP_LINE)}</p>
-                <p style="margin:0;">Questions about fees are answered at <a href="https://homeloanagents.com/pricing" style="color:#0f4c81;">homeloanagents.com/pricing</a>. You can reply to this email or call <a href="tel:+14175243687" style="color:#0f4c81;">${RECAP_PHONE}</a>.</p>
+                <p style="margin:0 0 12px;">${escapeHtml(followUp)} You can reply to this email or call <a href="tel:+14175243687" style="color:#0f4c81;">${RECAP_PHONE}</a> at any time with questions or concerns.</p>
+                <p style="margin:0 0 12px;">${escapeHtml(SSN_PARAGRAPH)}</p>
+                <p style="margin:0;">${escapeHtml(SUMMARY_CLOSE)}</p>
               </td>
             </tr>
             <tr>
               <td style="padding:20px 28px 28px;border-top:1px solid #e2e8f0;background:#ffffff;">
-                ${transactionalFooterHtml()}
+                ${footer}
               </td>
             </tr>
           </table>
@@ -65,20 +85,25 @@ export function buildRecapEmailDocument(fields: RecapFields, recipientName: stri
 
 export function buildRecapPlainText(fields: RecapFields, recipientName: string | null): string {
   const salutation = recipientName ? displayName(recipientName) : "there";
+  const followUp = markFollowUpSentence(fields.propertyState);
 
   return `${AI_PREPARED_LINE}
 
 Hi ${salutation},
 
-What you asked about: ${fields.askedAbout}
-Property state: ${fields.propertyState}
-How we will follow up: ${fields.followUp}
+Thank you for calling HomeLoanAgents. Here is a short summary of your call:
 
-${MARK_FOLLOW_UP_LINE}
+- What you asked about: ${fields.askedAbout}
+- Property state: ${fields.propertyState}
+- How we will follow up: ${fields.followUp}
 
-Questions about fees are answered at https://homeloanagents.com/pricing. You can reply to this email or call ${RECAP_PHONE}.
+${followUp} You can reply to this email or call ${RECAP_PHONE} at any time with questions or concerns.
 
-${transactionalFooterText()}`;
+${SSN_PARAGRAPH}
+
+${SUMMARY_CLOSE}
+
+${transactionalFooterText(fields.propertyState, { mentionsTexts: mentionsTexts(fields) })}`;
 }
 
 /** The three summary lines the model is allowed to write. Guardrails run on this string only. */
