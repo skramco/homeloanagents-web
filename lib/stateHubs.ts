@@ -1,3 +1,6 @@
+import type { LicensedStateCode } from "./licensedStates";
+import { stateLicenseBlocks } from "./licenseStates";
+
 export type StateHubStatus = "licensed" | "ta" | "not_accepting";
 
 export type RichPart =
@@ -9,11 +12,51 @@ export type RichPart =
 export type RichBlock =
   | { kind: "p"; parts: RichPart[] }
   | { kind: "ul"; items: RichPart[][] }
-  | { kind: "notice"; text: string };
+  | { kind: "notice"; text: string }
+  | { kind: "programs" }
+  | { kind: "costCards" }
+  | { kind: "lookups" }
+  | { kind: "steps" };
 
+export type IconName =
+  | "shield"
+  | "key"
+  | "map"
+  | "sun"
+  | "home"
+  | "handshake"
+  | "doc"
+  | "stamp"
+  | "calendar"
+  | "coins"
+  | "search"
+  | "chat";
+
+export type HubImage = {
+  /** base path without size/format, e.g. "/images/states/california-hero" */
+  base: string;
+  alt: string;
+  focal: { x: number; y: number };
+  credit: string;
+  source: { kind: "generated" | "unsplash" | "pexels" | "owned"; url?: string; author?: string; license: string };
+};
+
+export type HubHighlight = { icon: IconName; title: string; text: string };
+export type HubProgram = {
+  icon: IconName;
+  name: string;
+  summary: string;
+  href: string;
+  linkLabel: string;
+  agency: string;
+};
+export type HubCostItem = { icon: IconName; title: string; text: RichPart[] };
 export type HubSection = {
+  id: string;
   heading: string;
+  icon?: IconName;
   blocks: RichBlock[];
+  highlight?: { label?: string; text: string };
 };
 
 export type HubFaq = {
@@ -37,6 +80,15 @@ export type StateHub = {
   sections: HubSection[];
   faqs: HubFaq[];
   faqTitle: string;
+  hero?: HubImage;
+  intro?: string;
+  highlights?: HubHighlight[];
+  license?: { label: string; value: string }[];
+  programs?: HubProgram[];
+  programsNote?: string;
+  pullQuote?: string;
+  closingCosts?: { items: HubCostItem[] };
+  cardImage?: Pick<HubImage, "base" | "alt" | "focal">;
 };
 
 const NMLS_COMPANY = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
@@ -63,6 +115,51 @@ function internal(href: string, label: string): RichPart {
 
 const phone: RichPart = { kind: "phone" };
 
+const COMPANY_CARD = "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.";
+
+const HUB_LO_OVERRIDE: Partial<Record<LicensedStateCode, string>> = {
+  WA: "Loan officer: Mark Ramirez, MLO-1192984, NMLS #1192984.",
+};
+
+/** License card rows for a future or live hub. Does not change /licensing copy. */
+export function hubLicenseCard(code: LicensedStateCode): { label: string; value: string }[] {
+  const block = stateLicenseBlocks().find((entry) => entry.stateCode === code);
+  if (!block) return [];
+  const prefix = `${block.title}: `;
+  const licenseValue = block.licenseLines
+    .map((line) => (line.startsWith(prefix) ? line.slice(prefix.length) : line))
+    .join(" ");
+  const officer = HUB_LO_OVERRIDE[code] ?? block.loanOfficerLine;
+  const officerValue = officer.replace(/^Loan officer:\s*/, "");
+  const rows = [
+    { label: "Company", value: COMPANY_CARD },
+    { label: `${block.title} license`, value: licenseValue },
+    { label: "Loan officer", value: officerValue },
+  ];
+  if (code === "CO") {
+    rows.push({ label: "Phone", value: "(417) 524-3687" });
+  }
+  return rows;
+}
+
+export const HUB_STEPS: { title: string; text: string }[] = [
+  { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+  { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+  { title: "A licensed loan officer reviews", text: "Your options are reviewed by a person." },
+  { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+];
+
+export const HUB_LOOKUPS: { label: string; text: string; href: string }[] = [
+  { label: "Conforming limits", text: "FHFA county list and map", href: FHFA_COUNTY },
+  { label: "FHA limits", text: "HUD's official lookup", href: HUD_LOOKUP },
+];
+
+export const CALLBACK_MICROCOPY =
+  "We do not promise a live conversation on that call, and we do not promise a callback.";
+
+export const TALK_MICROCOPY =
+  "This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date. United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.";
+
 const loanLimitLinks: RichBlock = {
   kind: "ul",
   items: [
@@ -87,6 +184,87 @@ const stateHubs: StateHub[] = [
     indexLabel: "California home loans",
     indexSummary:
       "Licensed in California. CalHFA programs, loan-limit lookups, and escrow and transfer-tax customs.",
+    hero: {
+      base: "/images/states/california-hero",
+      alt: "Sunlit Spanish-style and Craftsman bungalows on a palm-lined California street at golden hour",
+      focal: { x: 58, y: 55 },
+      credit: "Illustrative California neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a bungalow with a lemon tree out back, a condo close to the coast, or a little more room inland. Wherever your California home is, this guide walks you through the state programs, county loan limits, and escrow customs that shape a purchase here.",
+    highlights: [
+      { icon: "shield", title: "Licensed in California", text: "DFPI license under the California Financing Law." },
+      { icon: "key", title: "Escrow-style closings", text: "Most purchases close through an escrow holder." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "CalHFA first-mortgage and down payment help." },
+    ],
+    license: hubLicenseCard("CA"),
+    programs: [
+      {
+        icon: "home",
+        name: "CalHFA homebuyer loan programs",
+        agency: "CalHFA",
+        summary: "The official index of CalHFA first-mortgage programs and their rules.",
+        href: "https://www.calhfa.ca.gov/homebuyer/programs/index.htm",
+        linkLabel: "View the program index",
+      },
+      {
+        icon: "coins",
+        name: "MyHome Assistance Program",
+        agency: "CalHFA",
+        summary: "A CalHFA down payment assistance program. Terms and eligibility are set by CalHFA.",
+        href: "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm",
+        linkLabel: "Read about MyHome",
+      },
+      {
+        icon: "sun",
+        name: "California Dream For All",
+        agency: "CalHFA",
+        summary: "A CalHFA down payment assistance program for first-time buyers who meet its rules.",
+        href: "https://www.calhfa.ca.gov/dream/",
+        linkLabel: "Read about Dream For All",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a CalHFA-authorized lender. Check CalHFA's official site for current rules, education requirements, and participating lenders.",
+    pullQuote:
+      "In California, escrow, county loan limits, and transfer tax each follow local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "key",
+          title: "Escrow holder",
+          text: [
+            text(
+              "A licensed escrow company or a title company offering escrow services usually handles the closing.",
+            ),
+          ],
+        },
+        {
+          icon: "stamp",
+          title: "Documentary transfer tax",
+          text: [
+            text("Counties may impose it when a deed is recorded, and some cities add their own. See "),
+            external(
+              "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911",
+              "Revenue and Taxation Code section 11911",
+            ),
+            text("."),
+          ],
+        },
+        {
+          icon: "shield",
+          title: "Title and recording",
+          text: [text("Title insurance and recording charges are common items on a California purchase.")],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [text("Prepaid taxes and insurance, plus any homeowners association or transfer charges.")],
+        },
+      ],
+    },
     lead: [
       text(
         "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the California mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
@@ -101,21 +279,10 @@ const stateHubs: StateHub[] = [
     faqTitle: "California FAQs",
     sections: [
       {
+        id: "working-with",
         heading: "Who you are working with",
+        icon: "shield",
         blocks: [
-          { kind: "p", parts: [text("United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.")] },
-          {
-            kind: "p",
-            parts: [text("Loans made or arranged pursuant to a California Financing Law license.")],
-          },
-          {
-            kind: "p",
-            parts: [
-              text(
-                "Loan officer: Mark Ramirez, NMLS #1192984, CA Mortgage Loan Originator License (DFPI) No. CA-DBO1192984.",
-              ),
-            ],
-          },
           {
             kind: "p",
             parts: [
@@ -135,8 +302,11 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "how",
         heading: "How a California loan works with us",
+        icon: "handshake",
         blocks: [
+          { kind: "steps" },
           {
             kind: "p",
             parts: [
@@ -148,13 +318,18 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "first-time",
         heading: "First-time buyers in California",
+        icon: "home",
+        highlight: {
+          text: "Many programs treat you as a first-time buyer if you have not owned and occupied a primary residence in the last three years. Confirm that definition on the official program page, because exceptions can apply.",
+        },
         blocks: [
           {
             kind: "p",
             parts: [
               text(
-                "California has official first-time buyer programs that may be offered through lenders the state has authorized. Many programs treat you as a first-time buyer if you have not owned and occupied a primary residence in the last three years. Confirm that definition on the official program page, because exceptions can apply. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+                "California has official first-time buyer programs that may be offered through lenders the state has authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
               ),
             ],
           },
@@ -173,34 +348,19 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "programs",
         heading: "California housing finance programs",
+        icon: "key",
         blocks: [
           {
             kind: "p",
             parts: [
               text(
-                "The California Housing Finance Agency (CalHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized. HomeLoanAgents does not claim on this page to be a CalHFA-authorized lender. Check CalHFA's official site for current rules, education requirements, and participating lenders. Program names to review (terms are set by CalHFA and can change):",
+                "The California Housing Finance Agency (CalHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized.",
               ),
             ],
           },
-          {
-            kind: "ul",
-            items: [
-              [
-                external(
-                  "https://www.calhfa.ca.gov/homebuyer/programs/index.htm",
-                  "CalHFA homebuyer loan programs (program index)",
-                ),
-              ],
-              [
-                external(
-                  "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm",
-                  "MyHome Assistance Program",
-                ),
-              ],
-              [external("https://www.calhfa.ca.gov/dream/", "California Dream For All")],
-            ],
-          },
+          { kind: "programs" },
           {
             kind: "p",
             parts: [
@@ -212,7 +372,9 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "limits",
         heading: "FHA and conforming loan limits in California",
+        icon: "map",
         blocks: [
           {
             kind: "p",
@@ -231,6 +393,7 @@ const stateHubs: StateHub[] = [
             ],
           },
           loanLimitLinks,
+          { kind: "lookups" },
           {
             kind: "p",
             parts: [
@@ -244,7 +407,9 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "closing",
         heading: "Closing costs and customs in California",
+        icon: "doc",
         blocks: [
           {
             kind: "p",
@@ -276,18 +441,21 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
+          { kind: "costCards" },
           {
             kind: "p",
             parts: [
               text(
-                "Other common items include title insurance, recording charges, prepaid taxes and insurance, and any homeowners association or transfer charges. Those items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
               ),
             ],
           },
         ],
       },
       {
+        id: "talk",
         heading: "Talk with HomeLoanAgents",
+        icon: "chat",
         blocks: [
           {
             kind: "p",
@@ -371,6 +539,117 @@ const stateHubs: StateHub[] = [
     indexLabel: "Texas home loans",
     indexSummary:
       "Mortgage banker registration in Texas, with the required consumer complaint notice. TDHCA and TSAHC programs, loan-limit lookups, and Texas closing customs.",
+    hero: {
+      base: "/images/states/texas-hero",
+      alt: "Limestone ranch house with a covered porch under a live oak in the Texas Hill Country at golden hour",
+      focal: { x: 60, y: 55 },
+      credit: "Illustrative Texas neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a limestone ranch under a live oak, a brick home in a growing suburb, or a little land outside town. Wherever your Texas home is, this guide walks you through state programs, county loan limits, and Texas closing customs.",
+    highlights: [
+      { icon: "shield", title: "Registered in Texas", text: "Mortgage banker registration with Texas SML." },
+      { icon: "key", title: "No state transfer tax", text: "Texas does not impose a state deed transfer tax." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "TDHCA and TSAHC homebuyer and down payment help." },
+    ],
+    license: hubLicenseCard("TX"),
+    programs: [
+      {
+        icon: "home",
+        name: "My First Texas Home",
+        agency: "TDHCA",
+        summary: "A TDHCA first-mortgage program. Terms and eligibility are set by TDHCA.",
+        href: "https://welcomehome.tdhca.texas.gov/programs",
+        linkLabel: "Read about My First Texas Home",
+      },
+      {
+        icon: "key",
+        name: "My Choice Texas Home",
+        agency: "TDHCA",
+        summary: "A TDHCA homebuyer program. Terms and eligibility are set by TDHCA.",
+        href: "https://welcomehome.tdhca.texas.gov/programs",
+        linkLabel: "Read about My Choice Texas Home",
+      },
+      {
+        icon: "home",
+        name: "Home Sweet Texas Home Loan Program",
+        agency: "TSAHC",
+        summary: "A TSAHC loan and down payment assistance program. Terms are set by TSAHC.",
+        href: "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
+        linkLabel: "Read about Home Sweet Texas",
+      },
+      {
+        icon: "shield",
+        name: "Homes for Texas Heroes Program",
+        agency: "TSAHC",
+        summary: "A TSAHC program for eligible Texas heroes. Terms are set by TSAHC.",
+        href: "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
+        linkLabel: "Read about Texas Heroes",
+      },
+      {
+        icon: "doc",
+        name: "Mortgage Credit Certificates",
+        agency: "TSAHC",
+        summary: "A TSAHC program for first-time buyers who meet its rules, when available.",
+        href: "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
+        linkLabel: "Read about Mortgage Credit Certificates",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a participating lender for these programs. Check the official sites for current rules and participating lenders.",
+    pullQuote:
+      "In Texas, title premiums, county loan limits, and closing customs each follow local and state rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "No state transfer tax",
+          text: [
+            text(
+              "Texas does not have a state real estate transfer tax on a transaction that conveys fee simple title to real property. After January 1, 2016, the Texas Constitution bars new laws that impose that kind of transfer tax (",
+            ),
+            external("https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm", "Article VIII, Section 29"),
+            text(")."),
+          ],
+        },
+        {
+          icon: "shield",
+          title: "Title insurance",
+          text: [
+            text(
+              "Title insurance is not required by Texas law, but a lender often requires a loan title policy. The Texas Department of Insurance promulgates the basic title insurance premium. This page does not quote a premium. See ",
+            ),
+            external(
+              "https://www.tdi.texas.gov/title/titlerates2026.html",
+              "current promulgated basic premiums (effective March 1, 2026)",
+            ),
+            text(" and "),
+            external("https://tdi.texas.gov/title/titlefaqs.html", "TDI's title FAQs"),
+            text("."),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Other closing items",
+          text: [
+            text(
+              "Other common items include title endorsements, survey charges when needed, recording charges, prepaid items, and any homeowners association transfer charges. Who pays which item is set by the contract and local custom.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Texas home-equity rules",
+          text: [
+            text(
+              "If you are considering a Texas home-equity loan, often a cash-out refinance secured by a homestead, Article XVI, Section 50(a)(6) of the Texas Constitution sets special rules that do not apply to an ordinary purchase-money mortgage.",
+            ),
+          ],
+        },
+      ],
+    },
     lead: [
       text(
         "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the loan officer for Texas. Texas does not issue a separate mortgage loan originator license number; the NMLS ID is the identifier. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
@@ -385,25 +664,10 @@ const stateHubs: StateHub[] = [
     faqTitle: "Texas FAQs",
     sections: [
       {
+        id: "working-with",
         heading: "Who you are working with",
+        icon: "shield",
         blocks: [
-          { kind: "p", parts: [text("United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.")] },
-          {
-            kind: "p",
-            parts: [
-              text(
-                "Texas: United Fidelity Funding Corp., NMLS #34381, Mortgage Banker Registration with the Texas Department of Savings and Mortgage Lending. Website: homeloanagents.com.",
-              ),
-            ],
-          },
-          {
-            kind: "p",
-            parts: [
-              text(
-                "Loan officer: Mark Ramirez, NMLS #1192984 (Texas issues no separate MLO license number; the NMLS ID is the identifier).",
-              ),
-            ],
-          },
           {
             kind: "notice",
             text: "TEXAS RESIDENTS: CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A MORTGAGE BANKER OR RESIDENTIAL MORTGAGE LOAN ORIGINATOR LICENSED IN TEXAS SHOULD SEND A COMPLETED COMPLAINT FORM TO THE DEPARTMENT OF SAVINGS AND MORTGAGE LENDING (SML): 2601 N. LAMAR BLVD., SUITE 201, AUSTIN, TEXAS 78705; TEL: 1-877-276-5550. INFORMATION AND FORMS ARE AVAILABLE ON SML'S WEBSITE: SML.TEXAS.GOV.",
@@ -427,8 +691,11 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "how",
         heading: "How a Texas loan works with us",
+        icon: "handshake",
         blocks: [
+          { kind: "steps" },
           {
             kind: "p",
             parts: [
@@ -440,13 +707,18 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "first-time",
         heading: "First-time buyers in Texas",
+        icon: "home",
+        highlight: {
+          text: "Many programs treat you as a first-time buyer if you have not owned and occupied a primary residence in the last three years. Some make exceptions for veterans who meet the program rules, and for homes in targeted areas. Confirm the definition on the official program page.",
+        },
         blocks: [
           {
             kind: "p",
             parts: [
               text(
-                "Texas has official first-time buyer programs that may be offered through participating lenders. Many programs treat you as a first-time buyer if you have not owned and occupied a primary residence in the last three years. Some make exceptions for veterans who meet the program rules, and for homes in targeted areas. Confirm the definition on the official program page. Eligibility is set by the program, the loan type, and underwriting, not by this page. For a general purchase overview, see our ",
+                "Texas has official first-time buyer programs that may be offered through participating lenders. Eligibility is set by the program, the loan type, and underwriting, not by this page. For a general purchase overview, see our ",
               ),
               internal("/buy/first-time-homebuyers", "first-time buyer guide"),
               text(" and our "),
@@ -457,67 +729,25 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "programs",
         heading: "Texas housing finance programs",
+        icon: "key",
         blocks: [
           {
             kind: "p",
             parts: [
               text(
-                "The Texas Department of Housing and Community Affairs (TDHCA) offers statewide programs through The Texas Homebuyers Program. Names to review on the official site (terms are set by TDHCA and can change):",
+                "The Texas Department of Housing and Community Affairs (TDHCA) and the Texas State Affordable Housing Corporation (TSAHC) offer official homebuyer and down payment assistance programs. Terms are set by those agencies and can change.",
               ),
             ],
           },
-          {
-            kind: "ul",
-            items: [[text("My First Texas Home")], [text("My Choice Texas Home")]],
-          },
-          {
-            kind: "p",
-            parts: [
-              external("https://welcomehome.tdhca.texas.gov/programs", "Official TDHCA program page"),
-            ],
-          },
-          {
-            kind: "p",
-            parts: [
-              text(
-                "The Texas State Affordable Housing Corporation (TSAHC), a nonprofit created by the Texas Legislature, also offers loans and down payment assistance. Names to review on TSAHC's official site:",
-              ),
-            ],
-          },
-          {
-            kind: "ul",
-            items: [
-              [text("Home Sweet Texas Home Loan Program")],
-              [text("Homes for Texas Heroes Program")],
-              [
-                text(
-                  "Mortgage Credit Certificates, when available, for first-time buyers who meet program rules",
-                ),
-              ],
-            ],
-          },
-          {
-            kind: "p",
-            parts: [
-              external(
-                "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
-                "Official TSAHC page",
-              ),
-            ],
-          },
-          {
-            kind: "p",
-            parts: [
-              text(
-                "HomeLoanAgents does not claim on this page to be a participating lender for these programs. Check the official sites for current rules and participating lenders.",
-              ),
-            ],
-          },
+          { kind: "programs" },
         ],
       },
       {
+        id: "limits",
         heading: "FHA and conforming loan limits in Texas",
+        icon: "map",
         blocks: [
           {
             kind: "p",
@@ -536,6 +766,7 @@ const stateHubs: StateHub[] = [
             ],
           },
           loanLimitLinks,
+          { kind: "lookups" },
           {
             kind: "p",
             parts: [
@@ -549,7 +780,9 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "closing",
         heading: "Closing costs and customs in Texas",
+        icon: "doc",
         blocks: [
           {
             kind: "p",
@@ -580,8 +813,15 @@ const stateHubs: StateHub[] = [
             kind: "p",
             parts: [
               text(
-                "Other common items include title endorsements, survey charges when needed, recording charges, prepaid items, and any homeowners association transfer charges. Who pays which item is set by the contract and local custom. This page is general information, not a Closing Disclosure or a quote.",
+                "Other common items include title endorsements, survey charges when needed, recording charges, prepaid items, and any homeowners association transfer charges. Who pays which item is set by the contract and local custom.",
               ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text("This page is general information, not a Closing Disclosure or a quote."),
             ],
           },
           {
@@ -600,7 +840,9 @@ const stateHubs: StateHub[] = [
         ],
       },
       {
+        id: "talk",
         heading: "Talk with HomeLoanAgents",
+        icon: "chat",
         blocks: [
           {
             kind: "p",
