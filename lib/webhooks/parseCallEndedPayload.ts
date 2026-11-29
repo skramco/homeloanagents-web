@@ -196,6 +196,11 @@ function collectDistinctEmails(text: string): string[] {
   return [...unique];
 }
 
+/** Same confirmed-address check the call-ended parser uses for stored and spoken emails. */
+export function normalizeConfirmedEmail(value: string | null | undefined): string | null {
+  return normalizeEmail(value).email;
+}
+
 function normalizeEmail(value: string | null | undefined): { email: string | null; spoken: boolean } {
   if (!value || !value.trim()) {
     return { email: null, spoken: false };

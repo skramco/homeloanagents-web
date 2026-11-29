@@ -8,6 +8,13 @@ import { generateRecap } from "@/lib/call-recap/generateRecap";
 import { planRecapSend } from "@/lib/call-recap/guardrails";
 import { getSupabaseAdmin, type CallLeadRow } from "@/lib/supabase/admin";
 import { parseCallEndedPayload } from "@/lib/webhooks/parseCallEndedPayload";
+import {
+  phoneLast10,
+  resolveRecapEmail,
+  type BorrowerProfileEmailCandidate,
+  type CallLeadEmailCandidate,
+  type ResolveRecapEmailResult,
+} from "@/lib/webhooks/resolveRecapEmail";
 import { verifyXaiWebhookRequest } from "@/lib/webhooks/verifyXaiWebhook";
 
 export const runtime = "nodejs";
@@ -102,11 +109,54 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!email) {
-    return Response.json(
-      { status: "stored_without_email", call_id: callId },
-      { status: 200 },
-    );
+  let recipient = email;
+  let emailFromPhoneMatch: string | null = null;
+
+  if (!recipient) {
+    const last10 = phoneLast10(phone);
+    if (!last10) {
+      const resolution = resolveRecapEmail({
+        capturedEmail: null,
+        phone,
+        currentCallId: callId,
+        callLeads: [],
+        borrowerProfiles: [],
+      });
+      logRecapEmailResolution(callId, resolution);
+      return Response.json(
+        { status: "stored_without_email", call_id: callId },
+        { status: 200 },
+      );
+    }
+
+    const loaded = await loadPhoneMatchCandidates(supabase, last10, callId);
+    if (loaded.error) {
+      console.error("phone match lookup failed", {
+        call_id: callId,
+        phone_last4: last10.slice(-4),
+        message: loaded.error,
+      });
+      return Response.json({ error: "Database error" }, { status: 500 });
+    }
+
+    const resolution = resolveRecapEmail({
+      capturedEmail: null,
+      phone,
+      currentCallId: callId,
+      callLeads: loaded.callLeads,
+      borrowerProfiles: loaded.borrowerProfiles,
+    });
+    logRecapEmailResolution(callId, resolution);
+
+    if (resolution.path !== "phone_match" || !resolution.email) {
+      return Response.json(
+        { status: "stored_without_email", call_id: callId },
+        { status: 200 },
+      );
+    }
+
+    recipient = resolution.email;
+    emailFromPhoneMatch = resolution.email;
   }
 
   const resendKey = process.env.RESEND_API_KEY;
@@ -121,7 +171,7 @@ export async function POST(request: Request) {
   const { error: sendError } = await resend.emails.send(
     {
       from: "HomeLoanAgents <notifications@mail.homeloanagents.com>",
-      to: [email],
+      to: [recipient],
       replyTo: "support@homeloanagents.com",
       subject: RECAP_SUBJECT,
       html,
@@ -136,9 +186,13 @@ export async function POST(request: Request) {
   }
 
   const sentAt = new Date().toISOString();
+  const sentPatch: { recap_sent_at: string; email?: string } = { recap_sent_at: sentAt };
+  if (emailFromPhoneMatch) {
+    sentPatch.email = emailFromPhoneMatch;
+  }
   const { error: markSentError } = await supabase
     .from("call_leads")
-    .update({ recap_sent_at: sentAt })
+    .update(sentPatch)
     .eq("call_id", callId)
     .is("recap_sent_at", null);
 
@@ -154,4 +208,135 @@ export async function POST(request: Request) {
     },
     { status: 200 },
   );
+}
+
+const PHONE_MATCH_PAGE_SIZE = 1000;
+const PHONE_MATCH_MAX_PAGES = 20;
+
+function logRecapEmailResolution(callId: string, resolution: ResolveRecapEmailResult): void {
+  const phoneLast4 = resolution.phoneLast4;
+  const matchCount = resolution.matchCount;
+  const distinctEmailCount = resolution.distinctEmailCount;
+
+  if (resolution.path === "phone_match") {
+    console.info("call recap phone_match", {
+      call_id: callId,
+      source: resolution.source,
+      phone_last4: phoneLast4,
+      match_count: matchCount,
+      distinct_email_count: distinctEmailCount,
+    });
+    return;
+  }
+
+  if (resolution.path === "phone_match_none") {
+    console.info("call recap phone_match_none", {
+      call_id: callId,
+      phone_last4: phoneLast4,
+      match_count: matchCount,
+      distinct_email_count: distinctEmailCount,
+    });
+    return;
+  }
+
+  if (resolution.path === "phone_match_ambiguous") {
+    console.info("call recap phone_match_ambiguous", {
+      call_id: callId,
+      phone_last4: phoneLast4,
+      match_count: matchCount,
+      distinct_email_count: distinctEmailCount,
+    });
+    return;
+  }
+
+  if (resolution.path === "phone_missing_or_invalid") {
+    console.info("call recap stored_without_email", {
+      call_id: callId,
+      reason: "phone_missing_or_invalid",
+      phone_last4: phoneLast4,
+    });
+  }
+}
+
+async function loadPhoneMatchCandidates(
+  supabase: ReturnType<typeof getSupabaseAdmin>,
+  last10: string,
+  currentCallId: string,
+): Promise<{
+  error: string | null;
+  callLeads: CallLeadEmailCandidate[];
+  borrowerProfiles: BorrowerProfileEmailCandidate[];
+}> {
+  const empty = { callLeads: [], borrowerProfiles: [] };
+  if (!/^\d{10}$/.test(last10)) {
+    return { error: "phone match key was not 10 digits", ...empty };
+  }
+  const last4 = last10.slice(-4);
+
+  // Last-4 narrows the read. resolveRecapEmail keeps only an exact last-10 match.
+  const leads = await loadPages(
+    (from, to) =>
+      supabase
+        .from("call_leads")
+        .select("id, call_id, phone, email")
+        .not("email", "is", null)
+        .not("phone", "is", null)
+        .neq("call_id", currentCallId)
+        .ilike("phone", `%${last4}%`)
+        .order("id", { ascending: true })
+        .range(from, to),
+  );
+  if ("error" in leads) {
+    return { error: leads.error, ...empty };
+  }
+
+  const profiles = await loadPages(
+    (from, to) =>
+      supabase
+        .from("borrower_profiles")
+        .select("id, phone, email")
+        .not("email", "is", null)
+        .not("phone", "is", null)
+        .ilike("phone", `%${last4}%`)
+        .order("id", { ascending: true })
+        .range(from, to),
+  );
+  if ("error" in profiles) {
+    return { error: profiles.error, ...empty };
+  }
+
+  return {
+    error: null,
+    callLeads: leads.rows.map((row) => ({
+      callId: String(row.call_id ?? ""),
+      phone: row.phone == null ? null : String(row.phone),
+      email: row.email == null ? null : String(row.email),
+    })),
+    borrowerProfiles: profiles.rows.map((row) => ({
+      phone: row.phone == null ? null : String(row.phone),
+      email: row.email == null ? null : String(row.email),
+    })),
+  };
+}
+
+async function loadPages(
+  fetchPage: (
+    from: number,
+    to: number,
+  ) => PromiseLike<{ data: Record<string, unknown>[] | null; error: { message: string } | null }>,
+): Promise<{ rows: Record<string, unknown>[] } | { error: string }> {
+  const rows: Record<string, unknown>[] = [];
+  for (let page = 0; page < PHONE_MATCH_MAX_PAGES; page += 1) {
+    const from = page * PHONE_MATCH_PAGE_SIZE;
+    const { data, error } = await fetchPage(from, from + PHONE_MATCH_PAGE_SIZE - 1);
+    if (error) {
+      return { error: error.message };
+    }
+    const batch = data ?? [];
+    rows.push(...batch);
+    if (batch.length < PHONE_MATCH_PAGE_SIZE) {
+      return { rows };
+    }
+  }
+  return { error: "phone match candidate page limit reached" };
 }
