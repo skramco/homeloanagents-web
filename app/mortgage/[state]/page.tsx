@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ContentPage } from "@/components/ContentPage";
-import { RichText, StateHubArticle } from "@/components/StateHubArticle";
+import { HeroPreload, StateHubArticle, StateHubJsonLd } from "@/components/StateHubArticle";
 import { getLiveStateHubs, getStateHub } from "@/lib/stateHubs";
 
 type StatePageProps = {
@@ -23,6 +22,18 @@ export async function generateMetadata({ params }: StatePageProps): Promise<Meta
     description: hub.description,
     alternates: { canonical: hub.canonicalPath },
     robots: { index: true, follow: true },
+    openGraph: hub.hero
+      ? {
+          images: [
+            {
+              url: `/images/states/${hub.slug}-og.jpg`,
+              width: 1200,
+              height: 630,
+              alt: hub.hero.alt,
+            },
+          ],
+        }
+      : undefined,
   };
 }
 
@@ -34,8 +45,10 @@ export default async function StateHubPage({ params }: StatePageProps) {
   }
 
   return (
-    <ContentPage title={hub.h1} lead={<RichText parts={hub.lead} />}>
+    <>
+      {hub.hero ? <HeroPreload hero={hub.hero} /> : null}
+      <StateHubJsonLd hub={hub} />
       <StateHubArticle hub={hub} />
-    </ContentPage>
+    </>
   );
 }

@@ -8,9 +8,33 @@ type FaqSectionProps = {
   id?: string;
   /** Hub articles sit inside the content column and should not use marketing section padding. */
   plain?: boolean;
+  /** Native details accordion. Answers stay in the DOM. */
+  accordion?: boolean;
 };
 
-export function FaqSection({ title = "Frequently asked questions", items, id, plain = false }: FaqSectionProps) {
+export function FaqSection({
+  title = "Frequently asked questions",
+  items,
+  id,
+  plain = false,
+  accordion = false,
+}: FaqSectionProps) {
+  if (accordion) {
+    return (
+      <section id={id} className="sh-section">
+        <h2 className="sh-h2">{title}</h2>
+        <div className="sh-faq">
+          {items.map((item, index) => (
+            <details key={item.q} open={index === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   const list = (
     <dl className="faq-list">
       {items.map((item) => (
