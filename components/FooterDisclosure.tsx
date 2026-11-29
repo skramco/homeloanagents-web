@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { EqualHousingLenderLogo } from "@/components/EqualHousingLenderLogo";
-import { UffPhoneLink } from "@/components/UffPhone";
 import {
   COMPANY_NMLS,
+  HLA_CONSUMER_PHONE,
+  HLA_CONSUMER_PHONE_TEL,
   MLO_NMLS,
   MLO_NAME,
   NMLS_CONSUMER_ACCESS,
   UFF_PRINCIPAL_OFFICE,
 } from "@/lib/constants";
-import { LICENSED_STATES } from "@/lib/licenseStates";
+import { LOANS_AVAILABLE_LINE } from "@/lib/licensedStates";
 
 const MLO_NMLS_URL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
 
@@ -21,14 +22,14 @@ export function FooterDisclosure() {
         <a href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">
           www.nmlsconsumeraccess.org
         </a>
-        ). {UFF_PRINCIPAL_OFFICE}. <UffPhoneLink corporate />. Loan officer: {MLO_NAME}, NMLS #{MLO_NMLS} (
+        ). {UFF_PRINCIPAL_OFFICE}. <a href={HLA_CONSUMER_PHONE_TEL}>{HLA_CONSUMER_PHONE}</a>. Loan officer: {MLO_NAME}, NMLS #{MLO_NMLS} (
         <a href={MLO_NMLS_URL} target="_blank" rel="noopener noreferrer">
           NMLS Consumer Access
         </a>
         ). For licensing information, go to: www.nmlsconsumeraccess.org.
       </p>
       <p className="footer-ehl-line">
-        <EqualHousingLenderLogo /> Equal Housing Lender. Loans available in {LICENSED_STATES}. State license
+        <EqualHousingLenderLogo /> Equal Housing Lender. {LOANS_AVAILABLE_LINE} State license
         details: <Link href="/licensing">Licensing &amp; Disclosures</Link>.
       </p>
       <p>

@@ -1,5 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
+  HLA_CONSUMER_PHONE,
+  HLA_CONSUMER_PHONE_TEL,
   INBOUND_VOICE_AGENT_ARIA_LABEL,
   INBOUND_VOICE_AGENT_CTA,
   UFF_CONSUMER_PHONE,
@@ -39,6 +41,7 @@ export function UffPhoneLink({ className, voiceAgent, corporate, style }: UffPho
 const PHONE_LINK_TARGETS = [
   { display: UFF_CORPORATE_PHONE_OF_RECORD, tel: UFF_CORPORATE_PHONE_TEL },
   { display: UFF_CONSUMER_PHONE, tel: UFF_CONSUMER_PHONE_TEL },
+  { display: HLA_CONSUMER_PHONE, tel: HLA_CONSUMER_PHONE_TEL },
 ] as const;
 
 /** Turns display phone strings in copy into tel links (for plain-text license lines). */
