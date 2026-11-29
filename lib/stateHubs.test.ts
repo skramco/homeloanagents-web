@@ -30,9 +30,9 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes California and Texas as live licensed hubs", () => {
+  it("includes Arizona, California, Florida, and Texas as live licensed hubs", () => {
     const slugs = liveStateSlugs();
-    assert.deepEqual(slugs, ["california", "texas"]);
+    assert.deepEqual(slugs, ["arizona", "california", "florida", "texas"]);
     for (const slug of slugs) {
       const hub = getStateHub(slug);
       assert.equal(hub?.status, "licensed");
@@ -41,8 +41,8 @@ describe("state hubs", () => {
   });
 
   it("excludes a not-live slug", () => {
-    assert.equal(getStateHub("florida"), undefined);
-    assert.equal(liveStateSlugs().includes("florida"), false);
+    assert.equal(getStateHub("alabama"), undefined);
+    assert.equal(liveStateSlugs().includes("alabama"), false);
   });
 
   it("labels every live external link", () => {
@@ -168,5 +168,82 @@ describe("state hubs", () => {
     assert.match(washington, /d\/b\/a UFF West Funding Corp/);
     assert.match(washington, /Mark Ramirez, MLO-1192984, NMLS #1192984/);
     assert.equal(hubLicenseCard("CA").length, 3);
+  });
+
+  it("matches Florida and Arizona metadata, intros, and program summaries", () => {
+    const florida = getStateHub("florida");
+    const arizona = getStateHub("arizona");
+    assert.equal(florida?.title, "Florida home loans");
+    assert.equal(
+      florida?.description,
+      "Licensed Florida mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(florida?.canonicalPath, "/mortgage/florida");
+    assert.equal(florida?.h1, "Florida home loans with HomeLoanAgents");
+    assert.equal(
+      florida?.intro,
+      "Maybe it is a pastel bungalow with palms out front, a condo near the water, or a little more room inland. Wherever your Florida home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      florida?.programs?.map((program) => program.summary),
+      [
+        "The official Florida Housing first-mortgage program for eligible first-time buyers, offered through participating lenders.",
+        "A Florida Housing down payment and closing cost assistance program used with a Florida Housing first mortgage. Terms and eligibility are set by Florida Housing.",
+        "A Florida Housing down payment and closing cost assistance second mortgage. Terms and eligibility are set by Florida Housing.",
+        "A Florida Housing program for eligible Florida workforce occupations, servicemembers, and veterans. Terms and eligibility are set by Florida Housing.",
+      ],
+    );
+    assert.equal(arizona?.title, "Arizona home loans");
+    assert.equal(
+      arizona?.description,
+      "Licensed Arizona mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(arizona?.canonicalPath, "/mortgage/arizona");
+    assert.equal(arizona?.h1, "Arizona home loans with HomeLoanAgents");
+    assert.equal(
+      arizona?.intro,
+      "Maybe it is an adobe home with a saguaro in the yard, a stucco house in a growing suburb, or a little more room at the edge of town. Wherever your Arizona home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      arizona?.programs?.map((program) => program.summary),
+      [
+        "An Arizona IDA down payment and closing cost assistance program, offered statewide through participating lenders. Terms and eligibility are set by the Arizona IDA.",
+        "Official homebuyer program information published by the Arizona Department of Housing. Terms and availability are set by the agency and can change.",
+      ],
+    );
+  });
+
+  it("keeps state MLO numbers off Florida and Arizona hub cards", () => {
+    for (const slug of ["florida", "arizona"] as const) {
+      const license = getStateHub(slug)?.license?.map((row) => `${row.label}: ${row.value}`).join("\n");
+      assert.match(license ?? "", /NMLS #34381/);
+      assert.match(license ?? "", /NMLS #1192984/);
+      const officer = getStateHub(slug)?.license?.find((row) => row.label === "Loan officer");
+      assert.equal(officer?.value, "Mark Ramirez, NMLS #1192984.");
+      assert.equal((officer?.value ?? "").includes("LO105507"), false);
+      assert.equal((officer?.value ?? "").includes("LO-1034683"), false);
+    }
+    const florida = getStateHub("florida")?.license?.map((row) => row.value).join(" ");
+    const arizona = getStateHub("arizona")?.license?.map((row) => row.value).join(" ");
+    assert.match(florida ?? "", /MLD506/);
+    assert.match(arizona ?? "", /BK-2015110/);
+  });
+
+  it("keeps dollar amounts and rate figures out of Florida and Arizona program and limit copy", () => {
+    for (const slug of ["florida", "arizona"] as const) {
+      const hub = getStateHub(slug);
+      const limits = hub?.sections.find((section) => section.id === "limits");
+      const copy = JSON.stringify({
+        limits,
+        programs: hub?.programs,
+        programsNote: hub?.programsNote,
+        closing: hub?.closingCosts,
+      });
+      assert.equal(copy.includes("$"), false, slug);
+      assert.equal(copy.includes("%"), false, slug);
+      assert.equal(/\bAPR\b/.test(copy), false, slug);
+      assert.equal(copy.includes("832,750"), false, slug);
+      assert.equal(copy.includes("Arizona Is Home"), false, slug);
+    }
   });
 });
