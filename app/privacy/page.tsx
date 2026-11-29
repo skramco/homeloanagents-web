@@ -13,21 +13,14 @@ export const metadata: Metadata = {
     "Privacy policy and GLBA privacy notice for HomeLoanAgents, a trade name of United Fidelity Funding Corp., NMLS #34381.",
 };
 
-const DRAFT_NOTICE =
-  "Draft pending counsel and compliance review." as const;
-
 export default function PrivacyPage() {
   return (
     <article className="prose-page">
-      <p className="policy-draft-notice" role="note">
-        <strong>{DRAFT_NOTICE}</strong>
-      </p>
-
       <h1>HomeLoanAgents privacy policy</h1>
       <p>
         HomeLoanAgents is a trade name of United Fidelity Funding Corp., NMLS #34381, {UFF_PRINCIPAL_OFFICE}.
       </p>
-      <p>Last updated: November 27, 2026 (draft).</p>
+      <p>Last updated: November 29, 2026.</p>
 
       <h2>What we collect</h2>
       <p>
