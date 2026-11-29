@@ -97,7 +97,7 @@ export type ProgramTrustConfig = {
   programNotes?: ProgramNote[];
   closingCompliance: string;
   subnavCta?: { href: string; label: string };
-  embedIllustrativeTool?: "mortgage-payment" | "affordability";
+  embedIllustrativeTool?: "mortgage-cost" | "affordability" | "refinance";
 };
 
 const flatFeeAmount = "Flat";

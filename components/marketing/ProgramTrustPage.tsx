@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AffordabilityCalculator } from "@/components/AffordabilityCalculator";
-import { MortgagePaymentCalculator } from "@/components/MortgagePaymentCalculator";
+import { DettCalculatorEmbed } from "@/components/DettCalculatorEmbed";
 import type { ProgramTrustConfig } from "@/lib/programTrustContent";
 import { BORROWER_CONTACT_CHANNELS } from "@/lib/constants";
 import { ProgramDocumentChecklist } from "./ProgramDocumentChecklist";
@@ -279,11 +278,7 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
                 affordability depend on underwriting, taxes, insurance, and program guidelines.
               </p>
             </header>
-            {config.embedIllustrativeTool === "mortgage-payment" ? (
-              <MortgagePaymentCalculator />
-            ) : (
-              <AffordabilityCalculator />
-            )}
+            <DettCalculatorEmbed slug={config.embedIllustrativeTool} />
           </div>
         </section>
       ) : null}
