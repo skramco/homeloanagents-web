@@ -112,4 +112,17 @@ Copy from [`.env.example`](./.env.example):
 | `XAI_API_KEY` | Optional recap copy via `https://api.x.ai/v1/chat/completions` (safe generic template if missing) |
 | `RESEND_API_KEY` | Send from `notifications@mail.homeloanagents.com` (verified Resend domain `mail.homeloanagents.com`), with Reply-To `support@homeloanagents.com` |
 | `SUPABASE_URL` | UFF Loans Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only writes to `call_leads` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only writes to `call_leads` and `inbound_sms` |
+| `TWILIO_AUTH_TOKEN` | Twilio Console, Account Info, Auth Token. Verifies `POST /api/twilio/inbound-sms`. If unset, that route returns 503. |
+
+## Inbound SMS (Twilio)
+
+Twilio posts inbound texts for the HomeLoanAgents number here. The route checks `X-Twilio-Signature`, stores the message on `inbound_sms` (matched to `call_leads` by E.164 phone), and emails `support@homeloanagents.com` from `notifications@mail.homeloanagents.com`. The response is empty TwiML, so there is no automatic reply. STOP, HELP, and the other Advanced Opt-Out keywords are saved and not emailed.
+
+| Item | Value |
+| --- | --- |
+| **URL** | `https://homeloanagents.com/api/twilio/inbound-sms` |
+| **Method** | `POST` |
+| **Auth** | `X-Twilio-Signature` using `TWILIO_AUTH_TOKEN` |
+
+Apply `supabase/migrations/20261130183000_inbound_sms.sql` on the same Supabase project as `call_leads` (UFF Loans). RLS is on and there are no policies, so only the service role can read or write the table. Paste the file in the Supabase SQL editor, or run `supabase db push` against that project.
