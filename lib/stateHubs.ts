@@ -120,7 +120,8 @@ const COMPANY_CARD = "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #
 const HUB_LO_OVERRIDE: Partial<Record<LicensedStateCode, string>> = {
   AZ: "Loan officer: Mark Ramirez, NMLS #1192984.",
   FL: "Loan officer: Mark Ramirez, NMLS #1192984.",
-  WA: "Loan officer: Mark Ramirez, MLO-1192984, NMLS #1192984.",
+  WA: "Loan officer: Mark Ramirez (MLO-1192984), NMLS #1192984.",
+  NV: "Loan officer: Mark Ramirez, NMLS #1192984.",
 };
 
 /** License card rows for a future or live hub. Does not change /licensing copy. */
@@ -1155,6 +1156,318 @@ const stateHubs: StateHub[] = [
   {
     status: "licensed",
     live: true,
+    slug: "nevada",
+    code: "NV",
+    name: "Nevada",
+    title: "Nevada home loans",
+    description:
+      "Licensed Nevada mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/nevada",
+    h1: "Nevada home loans with HomeLoanAgents",
+    indexLabel: "Nevada home loans",
+    indexSummary:
+      "Licensed in Nevada. Nevada Housing Division programs, loan-limit lookups, and real property transfer tax and closing customs.",
+    hero: {
+      base: "/images/states/nevada-hero",
+      alt: "Sunlit desert-modern stucco home with a covered patio, native grasses, and mountain views at sunset",
+      focal: { x: 70, y: 50 },
+      credit: "Illustrative Nevada neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a desert-modern home with mountain views, a house in the valley, or a little more room at the edge of town. Wherever your Nevada home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      { icon: "shield", title: "Licensed in Nevada", text: "Mortgage Company License from the Nevada Division of Mortgage Lending." },
+      { icon: "stamp", title: "Real property transfer tax", text: "Nevada collects it when many deeds are recorded." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "Home Is Possible and other Nevada Housing Division programs." },
+    ],
+    license: hubLicenseCard("NV"),
+    programs: [
+      {
+        icon: "home",
+        name: "Home Is Possible",
+        agency: "Nevada Housing Division",
+        summary:
+          "A Nevada Housing Division first-mortgage program with down payment or closing cost assistance, offered statewide through participating lenders. First-time buyer status is not required. Terms and eligibility are set by the Division.",
+        href: "https://www.homeispossiblenv.org/home-possible",
+        linkLabel: "Read about Home Is Possible",
+      },
+      {
+        icon: "key",
+        name: "Home Is Possible for First-Time Homebuyers",
+        agency: "Nevada Housing Division",
+        summary:
+          "A Nevada Housing Division program for eligible first-time buyers, with down payment assistance that can also be used for closing costs. Terms and eligibility are set by the Division.",
+        href: "https://www.homeispossiblenv.org/home-possible-program",
+        linkLabel: "Read about the first-time buyer program",
+      },
+      {
+        icon: "coins",
+        name: "Home First",
+        agency: "Nevada Housing Division",
+        summary:
+          "A Nevada Housing Division first-time buyer program. Terms, residency rules, and eligibility are set by the Division and can change.",
+        href: "https://www.homeispossiblenv.org/home-first-program",
+        linkLabel: "Read about Home First",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a Nevada Housing Division participating lender. Check the Division's official Home Is Possible site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Nevada, real property transfer tax, county loan limits, and closing customs each follow local and state rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Real property transfer tax",
+          text: [
+            text(
+              "Nevada imposes this tax on transfers of real property, collected when the deed is recorded. The amount depends on the value and the county. This page does not quote a tax amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and escrow",
+          text: [
+            text("A title company or escrow agent usually handles a Nevada purchase, including title insurance and recording."),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the county recorder. A Declaration of Value is typically required at recording."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Nevada purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Nevada mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Nevada FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#nevada", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Nevada loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Nevada",
+        icon: "home",
+        highlight: {
+          text: "Home Is Possible for First-Time Homebuyers and Home First generally treat you as a first-time buyer if you have not owned a primary residence in the last three years. Home Is Possible does not require first-time buyer status. Confirm those definitions, and any residency or education rules, on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Nevada Housing Division and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Nevada housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Nevada Housing Division offers first-mortgage and down payment assistance programs through lenders it has authorized, including its Home Is Possible programs.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Nevada",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Nevada",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Nevada purchases typically close in escrow with a title company or escrow agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Nevada imposes a Real Property Transfer Tax on transfers of real property, collected by the county recorder when the deed is recorded. Under state law, the buyer and the seller are jointly and severally liable; who pays at closing is usually set by the contract. A Declaration of Value is typically required. See the ",
+              ),
+              external(
+                "https://tax.nv.gov/tax-types/real-property-transfer-tax/",
+                "Nevada Department of Taxation Real Property Transfer Tax page",
+              ),
+              text(
+                ". This page does not quote a tax amount. Your escrow or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Nevada purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Nevada?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp. holds a Nevada Mortgage Company License issued by the Nevada Division of Mortgage Lending, NMLS #34381. The company's office of record on this page is 1300 NW Briarcliff Pkwy, Ste 275, Kansas City, MO 64150, and the consumer phone is (417) 524-3687. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Nevada?",
+        a: [
+          text(
+            "The Nevada Housing Division publishes first-mortgage and down payment assistance programs, including Home Is Possible, Home Is Possible for First-Time Homebuyers, and Home First, on its official site. Eligibility, education requirements, and participating lenders are set by the Division and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Nevada county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Nevada charge a real property transfer tax?",
+        a: [
+          text(
+            "Yes. Nevada imposes a Real Property Transfer Tax on transfers of real property, collected by the county recorder when the deed is recorded. The amount depends on the value and the county. Ask your escrow or closing agent, or use the Nevada Department of Taxation page, for what applies to your property. This page does not quote a tax amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Nevada property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
     slug: "texas",
     code: "TX",
     name: "Texas",
@@ -1532,6 +1845,327 @@ const stateHubs: StateHub[] = [
         a: [
           text(
             "Yes. Article XVI, Section 50(a)(6) of the Texas Constitution sets special rules for many homestead-secured home-equity loans, separate from an ordinary purchase-money mortgage. Read the official statute and talk with a licensed loan officer before you rely on a summary.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "washington",
+    code: "WA",
+    name: "Washington",
+    title: "Washington home loans",
+    description:
+      "Licensed Washington mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/washington",
+    h1: "Washington home loans with HomeLoanAgents",
+    indexLabel: "Washington home loans",
+    indexSummary:
+      "Licensed in Washington. Washington State Housing Finance Commission programs, loan-limit lookups, and real estate excise tax and closing customs.",
+    hero: {
+      base: "/images/states/washington-hero",
+      alt: "Sunlit forest-green Craftsman home with a front porch, evergreens, and a glimpse of water at golden hour",
+      focal: { x: 68, y: 50 },
+      credit: "Illustrative Washington neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a Craftsman with evergreens out front, a condo near the water, or a little more room inland. Wherever your Washington home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      { icon: "shield", title: "Licensed in Washington", text: "Consumer Loan Company License from the Washington Department of Financial Institutions." },
+      { icon: "stamp", title: "Real estate excise tax", text: "Washington imposes it on many transfers of real property." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "Home Advantage, House Key Opportunity, and Commission down payment help." },
+    ],
+    license: hubLicenseCard("WA"),
+    programs: [
+      {
+        icon: "home",
+        name: "Home Advantage",
+        agency: "Washington State Housing Finance Commission",
+        summary:
+          "A Commission first-mortgage program available through participating lenders, with down payment assistance options. First-time buyer status is not required. Terms and eligibility are set by the Commission.",
+        href: "https://heretohome.org/loans/home-advantage/",
+        linkLabel: "Read about Home Advantage",
+      },
+      {
+        icon: "key",
+        name: "House Key Opportunity",
+        agency: "Washington State Housing Finance Commission",
+        summary:
+          "A Commission first-mortgage program generally aimed at first-time buyers, with published exceptions for Target Area purchases and honorably discharged veterans. Terms and eligibility are set by the Commission.",
+        href: "https://heretohome.org/loans/house-key-opportunity/",
+        linkLabel: "Read about House Key Opportunity",
+      },
+      {
+        icon: "coins",
+        name: "Commission down payment assistance",
+        agency: "Washington State Housing Finance Commission",
+        summary:
+          "The Commission publishes down payment assistance options that are used with its first-mortgage programs. Terms, availability, and repayment rules are set by the Commission.",
+        href: "https://heretohome.org/downpayment-assistance/",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "sun",
+        name: "Homebuyer education",
+        agency: "Washington State Housing Finance Commission",
+        summary:
+          "Commission-sponsored homebuyer education is required to use Commission home loan programs. Confirm current class and certificate rules on the official page.",
+        href: "https://heretohome.org/homebuyer-education-class-info/",
+        linkLabel: "Find homebuyer education",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a Washington State Housing Finance Commission participating lender. Check the Commission's official Here to Home site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Washington, real estate excise tax, county loan limits, and closing customs each follow local and state rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Real estate excise tax",
+          text: [
+            text(
+              "Washington imposes this tax on many transfers of real property. The amount depends on the sale and the location. This page does not quote a tax amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and escrow",
+          text: [
+            text("A title company or escrow agent usually handles a Washington purchase, including title insurance and recording."),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the county recording official. Recording practices can vary by county."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Washington purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez (MLO-1192984), NMLS #1192984, is the Washington mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Washington FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#washington", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Washington loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Washington",
+        icon: "home",
+        highlight: {
+          text: "House Key Opportunity generally treats you as a first-time buyer if you have not owned and occupied a primary residence in the last three years, with published exceptions for Target Area purchases and honorably discharged veterans. Home Advantage does not require first-time buyer status. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Washington State Housing Finance Commission and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Washington housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Washington State Housing Finance Commission, through its Here to Home programs, offers first-mortgage and down payment assistance options through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Washington",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Washington",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Washington purchases typically close in escrow with a title company or escrow agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Washington imposes a real estate excise tax on many transfers of real property. See the ",
+              ),
+              external(
+                "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax",
+                "Washington Department of Revenue real estate excise tax page",
+              ),
+              text(
+                ". This page does not quote a tax amount. The tax is generally payable to the county treasurer, and a real estate excise tax affidavit is typically filed with the conveyance. Your escrow or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Washington purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez (MLO-1192984), NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Washington?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp. d/b/a UFF West Funding Corp., powered by United Fidelity Funding Corp., NMLS #34381, holds a Consumer Loan Company License issued by the Washington Department of Financial Institutions. Mark Ramirez (MLO-1192984), NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Washington?",
+        a: [
+          text(
+            "The Washington State Housing Finance Commission publishes first-mortgage and down payment assistance programs, including Home Advantage and House Key Opportunity, on its official Here to Home site. Eligibility, education requirements, and participating lenders are set by the Commission and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Washington county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Washington charge a real estate excise tax?",
+        a: [
+          text(
+            "Yes. Washington imposes a real estate excise tax on many transfers of real property. The amount depends on the sale and the location. Ask your escrow or closing agent, or use the Washington Department of Revenue page, for what applies to your property. This page does not quote a tax amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Washington property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
           ),
         ],
       },
