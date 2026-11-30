@@ -4,13 +4,14 @@
  * Sunday and confirmedDate is the immediately preceding Friday. Weekday is
  * taken from the Pacific date key, not the local clock. Edit this file to
  * update the day or the figures.
- * APRs and payments: Sentinel 1:54 PM PT, Nov 27, 2026 (real Vesta fees).
+ * Figures confirmed 11/30/2026 from Vesta quotes at 8:02 to 8:03 AM PT.
+ * APR fees unchanged from Sentinel's 11/27 calculation.
  */
 export const feeExampleConfig = {
-  confirmedDate: "2026-11-27",
+  confirmedDate: "2026-11-30",
 
-  asOfDate: "11/27/2026",
-  asOfDateTime: "11/27/2026, 1:18 p.m. PT",
+  asOfDate: "11/30/2026",
+  asOfDateTime: "11/30/2026, 8:03 a.m. PT",
 
   flatOriginationFee: 3500,
   sliderMin: 100_000,
@@ -28,7 +29,7 @@ export const feeExampleConfig = {
       id: 1,
       label: "Example 1",
       loanType: "UFF conventional conforming 30-year fixed-rate purchase",
-      programName: "Path Conventional 30-Year Fixed",
+      programName: "Root Conventional 30-Year Fixed",
       purchasePrice: 428_572,
       downPayment: 128_572,
       downPaymentPercent: 30,
@@ -45,7 +46,7 @@ export const feeExampleConfig = {
       id: 2,
       label: "Example 2 (calculator basis)",
       loanType: "UFF conventional conforming 30-year fixed-rate purchase",
-      programName: "Path Conventional 30-Year Fixed",
+      programName: "Root Conventional 30-Year Fixed",
       purchasePrice: 857_143,
       downPayment: 257_143,
       downPaymentPercent: 30,
