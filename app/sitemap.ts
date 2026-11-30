@@ -5,7 +5,7 @@ const baseUrl = "https://homeloanagents.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-11-27");
-  const hubLastModified = new Date("2026-11-29");
+  const hubLastModified = new Date("2026-11-30");
   const paths = [
     "",
     "/contact",
