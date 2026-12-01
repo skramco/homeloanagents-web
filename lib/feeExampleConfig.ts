@@ -4,14 +4,14 @@
  * Sunday and confirmedDate is the immediately preceding Friday. Weekday is
  * taken from the Pacific date key, not the local clock. Edit this file to
  * update the day or the figures.
- * Figures confirmed 11/30/2026 from Vesta quotes at 8:02 to 8:03 AM PT.
- * APR fees unchanged from Sentinel's 11/27 calculation.
+ * Figures confirmed 12/1/2026 from Vesta quotes at 7:50 to 7:52 AM PT,
+ * Root Conv 30yr Fixed 6.750%, APRs per Sentinel's recompute, APR fees unchanged.
  */
 export const feeExampleConfig = {
-  confirmedDate: "2026-11-30",
+  confirmedDate: "2026-12-01",
 
-  asOfDate: "11/30/2026",
-  asOfDateTime: "11/30/2026, 8:03 a.m. PT",
+  asOfDate: "12/1/2026",
+  asOfDateTime: "12/1/2026, 7:50 a.m. PT",
 
   flatOriginationFee: 3500,
   sliderMin: 100_000,
@@ -19,8 +19,8 @@ export const feeExampleConfig = {
   sliderDefault: 600_000,
   sliderStep: 250,
 
-  inlineAprMinPercent: 6.676,
-  inlineAprMaxPercent: 6.769,
+  inlineAprMinPercent: 6.802,
+  inlineAprMaxPercent: 6.895,
   loanAmountRangeLow: 300_000,
   loanAmountRangeHigh: 832_750,
 
@@ -35,11 +35,11 @@ export const feeExampleConfig = {
       downPaymentPercent: 30,
       loanAmount: 300_000,
       ltvLabel: "70%",
-      apr: 6.769,
-      rate: 6.625,
+      apr: 6.895,
+      rate: 6.75,
       discountPoints: 0,
       lenderOriginationFee: 3500,
-      monthlyPI: 1920.93,
+      monthlyPI: 1945.79,
       termMonths: 360,
     },
     {
@@ -52,11 +52,11 @@ export const feeExampleConfig = {
       downPaymentPercent: 30,
       loanAmount: 600_000,
       ltvLabel: "70%",
-      apr: 6.697,
-      rate: 6.625,
+      apr: 6.822,
+      rate: 6.75,
       discountPoints: 0,
       lenderOriginationFee: 3500,
-      monthlyPI: 3841.87,
+      monthlyPI: 3891.59,
       termMonths: 360,
     },
     {
@@ -69,11 +69,11 @@ export const feeExampleConfig = {
       downPaymentPercent: 30,
       loanAmount: 832_750,
       ltvLabel: "70%",
-      apr: 6.676,
-      rate: 6.625,
+      apr: 6.802,
+      rate: 6.75,
       discountPoints: 0,
       lenderOriginationFee: 3500,
-      monthlyPI: 5332.19,
+      monthlyPI: 5401.20,
       termMonths: 360,
     },
   ],
