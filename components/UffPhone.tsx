@@ -6,26 +6,15 @@ import {
   INBOUND_VOICE_AGENT_CTA,
   UFF_CONSUMER_PHONE,
   UFF_CONSUMER_PHONE_TEL,
-  UFF_CORPORATE_PHONE_OF_RECORD,
-  UFF_CORPORATE_PHONE_TEL,
 } from "@/lib/constants";
 
 type UffPhoneLinkProps = {
   className?: string;
   voiceAgent?: boolean;
-  /** Licensee phone on file with regulators (855), not the inbound consumer line. */
-  corporate?: boolean;
   style?: CSSProperties;
 };
 
-export function UffPhoneLink({ className, voiceAgent, corporate, style }: UffPhoneLinkProps) {
-  if (corporate) {
-    return (
-      <a href={UFF_CORPORATE_PHONE_TEL} className={className} style={style}>
-        {UFF_CORPORATE_PHONE_OF_RECORD}
-      </a>
-    );
-  }
+export function UffPhoneLink({ className, voiceAgent, style }: UffPhoneLinkProps) {
   return (
     <a
       href={UFF_CONSUMER_PHONE_TEL}
@@ -39,7 +28,6 @@ export function UffPhoneLink({ className, voiceAgent, corporate, style }: UffPho
 }
 
 const PHONE_LINK_TARGETS = [
-  { display: UFF_CORPORATE_PHONE_OF_RECORD, tel: UFF_CORPORATE_PHONE_TEL },
   { display: UFF_CONSUMER_PHONE, tel: UFF_CONSUMER_PHONE_TEL },
   { display: HLA_CONSUMER_PHONE, tel: HLA_CONSUMER_PHONE_TEL },
 ] as const;
