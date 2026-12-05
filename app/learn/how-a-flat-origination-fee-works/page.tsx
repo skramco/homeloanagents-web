@@ -27,7 +27,7 @@ export default function Page() {
           <span className="eyebrow">Guide · Pricing &amp; fees</span>
           <h1>How a flat origination fee works, and when it saves you money</h1>
           <p className="lead muted">
-            A plain-English look at what lenders charge to make your loan, how percentage and flat pricing differ, and
+            A clear look at what lenders charge to make your loan, how percentage and flat pricing differ, and
             how to compare offers fairly.
           </p>
           <div className="a-meta">

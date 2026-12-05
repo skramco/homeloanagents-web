@@ -22,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/buy",
     "/refinance",
     "/why-homeloanagents",
+    "/learn/how-much-to-put-down-on-a-house",
+    "/learn/why-mortgage-payments-start-mostly-interest",
+    "/learn/debt-to-income-ratio-before-buying",
   ];
 
   const pages = paths.map((path) => ({
