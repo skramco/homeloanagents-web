@@ -30,9 +30,18 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Florida, Nevada, Texas, and Washington as live licensed hubs", () => {
+  it("includes Arizona, California, Florida, Illinois, Nevada, Oregon, Texas, and Washington as live licensed hubs", () => {
     const slugs = liveStateSlugs();
-    assert.deepEqual(slugs, ["arizona", "california", "florida", "nevada", "texas", "washington"]);
+    assert.deepEqual(slugs, [
+      "arizona",
+      "california",
+      "florida",
+      "illinois",
+      "nevada",
+      "oregon",
+      "texas",
+      "washington",
+    ]);
     for (const slug of slugs) {
       const hub = getStateHub(slug);
       assert.equal(hub?.status, "licensed");
@@ -318,14 +327,87 @@ describe("state hubs", () => {
     assert.equal(officer, "Mark Ramirez, NMLS #1192984.");
     assert.equal(officer.includes("NMLO-101021"), false);
     assert.equal(nv.includes("NMLO-101021"), false);
-    for (const slug of ["washington", "nevada"] as const) {
+    for (const slug of ["washington", "nevada", "illinois", "oregon"] as const) {
       assert.equal(existsSync(`public/images/states/${slug}-og.jpg`), true);
       assert.equal(existsSync(`public/images/states/${slug}-hero-wide-1280.avif`), true);
     }
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington and Nevada hub copy", () => {
-    for (const slug of ["washington", "nevada"] as const) {
+  it("matches Illinois and Oregon metadata, intros, program summaries, and license cards", () => {
+    const illinois = getStateHub("illinois");
+    const oregon = getStateHub("oregon");
+    assert.equal(illinois?.title, "Illinois home loans");
+    assert.equal(
+      illinois?.description,
+      "Licensed Illinois mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(illinois?.canonicalPath, "/mortgage/illinois");
+    assert.equal(illinois?.h1, "Illinois home loans with HomeLoanAgents");
+    assert.equal(
+      illinois?.indexSummary,
+      "Licensed in Illinois. Illinois Housing Development Authority programs, loan-limit lookups, and transfer tax and closing customs.",
+    );
+    assert.equal(
+      illinois?.intro,
+      "Maybe it is a limestone greystone on a tree-lined Chicago block, a suburban home with a little more yard, or a place downstate with room to grow. Wherever your Illinois home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      illinois?.programs?.map((program) => program.summary),
+      [
+        "An IHDA first-mortgage program with deferred down payment and closing cost assistance for first-time buyers, with published exceptions for eligible veterans and targeted-area purchases. Terms and eligibility are set by IHDA.",
+        "IHDA down payment and closing cost assistance options that pair with an IHDA first mortgage and are open to first-time and repeat buyers. Each option uses a different repayment structure. Terms, availability, and eligibility are set by IHDA.",
+        "IHDA lists pre-purchase counseling through its network of housing counseling agencies. Some IHDA programs require homeownership counseling before closing. Confirm current requirements with IHDA.",
+        "IHDA publishes a way to find lenders for its mortgage programs. Check IHDA's official page for current lenders and program rules.",
+      ],
+    );
+    const ilLicense = illinois?.license?.map((row) => `${row.label}: ${row.value}`).join("\n") ?? "";
+    assert.match(ilLicense, /United Fidelity Funding Corp\. d\/b\/a HomeLoanAgents, NMLS #34381\./);
+    assert.match(ilLicense, /MB\.6760568/);
+    assert.match(ilLicense, /Illinois Department of Financial and Professional Regulation/);
+    assert.match(ilLicense, /For licensing information, go to: www\.nmlsconsumeraccess\.org\./);
+    assert.equal(
+      illinois?.license?.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984, IL Mortgage Loan Originator License No. 031.0096925.",
+    );
+    assert.equal(JSON.stringify(illinois).includes("temporary authority"), false);
+
+    assert.equal(oregon?.title, "Oregon home loans");
+    assert.equal(
+      oregon?.description,
+      "Licensed Oregon mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(oregon?.canonicalPath, "/mortgage/oregon");
+    assert.equal(oregon?.h1, "Oregon home loans with HomeLoanAgents");
+    assert.equal(
+      oregon?.indexSummary,
+      "Licensed in Oregon. Oregon Housing and Community Services programs, loan-limit lookups, and transfer tax and closing customs.",
+    );
+    assert.equal(
+      oregon?.intro,
+      "Maybe it is a cedar-shingle home with firs and a misty valley view, a house in town, or a little more room at the edge of the woods. Wherever your Oregon home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      oregon?.programs?.map((program) => program.summary),
+      [
+        "An OHCS Flex Lending first-mortgage program for first-time buyers, with published exceptions for veterans and targeted-area purchases, and a down payment assistance option. Terms and eligibility are set by OHCS.",
+        "An OHCS Flex Lending first-mortgage program that does not require first-time buyer status, with a down payment assistance option. Terms and eligibility are set by OHCS.",
+        "OHCS publishes down payment assistance that can be paired with a Flex Lending first mortgage. Terms, availability, and repayment rules are set by OHCS.",
+        "OHCS partners with homeownership centers for housing counseling and homebuyer education. Some OHCS programs require education before closing. Confirm current class and certificate rules on the official page.",
+      ],
+    );
+    const orLicense = oregon?.license?.map((row) => `${row.label}: ${row.value}`).join("\n") ?? "";
+    assert.match(orLicense, /United Fidelity Funding Corp\. d\/b\/a HomeLoanAgents, NMLS #34381\./);
+    assert.match(orLicense, /Oregon Mortgage Lending License No\. 34381/);
+    assert.match(orLicense, /Oregon Division of Financial Regulation/);
+    assert.equal(
+      oregon?.license?.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984 (Oregon issues no separate MLO license number; the NMLS ID is the identifier).",
+    );
+    assert.equal(JSON.stringify(oregon).includes("temporary authority"), false);
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, and Oregon hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);
