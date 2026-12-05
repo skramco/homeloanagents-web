@@ -8,7 +8,7 @@ import { getLiveStateHubs, MORTGAGE_INDEX_PATH } from "@/lib/stateHubs";
 export const metadata: Metadata = {
   title: "State mortgage guides",
   description:
-    "Arizona, California, Florida, Nevada, Texas, and Washington mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
+    "Arizona, California, Florida, Illinois, Nevada, Oregon, Texas, and Washington mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
   alternates: { canonical: MORTGAGE_INDEX_PATH },
   robots: { index: true, follow: true },
 };

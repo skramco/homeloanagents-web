@@ -1156,6 +1156,341 @@ const stateHubs: StateHub[] = [
   {
     status: "licensed",
     live: true,
+    slug: "illinois",
+    code: "IL",
+    name: "Illinois",
+    title: "Illinois home loans",
+    description:
+      "Licensed Illinois mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/illinois",
+    h1: "Illinois home loans with HomeLoanAgents",
+    indexLabel: "Illinois home loans",
+    indexSummary:
+      "Licensed in Illinois. Illinois Housing Development Authority programs, loan-limit lookups, and transfer tax and closing customs.",
+    hero: {
+      base: "/images/states/illinois-hero",
+      alt: "Sunlit Chicago limestone greystone with a bay window and stone steps on a tree-lined sidewalk at golden hour",
+      focal: { x: 62, y: 50 },
+      credit: "Illustrative Illinois neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a limestone greystone on a tree-lined Chicago block, a suburban home with a little more yard, or a place downstate with room to grow. Wherever your Illinois home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      { icon: "shield", title: "Licensed in Illinois", text: "Residential Mortgage License from the Illinois Department of Financial and Professional Regulation." },
+      { icon: "stamp", title: "Transfer taxes", text: "State, county, and some city transfer taxes can apply to a sale." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "IHDA down payment and closing cost assistance programs." },
+    ],
+    license: hubLicenseCard("IL"),
+    programs: [
+      {
+        icon: "home",
+        name: "IHDA Access Home",
+        agency: "Illinois Housing Development Authority",
+        summary:
+          "An IHDA first-mortgage program with deferred down payment and closing cost assistance for first-time buyers, with published exceptions for eligible veterans and targeted-area purchases. Terms and eligibility are set by IHDA.",
+        href: "https://www.ihda.org/lenders-realtors/lending-programs/",
+        linkLabel: "Read about IHDA programs",
+      },
+      {
+        icon: "coins",
+        name: "IHDA Access Forgivable, Deferred, and Repayable",
+        agency: "Illinois Housing Development Authority",
+        summary:
+          "IHDA down payment and closing cost assistance options that pair with an IHDA first mortgage and are open to first-time and repeat buyers. Each option uses a different repayment structure. Terms, availability, and eligibility are set by IHDA.",
+        href: "https://www.ihda.org/lenders-realtors/lending-programs/",
+        linkLabel: "Compare IHDA assistance options",
+      },
+      {
+        icon: "sun",
+        name: "Homebuyer counseling",
+        agency: "Illinois Housing Development Authority",
+        summary:
+          "IHDA lists pre-purchase counseling through its network of housing counseling agencies. Some IHDA programs require homeownership counseling before closing. Confirm current requirements with IHDA.",
+        href: "https://www.ihda.org/my-home/financial-literacy-pre-purchase-counseling/",
+        linkLabel: "Find pre-purchase counseling",
+      },
+      {
+        icon: "search",
+        name: "Find an IHDA lender",
+        agency: "Illinois Housing Development Authority",
+        summary:
+          "IHDA publishes a way to find lenders for its mortgage programs. Check IHDA's official page for current lenders and program rules.",
+        href: "https://www.ihda.org/my-home/find-an-ihda-lender/",
+        linkLabel: "Find an IHDA lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an IHDA participating lender. Check IHDA's official site, including its IHDA Mortgage program pages, for current rules, counseling requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Illinois, transfer taxes, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Transfer taxes",
+          text: [
+            text(
+              "Illinois imposes a state transfer tax. Counties and some cities, including Chicago, may impose their own. This page does not quote a tax amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Attorneys, title, and closing",
+          text: [
+            text(
+              "An attorney, a title company, or a closing agent may handle an Illinois purchase, including title insurance and recording. Customs vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and transfer declaration",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county recorder or registrar of titles. A transfer declaration is typically filed with the deed.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or condominium charges, are common items on an Illinois purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Illinois mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Illinois FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#illinois", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How an Illinois loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Illinois",
+        icon: "home",
+        highlight: {
+          text: "IHDA generally treats you as a first-time buyer if you have not owned or retained an ownership interest in a primary residence in the last three years, with published exceptions for eligible veterans and for purchases in targeted areas. Some IHDA assistance options are also open to repeat buyers. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Illinois Housing Development Authority (IHDA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Illinois housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Illinois Housing Development Authority (IHDA) offers first-mortgage and down payment and closing cost assistance programs through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Illinois",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Illinois",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Illinois purchases typically close with a title company or closing agent, and attorneys are commonly involved, especially in the Chicago area, where an attorney review period is a common feature of purchase contracts. Local custom varies by county. Who pays which charge is set by the purchase contract and local custom. Illinois imposes a state real estate transfer tax, counties may add their own, and some municipalities, including the City of Chicago, impose a separate transfer tax. An Illinois Real Estate Transfer Declaration (PTAX-203) is typically filed with the deed at the county recorder, and many counties use the state's MyDec system. See the ",
+              ),
+              external(
+                "https://tax.illinois.gov/research/taxinformation/property/realestate.html",
+                "Illinois Department of Revenue real estate transfer tax page",
+              ),
+              text(", the "),
+              external(
+                "https://tax.illinois.gov/localgovernments/property/property-transfer-tax-declarations-and-mydec.html",
+                "Illinois transfer declarations and MyDec page",
+              ),
+              text(", and the "),
+              external(
+                "https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list/real_property_transfertax.html",
+                "City of Chicago Real Property Transfer Tax page",
+              ),
+              text(
+                ". This page does not quote a tax amount. Your attorney, title company, or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss an Illinois purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Illinois?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp., NMLS #34381, holds an Illinois Residential Mortgage License issued by the Illinois Department of Financial and Professional Regulation. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. For licensing information, go to: www.nmlsconsumeraccess.org.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Illinois?",
+        a: [
+          text(
+            "The Illinois Housing Development Authority publishes first-mortgage and down payment and closing cost assistance programs, including the IHDA Access options, on its official site. Eligibility, counseling requirements, and participating lenders are set by IHDA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Illinois county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Illinois charge a transfer tax?",
+        a: [
+          text(
+            "Yes. Illinois imposes a state real estate transfer tax, counties may add their own, and some municipalities, including the City of Chicago, impose a separate transfer tax. The amount depends on the sale and the location. Ask your attorney, title company, or closing agent, or use the Illinois Department of Revenue page, for what applies to your property. This page does not quote a tax amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about an Illinois property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
     slug: "nevada",
     code: "NV",
     name: "Nevada",
@@ -1457,6 +1792,327 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about a Nevada property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "oregon",
+    code: "OR",
+    name: "Oregon",
+    title: "Oregon home loans",
+    description:
+      "Licensed Oregon mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/oregon",
+    h1: "Oregon home loans with HomeLoanAgents",
+    indexLabel: "Oregon home loans",
+    indexSummary:
+      "Licensed in Oregon. Oregon Housing and Community Services programs, loan-limit lookups, and transfer tax and closing customs.",
+    hero: {
+      base: "/images/states/oregon-hero",
+      alt: "Sunlit cedar-shingle home with a covered porch, firs and ferns, and misty valley hills at golden hour",
+      focal: { x: 68, y: 50 },
+      credit: "Illustrative Oregon neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a cedar-shingle home with firs and a misty valley view, a house in town, or a little more room at the edge of the woods. Wherever your Oregon home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      { icon: "shield", title: "Licensed in Oregon", text: "Mortgage Lending License from the Oregon Division of Financial Regulation." },
+      { icon: "stamp", title: "Transfer taxes", text: "Oregon does not impose a statewide transfer tax. Washington County may." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "OHCS Flex Lending, including FirstHome and NextStep." },
+    ],
+    license: hubLicenseCard("OR"),
+    programs: [
+      {
+        icon: "home",
+        name: "FirstHome",
+        agency: "Oregon Housing and Community Services",
+        summary:
+          "An OHCS Flex Lending first-mortgage program for first-time buyers, with published exceptions for veterans and targeted-area purchases, and a down payment assistance option. Terms and eligibility are set by OHCS.",
+        href: "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx",
+        linkLabel: "Read about Flex Lending",
+      },
+      {
+        icon: "key",
+        name: "NextStep",
+        agency: "Oregon Housing and Community Services",
+        summary:
+          "An OHCS Flex Lending first-mortgage program that does not require first-time buyer status, with a down payment assistance option. Terms and eligibility are set by OHCS.",
+        href: "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx",
+        linkLabel: "Read about Flex Lending",
+      },
+      {
+        icon: "coins",
+        name: "Down payment assistance",
+        agency: "Oregon Housing and Community Services",
+        summary:
+          "OHCS publishes down payment assistance that can be paired with a Flex Lending first mortgage. Terms, availability, and repayment rules are set by OHCS.",
+        href: "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "sun",
+        name: "Housing counseling and education",
+        agency: "Oregon Housing and Community Services",
+        summary:
+          "OHCS partners with homeownership centers for housing counseling and homebuyer education. Some OHCS programs require education before closing. Confirm current class and certificate rules on the official page.",
+        href: "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/housing-counseling.aspx",
+        linkLabel: "Find housing counseling",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an Oregon Housing and Community Services participating lender. Check the official OHCS Flex Lending site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Oregon, local transfer taxes, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Transfer taxes",
+          text: [
+            text(
+              "Oregon does not impose a statewide transfer tax. Washington County imposes a real property transfer tax on many transfers in that county. This page does not quote a tax amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and escrow",
+          text: [
+            text("A title company or escrow agent usually handles an Oregon purchase, including title insurance and recording."),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the county recording official. Recording practices can vary by county."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on an Oregon purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Oregon mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Oregon FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#oregon", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How an Oregon loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Oregon",
+        icon: "home",
+        highlight: {
+          text: "FirstHome generally treats you as a first-time buyer if you have not owned a primary residence in the last three years, with published exceptions for veterans and for purchases in targeted areas. NextStep does not require first-time buyer status. OHCS also requires homebuyer education for borrowers who have not owned a primary residence in the past three years. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Oregon Housing and Community Services (OHCS) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Oregon housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Oregon Housing and Community Services, through its Flex Lending programs, offers first-mortgage and down payment assistance options through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Oregon",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Oregon",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Oregon purchases typically close in escrow with a title company or escrow agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Oregon does not impose a statewide real estate transfer tax. Washington County imposes a real property transfer tax on many transfers of real property in that county. See the ",
+              ),
+              external(
+                "https://www.washingtoncountyor.gov/at/recording/transfer-tax-exemption",
+                "Washington County transfer tax page",
+              ),
+              text(
+                ". This page does not quote a tax amount. Your escrow or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss an Oregon purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Oregon?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp. holds an Oregon Mortgage Lending License issued by the Oregon Division of Financial Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. Oregon issues no separate MLO license number; the NMLS ID is the identifier. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Oregon?",
+        a: [
+          text(
+            "Oregon Housing and Community Services publishes first-mortgage and down payment assistance programs, including FirstHome and NextStep, on its official Flex Lending site. Eligibility, education requirements, and participating lenders are set by OHCS and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Oregon county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Oregon charge a transfer tax?",
+        a: [
+          text(
+            "Oregon does not impose a statewide real estate transfer tax. Washington County imposes a real property transfer tax on many transfers of real property in that county. The amount depends on the sale and the location. Ask your escrow or closing agent, or use the Washington County transfer tax page, for what applies to your property. This page does not quote a tax amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about an Oregon property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
