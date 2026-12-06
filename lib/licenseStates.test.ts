@@ -27,7 +27,7 @@ const IDS = [
   "wisconsin",
 ] as const;
 
-const TA = ["AL", "CO", "KY", "MA", "MO", "NJ", "NM", "VA"] as const;
+const TA = ["AL", "CO", "KY", "MA", "MO", "NJ", "NM"] as const;
 const SHORT_LO = "Loan officer: Mark Ramirez, NMLS #1192984.";
 const OFFICE = "1300 NW Briarcliff Pkwy, Ste 275, Kansas City, MO 64150";
 const POWERED = "powered by United Fidelity Funding Corp., NMLS #34381";
@@ -92,7 +92,8 @@ const EXPECTED_LO: Record<(typeof IDS)[number], string> = {
   "south-dakota": "Loan officer: Mark Ramirez, NMLS #1192984, SD Mortgage Loan Originator License No. 1192984.MLO.",
   texas:
     "Loan officer: Mark Ramirez, NMLS #1192984 (Texas issues no separate MLO license number; the NMLS ID is the identifier).",
-  virginia: SHORT_LO,
+  virginia:
+    "Loan officer: Mark Ramirez, NMLS #1192984, VA Mortgage Loan Originator License No. MLO-81360VA.",
   washington: "Loan officer: Mark Ramirez, NMLS #1192984, WA Mortgage Loan Originator License No. MLO-1192984.",
   wisconsin: "Loan officer: Mark Ramirez, NMLS #1192984, WI Mortgage Loan Originator License No. 1192984.",
 };

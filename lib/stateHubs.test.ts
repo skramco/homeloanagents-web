@@ -171,11 +171,16 @@ describe("state hubs", () => {
   });
 
   it("builds future-state license cards without changing short loan-officer lines", () => {
-    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO", "VA"] as const) {
+    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO"] as const) {
       const card = hubLicenseCard(code);
       const officer = card.find((row) => row.label === "Loan officer");
       assert.equal(officer?.value, "Mark Ramirez, NMLS #1192984.");
     }
+    const virginia = hubLicenseCard("VA");
+    assert.equal(
+      virginia.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984, VA Mortgage Loan Originator License No. MLO-81360VA.",
+    );
     const colorado = hubLicenseCard("CO");
     assert.equal(colorado.some((row) => row.value === "(417) 524-3687"), true);
     const washington = hubLicenseCard("WA").map((row) => row.value).join(" ");
