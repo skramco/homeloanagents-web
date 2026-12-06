@@ -68,7 +68,7 @@ const loanOfficerLines: Record<LicensedStateCode, string> = {
   OR: "Loan officer: Mark Ramirez, NMLS #1192984 (Oregon issues no separate MLO license number; the NMLS ID is the identifier).",
   SD: "Loan officer: Mark Ramirez, NMLS #1192984, SD Mortgage Loan Originator License No. 1192984.MLO.",
   TX: "Loan officer: Mark Ramirez, NMLS #1192984 (Texas issues no separate MLO license number; the NMLS ID is the identifier).",
-  VA: SHORT_LO,
+  VA: "Loan officer: Mark Ramirez, NMLS #1192984, VA Mortgage Loan Originator License No. MLO-81360VA.",
   WA: "Loan officer: Mark Ramirez, NMLS #1192984, WA Mortgage Loan Originator License No. MLO-1192984.",
   WI: "Loan officer: Mark Ramirez, NMLS #1192984, WI Mortgage Loan Originator License No. 1192984.",
 };
