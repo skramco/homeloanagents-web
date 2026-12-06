@@ -89,6 +89,8 @@ export type StateHub = {
   pullQuote?: string;
   closingCosts?: { items: HubCostItem[] };
   cardImage?: Pick<HubImage, "base" | "alt" | "focal">;
+  /** When omitted, the steps block renders HUB_STEPS. */
+  steps?: { title: string; text: string }[];
 };
 
 const NMLS_COMPANY = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
@@ -136,7 +138,7 @@ export function hubLicenseCard(code: LicensedStateCode): { label: string; value:
   const officerValue = officer.replace(/^Loan officer:\s*/, "");
   const rows = [
     { label: "Company", value: COMPANY_CARD },
-    { label: `${block.title} license`, value: licenseValue },
+    { label: code === "CO" ? "Colorado registration" : `${block.title} license`, value: licenseValue },
     { label: "Loan officer", value: officerValue },
   ];
   if (code === "CO") {
@@ -831,6 +833,342 @@ const stateHubs: StateHub[] = [
     ],
   },
   {
+    // internal flag only; Colorado public copy uses registration wording and is informational only
+    status: "licensed",
+    live: true,
+    slug: "colorado",
+    code: "CO",
+    name: "Colorado",
+    title: "Colorado home loans",
+    description:
+      "Colorado mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Regulated by the Division of Real Estate. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/colorado",
+    h1: "Colorado home loans with HomeLoanAgents",
+    indexLabel: "Colorado home loans",
+    indexSummary:
+      "CHFA programs, loan-limit lookups, and documentary fee and closing customs. Regulated by the Division of Real Estate.",
+    hero: {
+      base: "/images/states/colorado-hero",
+      alt: "Sunlit mountain-craftsman home with a stone and timber porch, aspens, and mountain peaks at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Colorado neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a mountain-view home near the Front Range, a townhome in the city, or a little more room on the plains. Wherever your Colorado home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Colorado mortgage company registration",
+        text: "United Fidelity Funding Corp. is regulated by the Division of Real Estate.",
+      },
+      { icon: "stamp", title: "Documentary fee", text: "Colorado imposes it when many deeds are recorded." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "CHFA first mortgage and down payment assistance programs." },
+    ],
+    license: hubLicenseCard("CO"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "CHFA FirstStep",
+        agency: "Colorado Housing and Finance Authority",
+        summary:
+          "A CHFA first-mortgage program for first-time buyers, qualified veterans, and some repeat buyers purchasing in targeted areas, with a down payment assistance option. Terms, limits, and eligibility are set by CHFA.",
+        href: "https://www.chfainfo.com/single-family-participating-lenders/chfa-firststep",
+        linkLabel: "Read about CHFA FirstStep",
+      },
+      {
+        icon: "key",
+        name: "CHFA FirstGeneration",
+        agency: "Colorado Housing and Finance Authority",
+        summary:
+          "A CHFA first-mortgage program for first-generation homebuyers, with a down payment assistance option. All borrowers must be first-time buyers, and CHFA publishes the first-generation definition. Terms and eligibility are set by CHFA.",
+        href: "https://www.chfainfo.com/homeownership/chfa-firstgeneration-program",
+        linkLabel: "Read about CHFA FirstGeneration",
+      },
+      {
+        icon: "coins",
+        name: "CHFA down payment assistance",
+        agency: "Colorado Housing and Finance Authority",
+        summary:
+          "CHFA publishes down payment and closing cost assistance options that are used with a CHFA first mortgage, offered as a grant or as a second mortgage depending on the option. Terms, availability, and repayment rules are set by CHFA.",
+        href: "https://www.chfainfo.com/homeownership/down-payment-assistance",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "sun",
+        name: "Homebuyer education",
+        agency: "Colorado Housing and Finance Authority",
+        summary:
+          "CHFA requires borrowers to complete CHFA homebuyer education before closing. Confirm current class and certificate rules on the official page.",
+        href: "https://www.chfainfo.com/homeownership/homebuyer-education",
+        linkLabel: "Find homebuyer education",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a CHFA participating lender. Check CHFA's official site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Colorado, the documentary fee, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Documentary fee",
+          text: [
+            text(
+              "Colorado imposes this fee when many deeds are recorded, and the county clerk and recorder collects it. Who pays it is usually set by the purchase contract. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company or closing agent usually handles a Colorado purchase, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and transfer declaration",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county clerk and recorder. A transfer declaration is typically submitted with the deed. Recording practices vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Colorado purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Regulated by the Division of Real Estate. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Colorado FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company registration block is on our "),
+              internal("/licensing#colorado", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Colorado loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Colorado",
+        icon: "home",
+        highlight: {
+          text: "CHFA generally treats you as a first-time buyer if you have not owned a home in the prior three years. FirstStep also allows qualified veterans and some repeat buyers purchasing in targeted areas, and FirstGeneration adds its own first-generation homebuyer definition. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Colorado Housing and Finance Authority (CHFA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Colorado housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Colorado Housing and Finance Authority (CHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Colorado",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Colorado",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Colorado purchases typically close with a title company or closing agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Colorado imposes a documentary fee when a deed or other instrument conveying real property is recorded, and the county clerk and recorder collects it. See the ",
+              ),
+              external(
+                "https://arl.colorado.gov/chapter-4-assessment-math",
+                "Colorado Assessors' Library documentary fee section",
+              ),
+              text(
+                ". This page does not quote a fee amount. A Real Property Transfer Declaration is typically submitted with the deed, and some local governments may impose their own taxes or fees. Your closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Colorado purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents registered to do mortgage business in Colorado?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Company Registration, NMLS #34381. Regulated by the Division of Real Estate. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full registration block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Colorado?",
+        a: [
+          text(
+            "The Colorado Housing and Finance Authority publishes first-mortgage and down payment assistance programs, including CHFA FirstStep and CHFA FirstGeneration, on its official site. Eligibility, education requirements, and participating lenders are set by CHFA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Colorado county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Colorado charge a documentary fee?",
+        a: [
+          text(
+            "Yes. Colorado imposes a documentary fee when a deed or other instrument conveying real property is recorded, and the county clerk and recorder collects it. Who pays it is usually set by the purchase contract. Ask your closing agent, or use the Colorado Assessors' Library page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Colorado property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     status: "licensed",
     live: true,
     slug: "florida",
@@ -1480,6 +1818,341 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about an Illinois property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "indiana",
+    code: "IN",
+    name: "Indiana",
+    title: "Indiana home loans",
+    description:
+      "Licensed Indiana mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/indiana",
+    h1: "Indiana home loans with HomeLoanAgents",
+    indexLabel: "Indiana home loans",
+    indexSummary:
+      "Licensed in Indiana. Indiana Housing and Community Development Authority programs, loan-limit lookups, and sales disclosure and closing customs.",
+    hero: {
+      base: "/images/states/indiana-hero",
+      alt: "Sunlit red-brick American foursquare with a wide front porch and white columns on a tree-lined Midwestern street at golden hour",
+      focal: { x: 62, y: 50 },
+      credit: "Illustrative Indiana neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a brick house with a front porch on a tree-lined street, a home in a college town, or a little more room outside the city. Wherever your Indiana home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Licensed in Indiana",
+        text: "Mortgage Lending License from the Indiana Department of Financial Institutions.",
+      },
+      {
+        icon: "stamp",
+        title: "Sales disclosure",
+        text: "A sales disclosure form is typically filed when a conveyance is recorded.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      {
+        icon: "sun",
+        title: "State programs to explore",
+        text: "IHCDA First Step, Step Down, and Next Home programs.",
+      },
+    ],
+    license: hubLicenseCard("IN"),
+    programs: [
+      {
+        icon: "home",
+        name: "First Step",
+        agency: "Indiana Housing and Community Development Authority",
+        summary:
+          "An IHCDA first-mortgage program for first-time buyers, with down payment assistance and published exceptions for targeted census tracts and eligible veterans. Terms and eligibility are set by IHCDA.",
+        href: "https://www.in.gov/ihcda/homebuyers/programs/",
+        linkLabel: "Read about IHCDA programs",
+      },
+      {
+        icon: "key",
+        name: "Step Down",
+        agency: "Indiana Housing and Community Development Authority",
+        summary:
+          "An IHCDA first-mortgage program for first-time buyers, with published exceptions for targeted census tracts and eligible veterans. Terms and eligibility are set by IHCDA.",
+        href: "https://www.in.gov/ihcda/homebuyers/programs/",
+        linkLabel: "Read about IHCDA programs",
+      },
+      {
+        icon: "coins",
+        name: "Next Home",
+        agency: "Indiana Housing and Community Development Authority",
+        summary:
+          "An IHCDA first-mortgage program with down payment assistance. First-time buyer status is not required. Terms and eligibility are set by IHCDA.",
+        href: "https://www.in.gov/ihcda/homebuyers/programs/",
+        linkLabel: "Read about IHCDA programs",
+      },
+      {
+        icon: "search",
+        name: "Find an IHCDA lender",
+        agency: "Indiana Housing and Community Development Authority",
+        summary:
+          "IHCDA publishes a list of lenders for its mortgage programs. Check IHCDA's official page for current lenders and program rules.",
+        href: "https://www.in.gov/ihcda/homebuyers/participating-lenders-list",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an IHCDA participating lender. Check IHCDA's official site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Indiana, sales disclosure filings, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Sales disclosure",
+          text: [
+            text(
+              "A sales disclosure form is typically filed with the county when a conveyance is recorded. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company or closing agent usually handles an Indiana purchase, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the county recorder. Recording practices can vary by county."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on an Indiana purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Indiana mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Indiana FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#indiana", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How an Indiana loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Indiana",
+        icon: "home",
+        highlight: {
+          text: "First Step and Step Down generally treat you as a first-time buyer if you have not owned a home in the most recent three years, with published exceptions for purchases in targeted census tracts and for eligible veterans. Next Home does not require first-time buyer status. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Indiana Housing and Community Development Authority (IHCDA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Indiana housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Indiana Housing and Community Development Authority (IHCDA) offers first-mortgage and down payment assistance programs through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Indiana",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Indiana",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Indiana purchases typically close with a title company or closing agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Indiana does not impose a statewide real estate transfer tax. A sales disclosure form is typically completed and filed with the county when a conveyance is recorded. See the ",
+              ),
+              external(
+                "https://www.in.gov/dlgf/assessments/sales-disclosure-form-information",
+                "Indiana Department of Local Government Finance sales disclosure form page",
+              ),
+              text(
+                ". This page does not quote a fee amount. Your title company or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss an Indiana purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Indiana?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp., NMLS #34381, holds a Mortgage Lending License issued by the Indiana Department of Financial Institutions. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Indiana?",
+        a: [
+          text(
+            "The Indiana Housing and Community Development Authority publishes first-mortgage and down payment assistance programs, including First Step, Step Down, and Next Home, on its official site. Eligibility, education requirements, and participating lenders are set by IHCDA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Indiana county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Indiana charge a transfer tax?",
+        a: [
+          text(
+            "Indiana does not impose a statewide real estate transfer tax. A sales disclosure form is typically filed with the county when a conveyance is recorded. Ask your title company or closing agent, or use the Indiana Department of Local Government Finance page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about an Indiana property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",

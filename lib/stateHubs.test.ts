@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { existsSync } from "node:fs";
 import { TEXAS_SML_NOTICE } from "./licenseStates";
+import { indexStatusTag } from "../components/StateHubArticle";
 import {
   filterLiveStateHubs,
   getLiveStateHubs,
@@ -11,6 +12,7 @@ import {
   MORTGAGE_INDEX_PATH,
   type RichBlock,
   type RichPart,
+  type StateHub,
 } from "./stateHubs";
 
 describe("state hubs", () => {
@@ -30,13 +32,15 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Florida, Illinois, Nevada, Oregon, Texas, and Washington as live licensed hubs", () => {
+  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Nevada, Oregon, Texas, and Washington as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
       "arizona",
       "california",
+      "colorado",
       "florida",
       "illinois",
+      "indiana",
       "nevada",
       "oregon",
       "texas",
@@ -406,8 +410,112 @@ describe("state hubs", () => {
     assert.equal(JSON.stringify(oregon).includes("temporary authority"), false);
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, and Oregon hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon"] as const) {
+  it("matches Colorado and Indiana metadata, intros, program summaries, and license cards", () => {
+    const colorado = getStateHub("colorado");
+    const indiana = getStateHub("indiana");
+    assert.equal(colorado?.title, "Colorado home loans");
+    assert.equal(
+      colorado?.description,
+      "Colorado mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Regulated by the Division of Real Estate. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(colorado?.canonicalPath, "/mortgage/colorado");
+    assert.equal(colorado?.h1, "Colorado home loans with HomeLoanAgents");
+    assert.equal(
+      colorado?.indexSummary,
+      "CHFA programs, loan-limit lookups, and documentary fee and closing customs. Regulated by the Division of Real Estate.",
+    );
+    assert.equal(
+      colorado?.intro,
+      "Maybe it is a mountain-view home near the Front Range, a townhome in the city, or a little more room on the plains. Wherever your Colorado home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      colorado?.programs?.map((program) => program.summary),
+      [
+        "A CHFA first-mortgage program for first-time buyers, qualified veterans, and some repeat buyers purchasing in targeted areas, with a down payment assistance option. Terms, limits, and eligibility are set by CHFA.",
+        "A CHFA first-mortgage program for first-generation homebuyers, with a down payment assistance option. All borrowers must be first-time buyers, and CHFA publishes the first-generation definition. Terms and eligibility are set by CHFA.",
+        "CHFA publishes down payment and closing cost assistance options that are used with a CHFA first mortgage, offered as a grant or as a second mortgage depending on the option. Terms, availability, and repayment rules are set by CHFA.",
+        "CHFA requires borrowers to complete CHFA homebuyer education before closing. Confirm current class and certificate rules on the official page.",
+      ],
+    );
+    const coCard = colorado?.license ?? [];
+    assert.equal(
+      coCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(coCard.find((row) => row.label === "Colorado registration")?.value, "United Fidelity Funding Corp., Mortgage Company Registration, NMLS #34381. Regulated by the Division of Real Estate.");
+    assert.equal(coCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(coCard.find((row) => row.label === "Phone")?.value, "(417) 524-3687");
+    assert.equal(coCard.some((row) => /license/i.test(row.label)), false);
+    assert.equal(coCard.some((row) => /MLO/i.test(row.value)), false);
+    assert.equal(colorado?.steps?.[2]?.title, "A loan officer reviews");
+    // status is the internal "licensed" flag and is never rendered. The banned-word scan covers every other field.
+    const { status: coloradoStatus, ...coloradoPublic } = colorado as StateHub;
+    assert.equal(coloradoStatus, "licensed");
+    const coCopy = JSON.stringify(coloradoPublic);
+    assert.equal(/licensed/i.test(coCopy), false);
+    assert.equal(coCopy.includes("temporary authority"), false);
+    assert.equal(coCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(coCopy), false);
+    assert.equal(
+      coCopy.includes(
+        "United Fidelity Funding Corp., Mortgage Company Registration, NMLS #34381. Regulated by the Division of Real Estate.",
+      ),
+      true,
+    );
+    assert.equal(coCopy.includes("This page is general information only."), true);
+    for (const slug of ["arizona", "california", "florida", "illinois", "nevada", "oregon", "texas", "washington", "indiana"] as const) {
+      assert.equal(getStateHub(slug)?.steps, undefined, slug);
+    }
+    assert.equal(existsSync("public/images/states/colorado-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/colorado-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(colorado as StateHub), "Mortgage company registration");
+
+    assert.equal(indiana?.title, "Indiana home loans");
+    assert.equal(
+      indiana?.description,
+      "Licensed Indiana mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(indiana?.canonicalPath, "/mortgage/indiana");
+    assert.equal(indiana?.h1, "Indiana home loans with HomeLoanAgents");
+    assert.equal(
+      indiana?.indexSummary,
+      "Licensed in Indiana. Indiana Housing and Community Development Authority programs, loan-limit lookups, and sales disclosure and closing customs.",
+    );
+    assert.equal(
+      indiana?.intro,
+      "Maybe it is a brick house with a front porch on a tree-lined street, a home in a college town, or a little more room outside the city. Wherever your Indiana home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      indiana?.programs?.map((program) => program.summary),
+      [
+        "An IHCDA first-mortgage program for first-time buyers, with down payment assistance and published exceptions for targeted census tracts and eligible veterans. Terms and eligibility are set by IHCDA.",
+        "An IHCDA first-mortgage program for first-time buyers, with published exceptions for targeted census tracts and eligible veterans. Terms and eligibility are set by IHCDA.",
+        "An IHCDA first-mortgage program with down payment assistance. First-time buyer status is not required. Terms and eligibility are set by IHCDA.",
+        "IHCDA publishes a list of lenders for its mortgage programs. Check IHCDA's official page for current lenders and program rules.",
+      ],
+    );
+    const inCard = indiana?.license ?? [];
+    const inValues = inCard.map((row) => row.value).join(" ");
+    assert.equal(inCard.find((row) => row.label === "Indiana license")?.label, "Indiana license");
+    assert.match(inValues, /11139/);
+    assert.match(inValues, /Indiana-DFI/);
+    assert.match(inValues, /Indiana Department of Financial Institutions/);
+    assert.match(inValues, /NMLS #34381/);
+    assert.equal(
+      inCard.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984, IN Mortgage Loan Originator License (Indiana-DFI) No. 71837.",
+    );
+    const inCopy = JSON.stringify(indiana);
+    assert.equal(inCopy.includes("temporary authority"), false);
+    assert.equal(/\bpending\b/i.test(inCopy), false);
+    assert.equal(inCopy.includes("not yet accepting"), false);
+    assert.equal(existsSync("public/images/states/indiana-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/indiana-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(indiana as StateHub), "Licensed");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, and Indiana hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);

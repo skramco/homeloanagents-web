@@ -202,6 +202,7 @@ export function StateHubJsonLd({ hub }: { hub: StateHub }) {
 
 export function indexStatusTag(hub: StateHub): string {
   if (hub.code === "TX") return "Mortgage banker registration";
+  if (hub.code === "CO") return "Mortgage company registration";
   if (hub.code === "CA") return "Licensed";
   return "Licensed";
 }
@@ -345,7 +346,7 @@ export function StateHubArticle({ hub }: { hub: StateHub }) {
                   if (block.kind === "steps") {
                     return (
                       <ol className="sh-steps" key={key}>
-                        {HUB_STEPS.map((step) => (
+                        {(hub.steps ?? HUB_STEPS).map((step) => (
                           <li key={step.title}>
                             <strong>{step.title}</strong>
                             {step.text}
