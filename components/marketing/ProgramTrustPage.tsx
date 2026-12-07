@@ -4,11 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { DettCalculatorEmbed } from "@/components/DettCalculatorEmbed";
 import type { ProgramTrustConfig } from "@/lib/programTrustContent";
-import { BORROWER_CONTACT_CHANNELS } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL, BORROWER_CONTACT_CHANNELS, linkTargetProps } from "@/lib/constants";
 import { ProgramDocumentChecklist } from "./ProgramDocumentChecklist";
 import { ProgramSubnav, type ProgramSubnavItem } from "./ProgramSubnav";
 import { MarketingLicensingBlock } from "./MarketingLicensingBlock";
-import { APPLY_URL } from "@/lib/constants";
 
 const SUBNAV_ITEMS: ProgramSubnavItem[] = [
   { id: "fit", label: "Is it a fit?" },
@@ -45,7 +44,11 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
             <h1 className="h1">{config.hero.h1}</h1>
             <p className="lead">{config.hero.lead}</p>
             <div className="hero-actions">
-              <Link href={config.hero.primaryCta?.href ?? APPLY_URL} className="btn btn-primary">
+              <Link
+                href={config.hero.primaryCta?.href ?? APPLY_URL}
+                {...linkTargetProps(config.hero.primaryCta?.href ?? APPLY_URL)}
+                className="btn btn-primary"
+              >
                 {config.hero.primaryCta?.label ?? "Get started"}
               </Link>
               {config.hero.secondaryCta ? (
@@ -116,7 +119,7 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
                 Start online with no obligation. Licensed loan officers compare programs after we learn about your
                 goals, with guidance by {BORROWER_CONTACT_CHANNELS}. Call our inbound line anytime with questions.
               </p>
-              <Link href={APPLY_URL} className="btn btn-mint">
+              <Link href={APPLY_URL} {...APPLY_LINK_PROPS} className="btn btn-mint">
                 Get started
               </Link>
             </aside>

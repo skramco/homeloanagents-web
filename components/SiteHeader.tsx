@@ -10,7 +10,7 @@ import {
   INBOUND_VOICE_AGENT_CTA,
   UFF_CONSUMER_PHONE_TEL,
 } from "@/lib/constants";
-import { APPLY_URL } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
 
 function PhoneIcon() {
   return (
@@ -63,7 +63,7 @@ export function SiteHeader() {
             <PhoneIcon />
             <span className="nav-phone-label">{INBOUND_VOICE_AGENT_CTA}</span>
           </a>
-          <Link href={APPLY_URL} className="btn btn-marketing">
+          <Link href={APPLY_URL} {...APPLY_LINK_PROPS} className="btn btn-marketing">
             Get started
           </Link>
           <button
@@ -88,7 +88,7 @@ export function SiteHeader() {
           </Link>
         ))}
         <UffPhoneLink voiceAgent className="mobile-nav-phone" />
-        <Link href={APPLY_URL} className="btn btn-marketing" onClick={() => setOpen(false)}>
+        <Link href={APPLY_URL} {...APPLY_LINK_PROPS} className="btn btn-marketing" onClick={() => setOpen(false)}>
           Get started
         </Link>
       </div>

@@ -8,7 +8,7 @@ import { HeaderInboundPhoneLink } from "@/components/HeaderInboundPhoneLink";
 import { UffPhoneLink } from "@/components/UffPhone";
 import { HeaderScrollEffect } from "./HeaderScrollEffect";
 import { FeeGate } from "@/components/marketing/FeeDisclosure";
-import { APPLY_URL } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
 
 function Chevron() {
   return (
@@ -145,10 +145,10 @@ export function MarketingHeader() {
           </ul>
           <div className="header-cta">
             <HeaderInboundPhoneLink />
-            <Link className="header-sign-in" href={APPLY_URL}>
+            <Link className="header-sign-in" href={APPLY_URL} {...APPLY_LINK_PROPS}>
               Sign in
             </Link>
-            <Link className="btn btn-primary btn-sm" href={APPLY_URL}>
+            <Link className="btn btn-primary btn-sm" href={APPLY_URL} {...APPLY_LINK_PROPS}>
               Get started
             </Link>
           </div>
@@ -192,10 +192,10 @@ export function MarketingHeader() {
           About &amp; licensing <span aria-hidden>→</span>
         </Link>
         <div className="d-cta">
-          <Link className="btn btn-ghost btn-lg" href={APPLY_URL} onClick={() => setMenuOpen(false)}>
+          <Link className="btn btn-ghost btn-lg" href={APPLY_URL} {...APPLY_LINK_PROPS} onClick={() => setMenuOpen(false)}>
             Sign in
           </Link>
-          <Link className="btn btn-primary btn-lg" href={APPLY_URL} onClick={() => setMenuOpen(false)}>
+          <Link className="btn btn-primary btn-lg" href={APPLY_URL} {...APPLY_LINK_PROPS} onClick={() => setMenuOpen(false)}>
             Get started
           </Link>
           <UffPhoneLink voiceAgent className="btn btn-ghost btn-lg" />

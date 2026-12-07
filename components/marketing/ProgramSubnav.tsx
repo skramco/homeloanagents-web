@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { linkTargetProps } from "@/lib/constants";
 import { useEffect, useState } from "react";
 
 export type ProgramSubnavItem = { id: string; label: string };
@@ -50,7 +51,7 @@ export function ProgramSubnav({ items, cta }: ProgramSubnavProps) {
           </Link>
         ))}
         {cta ? (
-          <Link href={cta.href} className="btn btn-primary sn-cta">
+          <Link href={cta.href} {...linkTargetProps(cta.href)} className="btn btn-primary sn-cta">
             {cta.label}
           </Link>
         ) : null}

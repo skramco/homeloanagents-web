@@ -11,6 +11,14 @@ export const FORM_AI_DISCLOSURE =
 /** Borrower apply portal. Every "Get started" / apply CTA links here. */
 export const APPLY_URL = "https://apply.homeloanagents.com";
 
+/** Apply portal links open in a new tab. */
+export const APPLY_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+/** New-tab props for absolute (off-site) hrefs such as APPLY_URL; none for site paths. */
+export function linkTargetProps(href: string) {
+  return /^https?:\/\//.test(href) ? APPLY_LINK_PROPS : {};
+}
+
 export const NMLS_CONSUMER_ACCESS =
   "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
 
