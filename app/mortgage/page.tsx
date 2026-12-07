@@ -4,7 +4,7 @@ import Link from "next/link";
 import { StateCardImage, indexStatusTag } from "@/components/StateHubArticle";
 import { UFF_CONSUMER_PHONE_TEL } from "@/lib/constants";
 import { getLiveStateHubs, MORTGAGE_INDEX_PATH } from "@/lib/stateHubs";
-import { APPLY_URL } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "State mortgage guides",
@@ -52,7 +52,7 @@ export default function MortgageIndexPage() {
           <p>
             United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.
             Call <a href={UFF_CONSUMER_PHONE_TEL}>(417) 524-3687</a> anytime, or send a text or email, or start on our{" "}
-            <Link href={APPLY_URL}>Get started</Link> page. We do not promise a live conversation or a callback.
+            <Link href={APPLY_URL} {...APPLY_LINK_PROPS}>Get started</Link> page. We do not promise a live conversation or a callback.
           </p>
           <p>
             More state guides will be added over time. For license numbers and required notices, see{" "}

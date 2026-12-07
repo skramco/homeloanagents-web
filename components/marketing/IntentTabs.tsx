@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { APPLY_URL } from "@/lib/constants";
+import { APPLY_URL, linkTargetProps } from "@/lib/constants";
 
 const tabs = [
   {
@@ -57,7 +57,7 @@ export function IntentTabs() {
         >
           <p>{tab.body}</p>
           <div className="intent-actions">
-            <Link className="btn btn-primary btn-lg" href={tab.primary.href}>
+            <Link className="btn btn-primary btn-lg" href={tab.primary.href} {...linkTargetProps(tab.primary.href)}>
               {tab.primary.label} <span className="arr">→</span>
             </Link>
             <Link className="btn btn-ghost btn-lg" href={tab.secondary.href}>

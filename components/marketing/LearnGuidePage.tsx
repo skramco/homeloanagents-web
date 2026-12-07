@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { LearnGuideConfig } from "@/lib/learnGuideContent";
 import { UffPhoneLink } from "@/components/UffPhone";
-import { BORROWER_CONTACT_CHANNELS, MLO_NMLS, MLO_NAME } from "@/lib/constants";
+import { BORROWER_CONTACT_CHANNELS, MLO_NMLS, MLO_NAME, linkTargetProps } from "@/lib/constants";
 
 const MLO_NMLS_URL = `https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/${MLO_NMLS}`;
 
@@ -112,7 +112,9 @@ export function LearnGuidePage({ config }: { config: LearnGuideConfig }) {
             <p className="small" style={{ color: "var(--text-on-deep-muted)" }}>
               {config.sideCta.body}
             </p>
-            <Link className="btn btn-mint btn-sm" href={config.sideCta.href} style={{ justifySelf: "start" }}>
+            <Link className="btn btn-mint btn-sm" href={config.sideCta.href}
+              {...linkTargetProps(config.sideCta.href)}
+              style={{ justifySelf: "start" }}>
               {config.sideCta.linkLabel}
             </Link>
           </div>

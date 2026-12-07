@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { linkTargetProps } from "@/lib/constants";
 
 type HeroImage = { src: string; alt: string };
 
@@ -35,7 +36,7 @@ export function ContentPage({ title, lead, children, cta, heroImage }: ContentPa
         <div className="content-page-body">{children}</div>
         {cta ? (
           <div className="content-page-cta">
-            <Link href={cta.href} className="btn btn-marketing">
+            <Link href={cta.href} {...linkTargetProps(cta.href)} className="btn btn-marketing">
               {cta.label}
             </Link>
           </div>

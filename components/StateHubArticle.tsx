@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { FaqSection } from "@/components/FaqSection";
 import { HubIcon } from "@/components/HubIcon";
-import { UFF_CONSUMER_PHONE_TEL } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL, UFF_CONSUMER_PHONE_TEL, linkTargetProps } from "@/lib/constants";
 import {
   CALLBACK_MICROCOPY,
   HUB_LOOKUPS,
@@ -12,7 +12,6 @@ import {
   type RichPart,
   type StateHub,
 } from "@/lib/stateHubs";
-import { APPLY_URL } from "@/lib/constants";
 
 const PHONE_LABEL = "(417) 524-3687";
 const PROMISE_SUFFIX = ` ${CALLBACK_MICROCOPY}`;
@@ -39,7 +38,7 @@ export function RichText({ parts }: { parts: RichPart[] }) {
         }
         if (part.kind === "internal") {
           return (
-            <Link key={key} href={part.href}>
+            <Link key={key} href={part.href} {...linkTargetProps(part.href)}>
               {part.label}
             </Link>
           );
@@ -151,7 +150,7 @@ function EmphasizedH1({ text }: { text: string }) {
 function CtaRow({ mint = false }: { mint?: boolean }) {
   return (
     <div className="sh-cta-row">
-      <Link className={mint ? "sh-btn sh-btn-mint" : "sh-btn sh-btn-primary"} href={APPLY_URL}>
+      <Link className={mint ? "sh-btn sh-btn-mint" : "sh-btn sh-btn-primary"} href={APPLY_URL} {...APPLY_LINK_PROPS}>
         Get started <HubIcon name="arrow" />
       </Link>
       <a className={mint ? "sh-btn sh-btn-outline-light" : "sh-btn sh-btn-ghost"} href={UFF_CONSUMER_PHONE_TEL}>

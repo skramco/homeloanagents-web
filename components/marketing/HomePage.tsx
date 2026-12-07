@@ -13,7 +13,7 @@ import { marketingPhotos } from "@/lib/marketingPhotos";
 import { programPhotoByPath, type ProgramTilePath } from "@/lib/programTilePhotos";
 import { FeeCalculator } from "@/components/marketing/FeeCalculator";
 import { FeeGate } from "@/components/marketing/FeeDisclosure";
-import { APPLY_URL } from "@/lib/constants";
+import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
 
 const MLO_NMLS_URL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
 
@@ -521,7 +521,7 @@ function HomeCtaSection() {
               {BORROWER_CONTACT_CHANNELS}.
             </p>
             <div className="actions">
-              <Link className="btn btn-mint btn-lg" href={APPLY_URL}>
+              <Link className="btn btn-mint btn-lg" href={APPLY_URL} {...APPLY_LINK_PROPS}>
                 Get started <span className="arr">→</span>
               </Link>
               <UffPhoneLink voiceAgent className="btn btn-ghost btn-lg" />
