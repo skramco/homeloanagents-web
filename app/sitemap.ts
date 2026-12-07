@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/contact",
-    "/get-started",
     "/quote",
     "/pricing",
     "/how-it-works",

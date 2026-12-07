@@ -5,6 +5,7 @@ import { withUffPhoneLinks } from "@/components/UffPhone";
 import { AI_DISCLOSURE, HLA_CONSUMER_PHONE, HLA_CONSUMER_PHONE_TEL, NMLS_CONSUMER_ACCESS } from "@/lib/constants";
 import { licensingPageHeader, stateLicenseBlocks } from "@/lib/licenseStates";
 import { TALK_MICROCOPY } from "@/lib/stateHubs";
+import { APPLY_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Licensing & disclosures",
@@ -154,7 +155,7 @@ export default function LicensingPage() {
           <h2 id="licensing-contact">Get in touch</h2>
           <p>Call {HLA_CONSUMER_PHONE} or start an application online.</p>
           <div className="sh-cta-row">
-            <Link className="sh-btn sh-btn-mint" href="/get-started">
+            <Link className="sh-btn sh-btn-mint" href={APPLY_URL}>
               Get started <HubIcon name="arrow" />
             </Link>
             <a className="sh-btn sh-btn-outline-light" href={HLA_CONSUMER_PHONE_TEL}>

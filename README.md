@@ -46,7 +46,7 @@ npm run dev
 | `/why-homeloanagents` | Differentiator |
 | `/pricing` | $3,500 flat origination fee |
 | `/how-it-works` | Workflow |
-| `/licensing`, `/privacy`, `/terms`, `/get-started` | Legal & portal placeholder |
+| `/licensing`, `/privacy`, `/terms` | Legal pages (`/get-started` redirects to apply.homeloanagents.com) |
 
 ## Pricing
 

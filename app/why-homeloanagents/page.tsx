@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
 import { FlatFeeCallout } from "@/components/FlatFeeCallout";
 import { MortgageCompanyIntro, EligibilityNote } from "@/lib/pageSnippets";
+import { APPLY_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Why HomeLoanAgents",
@@ -12,7 +13,7 @@ export default function WhyPage() {
     <ContentPage
       title="Why HomeLoanAgents"
       lead="A mortgage lender built around speed, transparency, and supervised AI agents, because it's in our name."
-      cta={{ href: "/get-started", label: "Get Started" }}
+      cta={{ href: APPLY_URL, label: "Get Started" }}
     >
       <MortgageCompanyIntro />
       <h2>Mortgage intelligence + super intelligence</h2>

@@ -4,6 +4,7 @@ import { FeeGate } from "@/components/marketing/FeeDisclosure";
 import { MarketingLicensingBlock } from "@/components/marketing/MarketingLicensingBlock";
 import { UffPhoneLink } from "@/components/UffPhone";
 import { BORROWER_CONTACT_CHANNELS } from "@/lib/constants";
+import { APPLY_URL } from "@/lib/constants";
 
 const taskRows = [
   ["Organizing your application and flagging questions", "Intake agent", "Loan officer"],
@@ -38,7 +39,7 @@ export function PricingPage() {
                 and how we work with you.
               </p>
               <div className="hero-actions">
-                <Link className="btn btn-mint btn-lg" href="/get-started">
+                <Link className="btn btn-mint btn-lg" href={APPLY_URL}>
                   Get started <span className="arr">→</span>
                 </Link>
                 <a className="btn btn-ghost btn-lg" href="#covers">

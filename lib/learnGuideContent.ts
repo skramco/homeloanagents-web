@@ -1,4 +1,4 @@
-import { BORROWER_CONTACT_CHANNELS } from "./constants";
+import { APPLY_URL, BORROWER_CONTACT_CHANNELS } from "./constants";
 
 export type LearnGuideBlock =
   | { type: "h2"; id: string; title: string; paragraphs: string[] }
@@ -575,9 +575,9 @@ export const downPaymentGuide: LearnGuideConfig = {
   sideCta: {
     eyebrow: "Ready to see where you stand?",
     title: "Check your readiness",
-    body: "Share your contact details and a licensed team member will follow up about next steps. This is not an application or credit pull. No obligation.",
-    href: "/get-started",
-    linkLabel: "Start your inquiry",
+    body: "Start online in a few minutes. A licensed team member reviews your file and follows up about next steps. No obligation.",
+    href: APPLY_URL,
+    linkLabel: "Get started",
   },
 };
 
@@ -683,9 +683,9 @@ export const amortizationGuide: LearnGuideConfig = {
   sideCta: {
     eyebrow: "Want a real review?",
     title: "Check your readiness",
-    body: "Share your contact details and a licensed team member will follow up about next steps. This is not an application or credit pull. No obligation.",
-    href: "/get-started",
-    linkLabel: "Start your inquiry",
+    body: "Start online in a few minutes. A licensed team member reviews your file and follows up about next steps. No obligation.",
+    href: APPLY_URL,
+    linkLabel: "Get started",
   },
 };
 
@@ -795,9 +795,9 @@ export const debtToIncomeGuide: LearnGuideConfig = {
   sideCta: {
     eyebrow: "Not sure where you stand?",
     title: "Check your readiness",
-    body: "Share your contact details and a licensed team member will follow up about next steps. This is not an application or credit pull. No obligation.",
-    href: "/get-started",
-    linkLabel: "Start your inquiry",
+    body: "Start online in a few minutes. A licensed team member reviews your file and follows up about next steps. No obligation.",
+    href: APPLY_URL,
+    linkLabel: "Get started",
   },
 };
 
