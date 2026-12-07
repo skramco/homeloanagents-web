@@ -2,27 +2,28 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { APPLY_URL } from "@/lib/constants";
 
 const tabs = [
   {
     id: "t-buy",
     label: "Buy a home",
     body: "Have a person review where you stand before you start making offers.",
-    primary: { href: "/buy/pre-approval", label: "Get started" },
+    primary: { href: APPLY_URL, label: "Get started" },
     secondary: { href: "/loans/conventional", label: "Compare purchase loans" },
   },
   {
     id: "t-refi",
     label: "Refinance",
     body: "See whether a new rate or term makes sense, with the break-even math shown.",
-    primary: { href: "/get-started", label: "Start my refinance" },
+    primary: { href: APPLY_URL, label: "Start my refinance" },
     secondary: { href: "/refinance/rate-and-term", label: "How refinancing works" },
   },
   {
     id: "t-cash",
     label: "Cash out",
     body: "Explore turning some of your home equity into cash, with costs itemized.",
-    primary: { href: "/get-started", label: "Explore cash-out" },
+    primary: { href: APPLY_URL, label: "Explore cash-out" },
     secondary: { href: "/refinance/cash-out", label: "How cash-out works" },
   },
 ] as const;

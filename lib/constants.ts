@@ -8,6 +8,9 @@ export const AI_DISCLOSURE = "You'll be working with AI agents, supervised by pe
 export const FORM_AI_DISCLOSURE =
   "You'll be working with AI agents, supervised by people. Our phone line and parts of our process use AI; a licensed loan officer reviews your options and a human underwriter makes every credit decision.";
 
+/** Borrower apply portal. Every "Get started" / apply CTA links here. */
+export const APPLY_URL = "https://apply.homeloanagents.com";
+
 export const NMLS_CONSUMER_ACCESS =
   "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
 

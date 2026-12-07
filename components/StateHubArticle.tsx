@@ -12,6 +12,7 @@ import {
   type RichPart,
   type StateHub,
 } from "@/lib/stateHubs";
+import { APPLY_URL } from "@/lib/constants";
 
 const PHONE_LABEL = "(417) 524-3687";
 const PROMISE_SUFFIX = ` ${CALLBACK_MICROCOPY}`;
@@ -150,7 +151,7 @@ function EmphasizedH1({ text }: { text: string }) {
 function CtaRow({ mint = false }: { mint?: boolean }) {
   return (
     <div className="sh-cta-row">
-      <Link className={mint ? "sh-btn sh-btn-mint" : "sh-btn sh-btn-primary"} href="/get-started">
+      <Link className={mint ? "sh-btn sh-btn-mint" : "sh-btn sh-btn-primary"} href={APPLY_URL}>
         Get started <HubIcon name="arrow" />
       </Link>
       <a className={mint ? "sh-btn sh-btn-outline-light" : "sh-btn sh-btn-ghost"} href={UFF_CONSUMER_PHONE_TEL}>

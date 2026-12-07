@@ -323,7 +323,7 @@ export const howItWorksProcessTrust = finishPage({
     { q: "Is the origination fee a percentage?", a: "No. Our lender origination fee is flat on loans we originate, subject to your Loan Estimate." },
     {
       q: "Can I see file status?",
-      a: `Your borrower portal experience will show milestones when launched; until then, updates arrive by ${BORROWER_CONTACT_CHANNELS}.`,
+      a: `Your borrower portal shows your milestones, and updates also arrive by ${BORROWER_CONTACT_CHANNELS}.`,
     },
     { q: "Who handles rate locks?", a: "Licensed loan officers explain lock policies and disclose terms on formal documents." },
     { q: "What if my file is complex?", a: "Self-employed, jumbo, and non-QM scenarios may need extra documentation; humans review each exception." },
@@ -393,7 +393,7 @@ export const refinanceHubProcessTrust = finishPage({
     { q: "Who approves my refinance?", a: "A human underwriter issues the credit decision." },
     {
       q: "How do I start?",
-      a: `Use Get started when the borrower portal launches, or request next steps by ${BORROWER_CONTACT_CHANNELS}.`,
+      a: `Apply online at apply.homeloanagents.com, or request next steps by ${BORROWER_CONTACT_CHANNELS}.`,
     },
   ],
   embedIllustrativeTool: "refinance",
@@ -614,7 +614,7 @@ export const calculatorsHubProcessTrust = finishPage({
   },
   faqs: [
     { q: "Are these rates real?", a: "The calculators start with an example rate you can change. It is not a HomeLoanAgents rate quote. We do not advertise rates on marketing pages." },
-    { q: "Will using a calculator apply me?", a: "No. Apply through Get started when available; calculators run entirely in your browser." },
+    { q: "Will using a calculator apply me?", a: "No. Apply through Get started; calculators run entirely in your browser." },
     { q: "Can I get a Loan Estimate from a calculator?", a: "No. A Loan Estimate requires an application and disclosures." },
     { q: "Why include calculators at all?", a: "They help you sanity-check budget conversations before you share documents." },
     { q: "What lender fee should I assume?", a: "Our flat lender origination fee applies on loans we originate; third-party costs are additional and appear on your Loan Estimate." },
@@ -738,7 +738,7 @@ export const affordabilityCalculatorTrust = finishPage({
     { q: "What DTI do lenders use?", a: "Programs set front-end and back-end ratio limits with overlays; this tool uses a conservative illustrative approach." },
     { q: "Should I max out the result?", a: "Many borrowers stay below the illustrative cap to leave room for maintenance and savings." },
     { q: "Does it include the flat lender fee?", a: "Closing costs affect cash to close; this tool focuses on payment affordability, not fee lines." },
-    { q: "What's the next step?", a: "Explore readiness education or start an application when the portal launches." },
+    { q: "What's the next step?", a: "Explore readiness education or start an application online through Get started." },
   ],
   closingCompliance,
 });
