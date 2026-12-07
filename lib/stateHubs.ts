@@ -2162,6 +2162,342 @@ const stateHubs: StateHub[] = [
     ],
   },
   {
+    // internal flag only; Missouri public copy is informational only and does not call an originator licensed in Missouri
+    status: "licensed",
+    live: true,
+    slug: "missouri",
+    code: "MO",
+    name: "Missouri",
+    title: "Missouri home loans",
+    description:
+      "Missouri mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/missouri",
+    h1: "Missouri home loans with HomeLoanAgents",
+    indexLabel: "Missouri home loans",
+    indexSummary:
+      "MHDC programs, loan-limit lookups, and closing customs. United Fidelity Funding Corp. holds a Missouri Mortgage Company License.",
+    hero: {
+      base: "/images/states/missouri-hero",
+      alt: "Sunlit red-brown brick bungalow with a wide front porch and square brick piers on a tree-lined Midwestern street at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Missouri neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a brick bungalow on a tree-lined street, a home in a college town, or a little more room outside the city. Wherever your Missouri home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Missouri mortgage company license",
+        text: "United Fidelity Funding Corp. holds a Mortgage Company License issued by the Missouri Division of Finance.",
+      },
+      { icon: "stamp", title: "No state transfer tax", text: "Missouri does not impose a state real estate transfer tax." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "MHDC First Place and Next Step programs." },
+    ],
+    license: hubLicenseCard("MO"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "First Place",
+        agency: "Missouri Housing Development Commission",
+        summary:
+          "An MHDC first-mortgage program for first-time homebuyers and qualified Veterans, with a cash assistance option for down payment and closing costs, offered through certified lenders. Terms and eligibility are set by MHDC.",
+        href: "https://mhdc.com/services/homebuyer-programs/first-place",
+        linkLabel: "Read about First Place",
+      },
+      {
+        icon: "key",
+        name: "Next Step",
+        agency: "Missouri Housing Development Commission",
+        summary:
+          "An MHDC first-mortgage program for first-time and repeat homebuyers, with a cash assistance option for down payment and closing costs, offered through certified lenders. Terms and eligibility are set by MHDC.",
+        href: "https://mhdc.com/services/homebuyer-programs/next-step",
+        linkLabel: "Read about Next Step",
+      },
+      {
+        icon: "coins",
+        name: "MHDC homebuyer programs",
+        agency: "Missouri Housing Development Commission",
+        summary:
+          "MHDC publishes its current first-mortgage programs, cash assistance option, and program rules on its official homebuyer programs page. Terms and eligibility are set by MHDC.",
+        href: "https://mhdc.com/services/homebuyer-programs/",
+        linkLabel: "Read about MHDC programs",
+      },
+      {
+        icon: "search",
+        name: "Find an MHDC lender",
+        agency: "Missouri Housing Development Commission",
+        summary:
+          "MHDC publishes a locator for certified lenders. Check MHDC's official page for current lenders and program rules.",
+        href: "https://lenders.mhdc.com/",
+        linkLabel: "Find a certified lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an MHDC participating lender. Check MHDC's official site for current rules and certified lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Missouri, county loan limits and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "No state transfer tax",
+          text: [
+            text(
+              "Missouri does not impose a state real estate transfer tax. Recording fees may still apply and can vary by county. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company or closing agent usually handles a Missouri purchase, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county recorder of deeds. Recording practices can vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Missouri purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Missouri Mortgage Company License issued by the Missouri Division of Finance. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Missouri FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#missouri", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Missouri loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Missouri",
+        icon: "home",
+        highlight: {
+          text: "First Place is for first-time homebuyers and qualified Veterans. Next Step is available to first-time and repeat homebuyers. Confirm those definitions and current rules on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Missouri Housing Development Commission (MHDC) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Missouri housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Missouri Housing Development Commission (MHDC) offers first-mortgage programs, with a cash assistance option, through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Missouri",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Missouri",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Missouri purchases typically close with a title company or closing agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Missouri does not impose a state real estate transfer tax. See ",
+              ),
+              external(
+                "https://revisor.mo.gov/main/OneSection.aspx?section=X+++25",
+                "Missouri Constitution Article X, Section 25",
+              ),
+              text(
+                ". The deed and mortgage are recorded with the county recorder of deeds, and recording practices can vary by county. This page does not quote a fee amount. Your title company or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Missouri purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a Missouri mortgage company license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Company License No. 34381, issued by the Missouri Division of Finance. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Missouri?",
+        a: [
+          text(
+            "The Missouri Housing Development Commission publishes first-mortgage programs, including First Place and Next Step, with a cash assistance option, on its official site. Eligibility and certified lenders are set by MHDC and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Missouri county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Missouri charge a real estate transfer tax?",
+        a: [
+          text(
+            "Missouri does not impose a state real estate transfer tax. Recording fees may still apply and can vary by county. Ask your title company or closing agent, or use the Missouri Constitution Article X, Section 25 page, for the state rule. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Missouri property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     status: "licensed",
     live: true,
     slug: "nevada",
@@ -3492,6 +3828,333 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about a Washington property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "wisconsin",
+    code: "WI",
+    name: "Wisconsin",
+    title: "Wisconsin home loans",
+    description:
+      "Licensed Wisconsin mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/wisconsin",
+    h1: "Wisconsin home loans with HomeLoanAgents",
+    indexLabel: "Wisconsin home loans",
+    indexSummary:
+      "Licensed in Wisconsin. Wisconsin Housing and Economic Development Authority programs, loan-limit lookups, and transfer fee and closing customs.",
+    hero: {
+      base: "/images/states/wisconsin-hero",
+      alt: "Sunlit cream-brick craftsman with a wide front porch and white columns, maple trees, and a distant lake at golden hour",
+      focal: { x: 64, y: 50 },
+      credit: "Illustrative Wisconsin neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a cream-brick house with a front porch and maple trees, a home near the lake, or a little more room outside the city. Wherever your Wisconsin home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Licensed in Wisconsin",
+        text: "Mortgage Banker License from the Wisconsin Department of Financial Institutions.",
+      },
+      { icon: "stamp", title: "Real estate transfer fee", text: "Wisconsin imposes it when many conveyances are recorded." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "WHEDA Advantage and Easy Close programs." },
+    ],
+    license: hubLicenseCard("WI"),
+    programs: [
+      {
+        icon: "home",
+        name: "Advantage Conventional",
+        agency: "Wisconsin Housing and Economic Development Authority",
+        summary:
+          "A WHEDA first-mortgage program for a home in Wisconsin. First-time buyer status is not required. Terms and eligibility are set by WHEDA.",
+        href: "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
+        linkLabel: "Read about WHEDA programs",
+      },
+      {
+        icon: "key",
+        name: "Advantage FHA",
+        agency: "Wisconsin Housing and Economic Development Authority",
+        summary:
+          "A WHEDA first-mortgage program that uses FHA financing for a home in Wisconsin. First-time buyer status is not required. Terms and eligibility are set by WHEDA.",
+        href: "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
+        linkLabel: "Read about WHEDA programs",
+      },
+      {
+        icon: "coins",
+        name: "Easy Close",
+        agency: "Wisconsin Housing and Economic Development Authority",
+        summary:
+          "A WHEDA down payment assistance option that is used with a WHEDA first mortgage. Terms and eligibility are set by WHEDA.",
+        href: "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
+        linkLabel: "Read about WHEDA programs",
+      },
+      {
+        icon: "search",
+        name: "Find a WHEDA lender",
+        agency: "Wisconsin Housing and Economic Development Authority",
+        summary:
+          "WHEDA publishes a list of lenders for its mortgage programs. Check WHEDA's official page for current lenders and program rules.",
+        href: "https://www.wheda.com/home-buyers/find-a-wheda-lender/",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a WHEDA participating lender. Check WHEDA's official site for current rules, education requirements, and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Wisconsin, the real estate transfer fee, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Real estate transfer fee",
+          text: [
+            text(
+              "Wisconsin imposes this fee when many conveyances are recorded, and a transfer return is typically filed. Who pays it is usually set by the purchase contract. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company or closing agent usually handles a Wisconsin purchase, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the register of deeds. Recording practices can vary by county."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Wisconsin purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Wisconsin mortgage loan originator. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal("/get-started", "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Wisconsin FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#wisconsin", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Wisconsin loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a licensed loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Wisconsin",
+        icon: "home",
+        highlight: {
+          text: "Advantage Conventional and Advantage FHA do not require first-time buyer status. WHEDA requires first-time buyers to complete homebuyer education. Confirm those rules on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Wisconsin Housing and Economic Development Authority (WHEDA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A licensed loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Wisconsin housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Wisconsin Housing and Economic Development Authority (WHEDA) offers first-mortgage and down payment assistance programs through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Wisconsin",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Wisconsin",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Wisconsin purchases typically close with a title company or closing agent, rather than a required attorney closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Wisconsin imposes a real estate transfer fee when many conveyances are recorded, and a Real Estate Transfer Return is typically filed. See the ",
+              ),
+              external(
+                "https://www.revenue.wi.gov/Pages/RETr/Home.aspx",
+                "Wisconsin Department of Revenue Real Estate Transfer Return page",
+              ),
+              text(
+                ". This page does not quote a fee amount. Your title company or closing agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Wisconsin purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal("/get-started", "Get started"),
+              text(
+                " page. A licensed loan officer is available to confirm anything you read here. This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is HomeLoanAgents licensed to originate mortgages in Wisconsin?",
+        a: [
+          text(
+            "Yes. United Fidelity Funding Corp., NMLS #34381, holds a Mortgage Banker License issued by the Wisconsin Department of Financial Institutions. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Wisconsin?",
+        a: [
+          text(
+            "The Wisconsin Housing and Economic Development Authority publishes first-mortgage and down payment assistance programs, including Advantage Conventional, Advantage FHA, and Easy Close, on its official site. Eligibility, education requirements, and participating lenders are set by WHEDA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Wisconsin county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Wisconsin charge a real estate transfer fee?",
+        a: [
+          text(
+            "Yes. Wisconsin imposes a real estate transfer fee when many conveyances are recorded, and a Real Estate Transfer Return is typically filed. Ask your title company or closing agent, or use the Wisconsin Department of Revenue page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Wisconsin property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",

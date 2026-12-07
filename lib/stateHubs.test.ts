@@ -32,7 +32,7 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Nevada, Oregon, Texas, and Washington as live licensed hubs", () => {
+  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Missouri, Nevada, Oregon, Texas, Washington, and Wisconsin as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
       "arizona",
@@ -41,10 +41,12 @@ describe("state hubs", () => {
       "florida",
       "illinois",
       "indiana",
+      "missouri",
       "nevada",
       "oregon",
       "texas",
       "washington",
+      "wisconsin",
     ]);
     for (const slug of slugs) {
       const hub = getStateHub(slug);
@@ -468,7 +470,7 @@ describe("state hubs", () => {
       true,
     );
     assert.equal(coCopy.includes("This page is general information only."), true);
-    for (const slug of ["arizona", "california", "florida", "illinois", "nevada", "oregon", "texas", "washington", "indiana"] as const) {
+    for (const slug of ["arizona", "california", "florida", "illinois", "nevada", "oregon", "texas", "washington", "indiana", "wisconsin"] as const) {
       assert.equal(getStateHub(slug)?.steps, undefined, slug);
     }
     assert.equal(existsSync("public/images/states/colorado-og.jpg"), true);
@@ -519,8 +521,109 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(indiana as StateHub), "Licensed");
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, and Indiana hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana"] as const) {
+  it("matches Missouri and Wisconsin metadata, intros, program summaries, and license cards", () => {
+    const missouri = getStateHub("missouri");
+    const wisconsin = getStateHub("wisconsin");
+    assert.equal(missouri?.title, "Missouri home loans");
+    assert.equal(
+      missouri?.description,
+      "Missouri mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(missouri?.canonicalPath, "/mortgage/missouri");
+    assert.equal(missouri?.h1, "Missouri home loans with HomeLoanAgents");
+    assert.equal(
+      missouri?.indexSummary,
+      "MHDC programs, loan-limit lookups, and closing customs. United Fidelity Funding Corp. holds a Missouri Mortgage Company License.",
+    );
+    assert.equal(
+      missouri?.intro,
+      "Maybe it is a brick bungalow on a tree-lined street, a home in a college town, or a little more room outside the city. Wherever your Missouri home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      missouri?.programs?.map((program) => program.summary),
+      [
+        "An MHDC first-mortgage program for first-time homebuyers and qualified Veterans, with a cash assistance option for down payment and closing costs, offered through certified lenders. Terms and eligibility are set by MHDC.",
+        "An MHDC first-mortgage program for first-time and repeat homebuyers, with a cash assistance option for down payment and closing costs, offered through certified lenders. Terms and eligibility are set by MHDC.",
+        "MHDC publishes its current first-mortgage programs, cash assistance option, and program rules on its official homebuyer programs page. Terms and eligibility are set by MHDC.",
+        "MHDC publishes a locator for certified lenders. Check MHDC's official page for current lenders and program rules.",
+      ],
+    );
+    const moCard = missouri?.license ?? [];
+    assert.equal(
+      moCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(moCard.find((row) => row.label === "Missouri license")?.value, "United Fidelity Funding Corp., Mortgage Company License No. 34381, issued by the Missouri Division of Finance. NMLS #34381.");
+    assert.equal(moCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(moCard.some((row) => /MLO/i.test(row.value)), false);
+    assert.equal(missouri?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: missouriStatus, ...missouriPublic } = missouri as StateHub;
+    assert.equal(missouriStatus, "licensed");
+    const moCopy = JSON.stringify(missouriPublic);
+    assert.equal(/\blicensed\b/i.test(moCopy), false);
+    assert.equal(moCopy.includes("temporary authority"), false);
+    assert.equal(moCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(moCopy), false);
+    assert.equal(
+      moCopy.includes(
+        "United Fidelity Funding Corp., Mortgage Company License No. 34381, issued by the Missouri Division of Finance. NMLS #34381.",
+      ),
+      true,
+    );
+    assert.equal(moCopy.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/missouri-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/missouri-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(missouri as StateHub), "Mortgage company license");
+
+    assert.equal(wisconsin?.title, "Wisconsin home loans");
+    assert.equal(
+      wisconsin?.description,
+      "Licensed Wisconsin mortgages from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(wisconsin?.canonicalPath, "/mortgage/wisconsin");
+    assert.equal(wisconsin?.h1, "Wisconsin home loans with HomeLoanAgents");
+    assert.equal(
+      wisconsin?.indexSummary,
+      "Licensed in Wisconsin. Wisconsin Housing and Economic Development Authority programs, loan-limit lookups, and transfer fee and closing customs.",
+    );
+    assert.equal(
+      wisconsin?.intro,
+      "Maybe it is a cream-brick house with a front porch and maple trees, a home near the lake, or a little more room outside the city. Wherever your Wisconsin home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      wisconsin?.programs?.map((program) => program.summary),
+      [
+        "A WHEDA first-mortgage program for a home in Wisconsin. First-time buyer status is not required. Terms and eligibility are set by WHEDA.",
+        "A WHEDA first-mortgage program that uses FHA financing for a home in Wisconsin. First-time buyer status is not required. Terms and eligibility are set by WHEDA.",
+        "A WHEDA down payment assistance option that is used with a WHEDA first mortgage. Terms and eligibility are set by WHEDA.",
+        "WHEDA publishes a list of lenders for its mortgage programs. Check WHEDA's official page for current lenders and program rules.",
+      ],
+    );
+    const wiCard = wisconsin?.license ?? [];
+    const wiValues = wiCard.map((row) => row.value).join(" ");
+    assert.equal(
+      wiCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(wiCard.find((row) => row.label === "Wisconsin license")?.label, "Wisconsin license");
+    assert.match(wiValues, /34381BA/);
+    assert.match(wiValues, /Wisconsin Department of Financial Institutions/);
+    assert.match(wiValues, /NMLS #34381/);
+    assert.equal(
+      wiCard.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984, WI Mortgage Loan Originator License No. 1192984.",
+    );
+    const wiCopy = JSON.stringify(wisconsin);
+    assert.equal(wiCopy.includes("temporary authority"), false);
+    assert.equal(/\bpending\b/i.test(wiCopy), false);
+    assert.equal(wiCopy.includes("not yet accepting"), false);
+    assert.equal(existsSync("public/images/states/wisconsin-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/wisconsin-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(wisconsin as StateHub), "Licensed");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, and Wisconsin hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);
