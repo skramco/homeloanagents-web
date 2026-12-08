@@ -4,17 +4,16 @@
  * Sunday and confirmedDate is the immediately preceding Friday. Weekday is
  * taken from the Pacific date key, not the local clock. Edit this file to
  * update the day or the figures.
- * Figures confirmed 12/7/2026 from Vesta quotes at 8:07:30 to 8:07:58 AM PT
- * (Vesta beta loan 1112344, production pricing; Sentinel recompute
- * hla-pricing-recompute-2026-12-07.md and evidence folder
- * hla-pricing-2026-12-07), Root Conv 30yr Fixed 6.750%, APRs per
+ * Figures confirmed 12/8/2026 from Vesta quotes at 7:54:03 to 7:54:35 AM PT
+ * (Vesta beta loan 1112344, production pricing; Sentinel recompute evidence
+ * folder hla-pricing-2026-12-08), Root Conv 30yr Fixed 6.750%, APRs per
  * Sentinel's recompute, APR fees unchanged.
  */
 export const feeExampleConfig = {
-  confirmedDate: "2026-12-07",
+  confirmedDate: "2026-12-08",
 
-  asOfDate: "12/7/2026",
-  asOfDateTime: "12/7/2026, 8:07 a.m. PT",
+  asOfDate: "12/8/2026",
+  asOfDateTime: "12/8/2026, 7:54 a.m. PT",
 
   flatOriginationFee: 3500,
   sliderMin: 100_000,
