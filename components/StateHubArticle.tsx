@@ -204,6 +204,8 @@ export function indexStatusTag(hub: StateHub): string {
   if (hub.code === "TX") return "Mortgage banker registration";
   if (hub.code === "CO") return "Mortgage company registration";
   if (hub.code === "MO") return "Mortgage company license";
+  if (hub.code === "MA") return "Mortgage lender license";
+  if (hub.code === "NJ") return "Residential mortgage lender license";
   if (hub.code === "CA") return "Licensed";
   return "Licensed";
 }

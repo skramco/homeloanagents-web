@@ -32,7 +32,7 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Missouri, Nevada, Oregon, Texas, Washington, and Wisconsin as live licensed hubs", () => {
+  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Washington, and Wisconsin as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
       "arizona",
@@ -41,8 +41,10 @@ describe("state hubs", () => {
       "florida",
       "illinois",
       "indiana",
+      "massachusetts",
       "missouri",
       "nevada",
+      "new-jersey",
       "oregon",
       "texas",
       "washington",
@@ -622,8 +624,110 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(wisconsin as StateHub), "Licensed");
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, and Wisconsin hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin"] as const) {
+  it("matches Massachusetts and New Jersey metadata, intros, program summaries, and license cards", () => {
+    const massachusetts = getStateHub("massachusetts");
+    const newJersey = getStateHub("new-jersey");
+    const maLicense =
+      "United Fidelity Funding Corp., powered by United Fidelity Funding Corp., NMLS #34381, Massachusetts Mortgage Lender License No. ML34381, issued by the Massachusetts Division of Banks. NMLS #34381.";
+    const njLicense =
+      "United Fidelity Funding Corp., Residential Mortgage Lender License, NMLS #34381. 1300 NW Briarcliff Pkwy, Ste 275, Kansas City, MO 64150 · (417) 524-3687. Licensed by the N.J. Department of Banking and Insurance.";
+
+    assert.equal(massachusetts?.title, "Massachusetts home loans");
+    assert.equal(
+      massachusetts?.description,
+      "Massachusetts mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(massachusetts?.canonicalPath, "/mortgage/massachusetts");
+    assert.equal(massachusetts?.h1, "Massachusetts home loans with HomeLoanAgents");
+    assert.equal(
+      massachusetts?.indexSummary,
+      "MassHousing programs, loan-limit lookups, and deeds excise and closing customs. United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License.",
+    );
+    assert.equal(
+      massachusetts?.intro,
+      "Maybe it is a white clapboard colonial on a tree-lined street, a home near the coast, or a little more room outside the city. Wherever your Massachusetts home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      massachusetts?.programs?.map((program) => program.summary),
+      [
+        "MassHousing offers conventional and FHA mortgage loans for eligible homebuyers purchasing a primary residence in Massachusetts, through its lending partners. Terms and eligibility are set by MassHousing.",
+        "MassHousing offers down payment assistance for eligible first-time homebuyers, paired with a MassHousing mortgage. Terms and eligibility are set by MassHousing.",
+        "MassHousing publishes its homebuying steps and program overview on its official buy-a-home page. Terms and eligibility are set by MassHousing.",
+        "MassHousing publishes a list of lending partners. Check MassHousing's official page for current lenders and program rules.",
+      ],
+    );
+    const maCard = massachusetts?.license ?? [];
+    assert.equal(
+      maCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(maCard.find((row) => row.label === "Massachusetts license")?.value, maLicense);
+    assert.equal(maCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(/MLO/i.test(maCard.find((row) => row.label === "Loan officer")?.value ?? ""), false);
+    assert.equal(massachusetts?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: massachusettsStatus, ...massachusettsPublic } = massachusetts as StateHub;
+    assert.equal(massachusettsStatus, "licensed");
+    const maCopy = JSON.stringify(massachusettsPublic);
+    assert.equal(/\blicensed\b/i.test(maCopy), false);
+    assert.equal(maCopy.includes("temporary authority"), false);
+    assert.equal(maCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(maCopy), false);
+    assert.equal(maCopy.includes(maLicense), true);
+    assert.equal(maCopy.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/massachusetts-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/massachusetts-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(massachusetts as StateHub), "Mortgage lender license");
+
+    assert.equal(newJersey?.title, "New Jersey home loans");
+    assert.equal(
+      newJersey?.description,
+      "New Jersey mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(newJersey?.canonicalPath, "/mortgage/new-jersey");
+    assert.equal(newJersey?.h1, "New Jersey home loans with HomeLoanAgents");
+    assert.equal(
+      newJersey?.indexSummary,
+      "NJHMFA programs, loan-limit lookups, and realty transfer fee and closing customs. United Fidelity Funding Corp. holds a Residential Mortgage Lender License.",
+    );
+    assert.equal(
+      newJersey?.intro,
+      "Maybe it is a stone colonial with a front porch on a tree-lined street, a home in a shore town, or a little more room outside the city. Wherever your New Jersey home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      newJersey?.programs?.map((program) => program.summary),
+      [
+        "An NJHMFA first-mortgage program for qualified first-time homebuyers purchasing a home in New Jersey, offered through participating lenders. Terms and eligibility are set by NJHMFA.",
+        "An NJHMFA down payment and closing cost assistance option for qualified first-time homebuyers, paired with an NJHMFA first mortgage. Terms and eligibility are set by NJHMFA.",
+        "An NJHMFA down payment assistance option for qualified first-time homebuyers who are also first-generation homebuyers. Terms and eligibility are set by NJHMFA.",
+        "NJHMFA publishes a find-a-lender page for its mortgage programs. Check NJHMFA's official page for current lenders and program rules.",
+      ],
+    );
+    const njCard = newJersey?.license ?? [];
+    assert.equal(
+      njCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(njCard.find((row) => row.label === "New Jersey license")?.value, njLicense);
+    assert.equal(njCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(/MLO/i.test(njCard.find((row) => row.label === "Loan officer")?.value ?? ""), false);
+    assert.equal(newJersey?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: newJerseyStatus, ...newJerseyPublic } = newJersey as StateHub;
+    assert.equal(newJerseyStatus, "licensed");
+    const njCopy = JSON.stringify(newJerseyPublic).replaceAll(
+      "Licensed by the N.J. Department of Banking and Insurance.",
+      "",
+    );
+    assert.equal(/\blicensed\b/i.test(njCopy), false);
+    assert.equal(njCopy.includes("temporary authority"), false);
+    assert.equal(njCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(njCopy), false);
+    assert.equal(existsSync("public/images/states/new-jersey-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/new-jersey-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(newJersey as StateHub), "Residential mortgage lender license");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, and New Jersey hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);

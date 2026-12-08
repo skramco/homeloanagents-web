@@ -2163,6 +2163,340 @@ const stateHubs: StateHub[] = [
     ],
   },
   {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
+    slug: "massachusetts",
+    code: "MA",
+    name: "Massachusetts",
+    title: "Massachusetts home loans",
+    description:
+      "Massachusetts mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/massachusetts",
+    h1: "Massachusetts home loans with HomeLoanAgents",
+    indexLabel: "Massachusetts home loans",
+    indexSummary:
+      "MassHousing programs, loan-limit lookups, and deeds excise and closing customs. United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License.",
+    hero: {
+      base: "/images/states/massachusetts-hero",
+      alt: "Sunlit white clapboard colonial with black shutters and a small portico on a tree-lined New England street at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Massachusetts neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a white clapboard colonial on a tree-lined street, a home near the coast, or a little more room outside the city. Wherever your Massachusetts home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Massachusetts mortgage lender license",
+        text: "United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License issued by the Massachusetts Division of Banks.",
+      },
+      { icon: "stamp", title: "Deeds excise", text: "Massachusetts imposes a deeds excise on many conveyances of real estate." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "MassHousing mortgage and down payment assistance programs." },
+    ],
+    license: hubLicenseCard("MA"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "MassHousing mortgage loans",
+        agency: "MassHousing",
+        summary:
+          "MassHousing offers conventional and FHA mortgage loans for eligible homebuyers purchasing a primary residence in Massachusetts, through its lending partners. Terms and eligibility are set by MassHousing.",
+        href: "https://www.masshousing.com/buy-a-home/programs/",
+        linkLabel: "Read about MassHousing programs",
+      },
+      {
+        icon: "coins",
+        name: "Down payment assistance",
+        agency: "MassHousing",
+        summary:
+          "MassHousing offers down payment assistance for eligible first-time homebuyers, paired with a MassHousing mortgage. Terms and eligibility are set by MassHousing.",
+        href: "https://www.masshousing.com/buy-a-home/programs/downpayment-assistance/",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "key",
+        name: "Buy a home with MassHousing",
+        agency: "MassHousing",
+        summary:
+          "MassHousing publishes its homebuying steps and program overview on its official buy-a-home page. Terms and eligibility are set by MassHousing.",
+        href: "https://www.masshousing.com/buy-a-home/",
+        linkLabel: "Read about buying with MassHousing",
+      },
+      {
+        icon: "search",
+        name: "Find a MassHousing lender",
+        agency: "MassHousing",
+        summary:
+          "MassHousing publishes a list of lending partners. Check MassHousing's official page for current lenders and program rules.",
+        href: "https://www.masshousing.com/buy-a-home/masshousing-approved-lenders/",
+        linkLabel: "Find a lending partner",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a MassHousing participating lender. Check MassHousing's official site for current rules and lending partners. Local city, town, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Massachusetts, the deeds excise, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Deeds excise",
+          text: [
+            text(
+              "Massachusetts imposes a deeds excise on many conveyances of real estate. Who pays it is usually set by the purchase contract. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A closing attorney is commonly involved in a Massachusetts purchase, including title work and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and mortgage are recorded at the registry of deeds for the district where the property is located. Recording practices can vary by registry.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Massachusetts purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License issued by the Massachusetts Division of Banks. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Massachusetts FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#massachusetts", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Massachusetts loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Massachusetts",
+        icon: "home",
+        highlight: {
+          text: "Many MassHousing programs are for first-time homebuyers, and MassHousing also publishes programs for people who have owned a home before. Down payment assistance is for eligible first-time homebuyers and must be paired with a MassHousing mortgage. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "MassHousing and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Massachusetts housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("MassHousing offers mortgage loans and down payment assistance through lenders it has authorized."),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Massachusetts",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Massachusetts",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A closing attorney is commonly involved in a Massachusetts residential purchase. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Massachusetts imposes a deeds excise on many deeds and other instruments that convey real estate. See ",
+              ),
+              external(
+                "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1",
+                "Massachusetts General Laws Chapter 64D, Section 1",
+              ),
+              text(
+                ". The deed and mortgage are recorded at the registry of deeds for the district where the property is located. This page does not quote a fee amount. Your closing attorney can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Massachusetts purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a Massachusetts mortgage lender license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., powered by United Fidelity Funding Corp., NMLS #34381, Massachusetts Mortgage Lender License No. ML34381, issued by the Massachusetts Division of Banks. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Massachusetts?",
+        a: [
+          text(
+            "MassHousing publishes mortgage loans and down payment assistance on its official site. Eligibility and lending partners are set by MassHousing and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Massachusetts county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Massachusetts charge a deeds excise?",
+        a: [
+          text(
+            "Yes. Massachusetts imposes a deeds excise on many deeds and other instruments that convey real estate. Ask your closing attorney, or use the Massachusetts General Laws Chapter 64D page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Massachusetts property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     // internal flag only; Missouri public copy is informational only and does not call an originator licensed in Missouri
     status: "licensed",
     live: true,
@@ -2802,6 +3136,340 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about a Nevada property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
+    slug: "new-jersey",
+    code: "NJ",
+    name: "New Jersey",
+    title: "New Jersey home loans",
+    description:
+      "New Jersey mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/new-jersey",
+    h1: "New Jersey home loans with HomeLoanAgents",
+    indexLabel: "New Jersey home loans",
+    indexSummary:
+      "NJHMFA programs, loan-limit lookups, and realty transfer fee and closing customs. United Fidelity Funding Corp. holds a Residential Mortgage Lender License.",
+    hero: {
+      base: "/images/states/new-jersey-hero",
+      alt: "Sunlit stone and cream colonial-revival house with a columned front porch and dark shutters on a tree-lined suburban street at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative New Jersey neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a stone colonial with a front porch on a tree-lined street, a home in a shore town, or a little more room outside the city. Wherever your New Jersey home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "New Jersey residential mortgage lender license",
+        text: "United Fidelity Funding Corp. holds a Residential Mortgage Lender License from the N.J. Department of Banking and Insurance.",
+      },
+      { icon: "stamp", title: "Realty transfer fee", text: "New Jersey imposes a realty transfer fee when many deeds are recorded." },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "NJHMFA first-mortgage and down payment assistance programs." },
+    ],
+    license: hubLicenseCard("NJ"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "First-Time Homebuyer Mortgage Program",
+        agency: "New Jersey Housing and Mortgage Finance Agency",
+        summary:
+          "An NJHMFA first-mortgage program for qualified first-time homebuyers purchasing a home in New Jersey, offered through participating lenders. Terms and eligibility are set by NJHMFA.",
+        href: "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/homebuyers/",
+        linkLabel: "Read about NJHMFA programs",
+      },
+      {
+        icon: "coins",
+        name: "Down Payment Assistance",
+        agency: "New Jersey Housing and Mortgage Finance Agency",
+        summary:
+          "An NJHMFA down payment and closing cost assistance option for qualified first-time homebuyers, paired with an NJHMFA first mortgage. Terms and eligibility are set by NJHMFA.",
+        href: "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/homebuyers/",
+        linkLabel: "Read about NJHMFA programs",
+      },
+      {
+        icon: "key",
+        name: "First Generation Down Payment Assistance",
+        agency: "New Jersey Housing and Mortgage Finance Agency",
+        summary:
+          "An NJHMFA down payment assistance option for qualified first-time homebuyers who are also first-generation homebuyers. Terms and eligibility are set by NJHMFA.",
+        href: "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/homebuyers/",
+        linkLabel: "Read about NJHMFA programs",
+      },
+      {
+        icon: "search",
+        name: "Find an NJHMFA lender",
+        agency: "New Jersey Housing and Mortgage Finance Agency",
+        summary:
+          "NJHMFA publishes a find-a-lender page for its mortgage programs. Check NJHMFA's official page for current lenders and program rules.",
+        href: "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/lender/",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an NJHMFA participating lender. Check NJHMFA's official site for current rules and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In New Jersey, the realty transfer fee, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Realty transfer fee",
+          text: [
+            text(
+              "New Jersey imposes a realty transfer fee on the seller for recording a deed, unless an exemption applies. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "An attorney or a title company may handle a New Jersey purchase, depending on local custom, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text("The deed and mortgage are recorded with the county recording officer. Recording practices can vary by county."),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a New Jersey purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Residential Mortgage Lender License from the N.J. Department of Banking and Insurance. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "New Jersey FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#new-jersey", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a New Jersey loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in New Jersey",
+        icon: "home",
+        highlight: {
+          text: "NJHMFA generally treats you as a first-time homebuyer if you have not owned a home within the previous three years, with published exceptions for some purchases in urban target areas and for qualified veterans. The First Generation Down Payment Assistance Program is for qualified first-time homebuyers who are also first-generation homebuyers. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The New Jersey Housing and Mortgage Finance Agency (NJHMFA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "New Jersey housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The New Jersey Housing and Mortgage Finance Agency (NJHMFA) offers first-mortgage and down payment assistance programs through lenders it has authorized.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in New Jersey",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in New Jersey",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A New Jersey purchase may close with an attorney or a title company, depending on local custom. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. New Jersey imposes a realty transfer fee on the seller for recording a deed, unless an exemption applies. See the ",
+              ),
+              external(
+                "https://nj.gov/treasury/taxation/realty.shtml",
+                "New Jersey Division of Taxation realty transfer fee page",
+              ),
+              text(
+                ". This page does not quote a fee amount. Your attorney or title company can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a New Jersey purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a New Jersey residential mortgage lender license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Residential Mortgage Lender License, NMLS #34381. 1300 NW Briarcliff Pkwy, Ste 275, Kansas City, MO 64150 · (417) 524-3687. Licensed by the N.J. Department of Banking and Insurance. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in New Jersey?",
+        a: [
+          text(
+            "The New Jersey Housing and Mortgage Finance Agency publishes first-mortgage and down payment assistance programs, including the First-Time Homebuyer Mortgage Program and First Generation Down Payment Assistance, on its official site. Eligibility and participating lenders are set by NJHMFA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my New Jersey county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does New Jersey charge a realty transfer fee?",
+        a: [
+          text(
+            "Yes. New Jersey imposes a realty transfer fee on the seller for recording a deed, unless an exemption applies. Ask your attorney or title company, or use the New Jersey Division of Taxation page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a New Jersey property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
