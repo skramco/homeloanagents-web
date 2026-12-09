@@ -118,7 +118,7 @@
 .vs-head span{padding:14px 24px;font:600 12px/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-500);background:var(--cream-100)}
 .vs-head span:last-child{background:var(--emerald-900);color:var(--emerald-200)}
 .vs-row p{padding:20px 24px;border-top:1px solid var(--line)}
-.vs-row p:first-child{color:var(--ink-500);text-decoration:line-through;text-decoration-color:rgba(98,107,121,.4)}
+.vs-row>p:first-child{color:var(--ink-500);text-decoration:line-through;text-decoration-color:rgba(98,107,121,.4)}
 .vs-row p:last-child{background:var(--emerald-50);border-top-color:var(--emerald-100);color:var(--ink-700)}
 .vs-row b{color:var(--ink-900)}
 
@@ -342,3 +342,19 @@ article.body li{margin-bottom:8px}
 @media (max-width:1080px){.elig3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.elig3{grid-template-columns:minmax(0,1fr)}}
 .pill-ai,.pill-hu{white-space:nowrap}
+
+.hero-simple{padding:clamp(56px,7vw,104px) 0 clamp(48px,5vw,72px)}
+.hero-simple-in{display:grid;justify-items:center;text-align:center;gap:22px}
+.hero-simple .h-display{font-size:clamp(2.6rem,5.2vw,4.4rem);max-width:22ch}
+.hero-simple .lead{max-width:44ch}
+.hero-simple .intent-fine{max-width:60ch}
+.simple-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.big-intent{--h:64px;min-width:260px;justify-content:space-between;font-size:1.125rem;border-radius:999px}
+.simple-sub{font-size:var(--fs-sm);color:var(--ink-600)}
+.simple-sub a{font-weight:600}
+.simple-trust{display:flex;align-items:flex-start;gap:clamp(20px,4vw,56px);flex-wrap:wrap;justify-content:center;margin-top:14px;padding-top:22px;border-top:1px solid var(--line)}
+.simple-trust>div{display:grid;gap:2px;text-align:center;font-size:var(--fs-sm)}
+.simple-trust b{font-size:1rem}
+@media (max-width:640px){.big-intent{min-width:100%}.simple-ctas{width:100%}}
+.who-sample{display:flex;justify-content:center;margin-top:28px}
+.who-sample .float-file{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:min(460px,100%)}

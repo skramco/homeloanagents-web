@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FeeCalculator } from "@/components/marketing/FeeCalculator";
+import { TransparencyTable } from "@/components/marketing/TransparencyTable";
 import { FeeGate } from "@/components/marketing/FeeDisclosure";
 import { MarketingLicensingBlock } from "@/components/marketing/MarketingLicensingBlock";
 import { UffPhoneLink } from "@/components/UffPhone";
@@ -143,6 +144,8 @@ export function PricingPage() {
           <WhyReasons />
         </div>
       </section>
+
+      <TransparencyTable />
 
       <section className="section" id="faqs">
         <div className="wrap faq-wrap">

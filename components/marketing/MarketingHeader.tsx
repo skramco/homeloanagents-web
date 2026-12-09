@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { buyMega, drawerSections, loansMega, primaryNavSimple, refiMega } from "@/lib/megaMenuNav";
+import { buyMega, drawerSections, loansMega, primaryNavSimple, refiMega, resourcesMega } from "@/lib/megaMenuNav";
 import { HeaderInboundPhoneLink } from "@/components/HeaderInboundPhoneLink";
 import { UffPhoneLink } from "@/components/UffPhone";
 import { HeaderScrollEffect } from "./HeaderScrollEffect";
@@ -142,6 +142,18 @@ export function MarketingHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                className={`nav-link${expandedMega === "m-resources" ? " active" : ""}`}
+                aria-expanded={expandedMega === "m-resources"}
+                data-mega="m-resources"
+                onClick={() => toggleMega("m-resources")}
+              >
+                Resources <Chevron />
+              </button>
+              <MegaPanel id="m-resources" column={resourcesMega} />
+            </li>
           </ul>
           <div className="header-cta">
             <HeaderInboundPhoneLink />
@@ -181,15 +193,6 @@ export function MarketingHeader() {
         ))}
         <Link href="/pricing" onClick={() => setMenuOpen(false)}>
           Pricing <span aria-hidden>→</span>
-        </Link>
-        <Link href="/how-it-works" onClick={() => setMenuOpen(false)}>
-          How it works <span aria-hidden>→</span>
-        </Link>
-        <Link href="/learn" onClick={() => setMenuOpen(false)}>
-          Learn <span aria-hidden>→</span>
-        </Link>
-        <Link href="/licensing" onClick={() => setMenuOpen(false)}>
-          About &amp; licensing <span aria-hidden>→</span>
         </Link>
         <div className="d-cta">
           <Link className="btn btn-ghost btn-lg" href={APPLY_URL} {...APPLY_LINK_PROPS} onClick={() => setMenuOpen(false)}>

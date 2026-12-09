@@ -25,13 +25,6 @@ export const buyMega: MegaMenuColumn = {
     { href: "/loans/fha", title: "FHA loans", description: "Flexible credit and down payment guidelines" },
     { href: "/loans/va", title: "VA loans", description: "For eligible veterans, service members and surviving spouses" },
   ],
-  feature: {
-    eyebrow: "One lender fee",
-    amount: "Flat",
-    body: "One flat lender origination fee covering underwriting, processing and the credit report.",
-    href: "/pricing",
-    hrefLabel: "See the full fee breakdown →",
-  },
 };
 
 export const refiMega: MegaMenuColumn = {
@@ -41,13 +34,6 @@ export const refiMega: MegaMenuColumn = {
     { href: "/refinance/cash-out", title: "Cash-out refinance", description: "Turn some of your equity into cash" },
     { href: "/refinance", title: "Is refinancing worth it?", description: "A break-even walkthrough, with no rate pitch" },
   ],
-  feature: {
-    eyebrow: "Refinance pricing",
-    amount: "Flat",
-    body: "The same flat lender fee applies when you refinance. Third-party costs are itemized on your Loan Estimate.",
-    href: "/pricing",
-    hrefLabel: "How the fee works →",
-  },
 };
 
 export const loansMega: MegaMenuColumn = {
@@ -64,15 +50,23 @@ export const loansMega: MegaMenuColumn = {
   ],
 };
 
+export const resourcesMega: MegaMenuColumn = {
+  title: "Resources",
+  links: [
+    { href: "/how-it-works", title: "How it works", description: "The five steps, and who owns each one" },
+    { href: "/learn", title: "Learning center", description: "Short, clear mortgage guides" },
+    { href: "/calculators", title: "Calculators", description: "Payment, affordability and refinance math" },
+    { href: "/mortgage", title: "State guides", description: "Buying and refinancing where you live" },
+    { href: "/licensing", title: "About & licensing", description: "Who we are and where we're licensed" },
+    { href: "/contact", title: "Contact", description: "Call, text or email the team" },
+  ],
+};
+
 export const drawerSections = [
   { title: "Buy", links: buyMega.links },
   { title: "Refinance", links: refiMega.links },
   { title: "Loan options", links: loansMega.links },
+  { title: "Resources", links: resourcesMega.links },
 ];
 
-export const primaryNavSimple = [
-  { href: "/pricing", label: "Pricing" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/learn", label: "Learn" },
-  { href: "/licensing", label: "About" },
-] as const;
+export const primaryNavSimple = [{ href: "/pricing", label: "Pricing" }] as const;
