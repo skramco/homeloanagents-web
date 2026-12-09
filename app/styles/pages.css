@@ -346,6 +346,7 @@ article.body li{margin-bottom:8px}
 .hero-simple{padding:clamp(56px,7vw,104px) 0 clamp(48px,5vw,72px)}
 .hero-simple-in{display:grid;justify-items:center;text-align:center;gap:22px}
 .hero-simple .h-display{font-size:clamp(2.6rem,5.2vw,4.4rem);max-width:22ch}
+.hero-simple .h-display .em{display:block}
 .hero-simple .lead{max-width:44ch}
 .hero-simple .intent-fine{max-width:60ch}
 .simple-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
