@@ -11,6 +11,9 @@ export const FORM_AI_DISCLOSURE =
 /** Borrower apply portal. Every "Get started" / apply CTA links here. */
 export const APPLY_URL = "https://apply.homeloanagents.com";
 
+/** Apply portal sign-in page. Every "Sign in" link goes here. */
+export const APPLY_LOGIN_URL = "https://apply.homeloanagents.com/login";
+
 /** Apply portal links open in a new tab. */
 export const APPLY_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
 
