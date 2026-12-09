@@ -1,7 +1,11 @@
-import { FLAT_FEE_LABEL } from "./constants";
+import { FLAT_FEE_LABEL, FLAT_ORIGINATION_FEE } from "./constants";
+import { formatFeeDollars } from "./feeExampleConfig";
 
-/** Interim B1: no dollar amount in user-visible fee copy (Reg Z). */
-export const flatFeeAmountLabel = "Flat";
+/** The fee as shown on the site, as a dollar amount (never a no-dollar placeholder word). */
+export const flatFeeAmountLabel = formatFeeDollars(FLAT_ORIGINATION_FEE);
+
+/** The fee is the same on every loan program (Mark, 2026-12-09). */
+export const flatFeeScope = "on every loan program we originate";
 
 export const flatFeeWhyParagraph =
   "We charge one flat lender origination fee, not a percentage of your loan amount. With percentage pricing, larger loans paid more to originate, even when the work is similar. Many home loans are straightforward and large; we do not believe you should pay more to originate simply because of loan size.";

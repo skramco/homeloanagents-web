@@ -9,7 +9,6 @@ import {
   calculatorFootnote,
   calculatorResultLabel,
   calculatorShortQualifier,
-  useFeeCopyConfirmed,
 } from "@/components/marketing/FeeDisclosure";
 
 type FeeCalculatorProps = {
@@ -27,8 +26,6 @@ export function FeeCalculator({
   anchorExample = false,
   framed = false,
 }: FeeCalculatorProps) {
-  const confirmed = useFeeCopyConfirmed();
-  if (!confirmed) return null;
   const calculator = (
     <ConfirmedFeeCalculator light={light} panelDefaultOpen={panelDefaultOpen} anchorExample={anchorExample} />
   );

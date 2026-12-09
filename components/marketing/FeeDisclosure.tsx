@@ -7,16 +7,8 @@ import {
   feeExampleConfig,
   formatFeeDollars,
   formatFeePercent,
-  isFeeCopyConfirmed,
 } from "@/lib/feeExampleConfig";
-
-export function useFeeCopyConfirmed(): boolean {
-  const [confirmed, setConfirmed] = useState(false);
-  useEffect(() => {
-    setConfirmed(isFeeCopyConfirmed());
-  }, []);
-  return confirmed;
-}
+import { flatFeeScope } from "@/lib/pricingCopy";
 
 function FeeLink({
   children,
@@ -77,90 +69,37 @@ function CollapsedFeeTerms({ children }: { children: ReactNode }) {
   );
 }
 
-const conformingClaim = "One flat lender origination fee on conventional conforming loans from $100,000";
+const conformingClaim = `One flat lender origination fee ${flatFeeScope}`;
 
+/**
+ * Renders the dollar fee and its disclosure for one spot on the site. The fee
+ * always shows as a dollar amount (never a no-dollar placeholder), rendered on
+ * the server so it is in the first paint and the crawlable HTML. The example
+ * APRs beside it carry their own as-of date from feeExampleConfig.
+ */
 export function FeeGate({ mode }: { mode: FeeGateMode }) {
-  const confirmed = useFeeCopyConfirmed();
-  if (!confirmed) return <FeeGateFallback mode={mode} />;
-  return <FeeGateConfirmed mode={mode} />;
+  return <FeeAmountCopy mode={mode} />;
 }
 
-export type FeeGateMode =
-  | "hero-follow"
-  | "float-fee"
-  | "proof"
-  | "pillar-art"
-  | "vs-fee"
-  | "pricing-amt"
-  | "pricing-same"
-  | "pricing-disclosure"
-  | "section-a"
-  | "callout-amount"
-  | "callout-extra"
-  | "mega-buy"
-  | "mega-refi";
+export const FEE_GATE_MODES = [
+  "hero-follow",
+  "float-fee",
+  "proof",
+  "pillar-art",
+  "vs-fee",
+  "pricing-amt",
+  "pricing-same",
+  "pricing-disclosure",
+  "section-a",
+  "callout-amount",
+  "callout-extra",
+  "mega-buy",
+  "mega-refi",
+] as const;
 
-function FeeGateFallback({ mode }: { mode: FeeGateMode }) {
-  switch (mode) {
-    case "float-fee":
-      return <span className="ff-amt">Flat</span>;
-    case "proof":
-      return <span>Not a percentage of the loan</span>;
-    case "pillar-art":
-      return (
-        <div className="p-art">
-          <span className="p-big">Flat</span>
-          <span className="p-cap">Same flat fee on a $300k loan</span>
-          <span className="p-big">Flat</span>
-          <span className="p-cap">Same flat fee on a $600k loan</span>
-        </div>
-      );
-    case "vs-fee":
-      return (
-        <b>One flat lender origination fee on conventional conforming loans, shown on your Loan Estimate.</b>
-      );
-    case "pricing-amt":
-      return <>Flat</>;
-    case "pricing-same":
-      return (
-        <div className="same">
-          <div>
-            <small>Same flat fee on a $300,000 loan</small>
-            <b>Flat</b>
-          </div>
-          <div>
-            <small>Same flat fee on a $600,000 loan</small>
-            <b>Flat</b>
-          </div>
-        </div>
-      );
-    case "section-a":
-      return <>holds what the lender charges. Ours: one flat origination fee, plus points only if you choose them.</>;
-    case "callout-amount":
-      return <>Flat</>;
-    case "mega-buy":
-      return (
-        <>
-          <strong>Flat</strong>
-          <p>
-            One flat lender origination fee covering underwriting, processing and the credit report. The same approach
-            on a $300k or a $600k conventional conforming loan.
-          </p>
-        </>
-      );
-    case "mega-refi":
-      return (
-        <>
-          <strong>Flat</strong>
-          <p>The same flat lender fee applies when you refinance. Third-party costs are itemized on your Loan Estimate.</p>
-        </>
-      );
-    default:
-      return null;
-  }
-}
+export type FeeGateMode = (typeof FEE_GATE_MODES)[number];
 
-function FeeGateConfirmed({ mode }: { mode: FeeGateMode }) {
+function FeeAmountCopy({ mode }: { mode: FeeGateMode }) {
   const fee = formatFeeDollars(feeExampleConfig.flatOriginationFee);
   switch (mode) {
     case "hero-follow":
@@ -226,8 +165,7 @@ function FeeGateConfirmed({ mode }: { mode: FeeGateMode }) {
       return (
         <>
           <b>
-            One flat {fee} lender origination fee on conventional conforming loans from{" "}
-            {formatFeeDollars(feeExampleConfig.sliderMin)}, shown on your Loan Estimate.
+            One flat {fee} lender origination fee {flatFeeScope}, shown on your Loan Estimate.
           </b>
           <DisclosureSurface>
             <FeeInlineDisclosure />
@@ -457,8 +395,8 @@ export function RepresentativeExample({
           your loan officer. Pricing varies by state and loan amount. Your rate, APR and payment depend on your credit,
           loan amount, down payment, property, occupancy and location, and may be higher. This is not a commitment to
           lend. All loans are subject to credit, income and property approval. Not all products are available in all
-          states. The {formatFeeDollars(feeExampleConfig.flatOriginationFee)} fee offer applies to conventional conforming
-          loans of {formatFeeDollars(feeExampleConfig.sliderMin)} or more. Texas home equity (cash-out) loans: fees are
+          states. The {formatFeeDollars(feeExampleConfig.flatOriginationFee)} fee applies to every loan program we
+          originate, including conventional, FHA, VA, USDA, jumbo and non-QM. Texas home equity (cash-out) loans: fees are
           limited by the Texas Constitution and may differ. Equal Housing Lender.
         </p>
       </div>

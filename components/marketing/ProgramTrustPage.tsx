@@ -10,6 +10,7 @@ import { ProgramSubnav, type ProgramSubnavItem } from "./ProgramSubnav";
 import { MarketingLicensingBlock } from "./MarketingLicensingBlock";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { FeeInlineDisclosure } from "./FeeDisclosure";
 
 const SUBNAV_ITEMS: ProgramSubnavItem[] = [
   { id: "fit", label: "Is it a fit?" },
@@ -83,6 +84,7 @@ export function ProgramTrustPage({ config, afterTeam }: ProgramTrustPageProps) {
                 <span className="k">{fact.k}</span>
                 <span className="v">{fact.v}</span>
                 <span className="d">{fact.d}</span>
+                {fact.feeDisclosure ? <FeeInlineDisclosure variant="tight" /> : null}
               </div>
             ))}
           </div>
@@ -298,6 +300,7 @@ export function ProgramTrustPage({ config, afterTeam }: ProgramTrustPageProps) {
               <p className="eyebrow">Lender origination</p>
               <p className="fb-amt">{config.fees.amount}</p>
               <p className="fine">{config.fees.leftLead}</p>
+              {config.fees.feeDisclosure ? <FeeInlineDisclosure variant="tight" /> : null}
             </div>
             <div className="fb-r">
               <div>

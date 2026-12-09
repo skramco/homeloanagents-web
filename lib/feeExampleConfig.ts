@@ -1,9 +1,13 @@
+import { FLAT_ORIGINATION_FEE } from "./constants";
+
 /**
- * Daily fee-example figures. Dollar copy renders when confirmedDate equals
- * today in America/Los_Angeles, or when today in that zone is Saturday or
- * Sunday and confirmedDate is the immediately preceding Friday. Weekday is
- * taken from the Pacific date key, not the local clock. Edit this file to
- * update the day or the figures.
+ * Daily fee-example figures. The fee itself comes from FLAT_ORIGINATION_FEE in
+ * lib/constants.ts and always renders as a dollar amount; the APR examples
+ * carry their as-of date. isFeeCopyConfirmed() reports whether the figures
+ * are current: confirmedDate equals today in America/Los_Angeles, or today in
+ * that zone is Saturday or Sunday and confirmedDate is the preceding Friday.
+ * Weekday is taken from the Pacific date key, not the local clock. Edit this
+ * file to update the day or the figures.
  * Figures confirmed 12/9/2026 from Vesta quotes at 7:58:52 to 7:59:18 AM PT
  * (Vesta beta loan 1112344, production pricing; evidence
  * /workspace/compliance/evidence/hla-pricing-2026-12-09/summary.md), Root
@@ -15,7 +19,7 @@ export const feeExampleConfig = {
   asOfDate: "12/9/2026",
   asOfDateTime: "12/9/2026, 7:59 a.m. PT",
 
-  flatOriginationFee: 3500,
+  flatOriginationFee: FLAT_ORIGINATION_FEE,
   sliderMin: 100_000,
   sliderMax: 832_750,
   sliderDefault: 600_000,
@@ -40,7 +44,7 @@ export const feeExampleConfig = {
       apr: 6.895,
       rate: 6.75,
       discountPoints: 0,
-      lenderOriginationFee: 3500,
+      lenderOriginationFee: FLAT_ORIGINATION_FEE,
       monthlyPI: 1945.79,
       termMonths: 360,
     },
@@ -57,7 +61,7 @@ export const feeExampleConfig = {
       apr: 6.822,
       rate: 6.75,
       discountPoints: 0,
-      lenderOriginationFee: 3500,
+      lenderOriginationFee: FLAT_ORIGINATION_FEE,
       monthlyPI: 3891.59,
       termMonths: 360,
     },
@@ -74,7 +78,7 @@ export const feeExampleConfig = {
       apr: 6.802,
       rate: 6.75,
       discountPoints: 0,
-      lenderOriginationFee: 3500,
+      lenderOriginationFee: FLAT_ORIGINATION_FEE,
       monthlyPI: 5401.20,
       termMonths: 360,
     },
