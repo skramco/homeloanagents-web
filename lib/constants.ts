@@ -72,3 +72,5 @@ export const BORROWER_COMMUNICATION_POLICY =
 
 export const BORROWER_CONTACT_CHANNELS_DETAIL =
   "Outbound status and follow-up by email or text; inbound questions on our voice-agent line anytime.";
+/** Google Analytics 4 measurement ID, loaded on every page by app/layout.tsx. */
+export const GA_MEASUREMENT_ID = "G-XHQV9YX4GB";
