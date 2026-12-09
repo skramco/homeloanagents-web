@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { LearnGuideConfig } from "@/lib/learnGuideContent";
 import { UffPhoneLink } from "@/components/UffPhone";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { BORROWER_CONTACT_CHANNELS, MLO_NMLS, MLO_NAME, linkTargetProps } from "@/lib/constants";
 
 const MLO_NMLS_URL = `https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/${MLO_NMLS}`;
@@ -149,13 +151,20 @@ export function createLearnGuidePage(config: LearnGuideConfig): {
   metadata: Metadata;
   GuidePage: () => JSX.Element;
 } {
-  const metadata: Metadata = {
-    title: config.metadata.title,
-    description: config.metadata.description,
-  };
+  const metadata: Metadata = pageMetadata({ ...config.metadata, path: config.path });
 
   function GuidePage() {
-    return <LearnGuidePage config={config} />;
+    return (
+      <>
+        <JsonLd
+          data={breadcrumbJsonLd(
+            [{ label: "Home", href: "/" }, { label: "Learn", href: "/learn" }, { label: config.crumbLabel }],
+            config.path,
+          )}
+        />
+        <LearnGuidePage config={config} />
+      </>
+    );
   }
 
   return { metadata, GuidePage };

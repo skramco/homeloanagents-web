@@ -3,13 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { UffPhoneLink } from "@/components/UffPhone";
 import { BORROWER_CONTACT_CHANNELS, MLO_NMLS, MLO_NAME } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 const MLO_NMLS_URL = `https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/${MLO_NMLS}`;
 
 export const metadata: Metadata = {
-  title: "How a flat origination fee works",
-  description:
-    "What a mortgage origination fee pays for, how flat and percentage pricing differ, when a flat fee costs more, and how to compare Loan Estimates.",
+  ...pageMetadata({
+    title: "How a flat origination fee works",
+    description:
+      "What a mortgage origination fee pays for, how flat and percentage pricing differ, when a flat fee costs more, and how to compare Loan Estimates.",
+    path: "/learn/how-a-flat-origination-fee-works",
+  }),
 };
 
 export default function Page() {

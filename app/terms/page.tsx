@@ -6,10 +6,15 @@ import {
   UFF_CONSUMER_PHONE_TEL,
   UFF_PRINCIPAL_OFFICE,
 } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms",
-  description: "Terms of use for homeloanagents.com, including SMS terms.",
+  ...pageMetadata({
+    title: "Terms",
+    description:
+      "Terms of use for homeloanagents.com, including SMS terms.",
+    path: "/terms",
+  }),
 };
 
 export default function TermsPage() {

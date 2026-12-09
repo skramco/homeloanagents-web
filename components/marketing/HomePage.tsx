@@ -14,6 +14,8 @@ import { programPhotoByPath, type ProgramTilePath } from "@/lib/programTilePhoto
 import { FeeCalculator } from "@/components/marketing/FeeCalculator";
 import { FeeGate } from "@/components/marketing/FeeDisclosure";
 import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
 
 const MLO_NMLS_URL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
 
@@ -484,6 +486,7 @@ function HomeFaqSection() {
   ];
   return (
     <section className="section section-warm">
+      <JsonLd data={faqJsonLd(faqs.map(([q, a]) => ({ q, a })))} />
       <div className="wrap faq-wrap">
         <div className="section-head">
           <span className="eyebrow">Questions</span>

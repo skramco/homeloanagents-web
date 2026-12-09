@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { PhoneLeadForm } from "@/components/forms/PhoneLeadForm";
 import { AI_DISCLOSURE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact HomeLoanAgents about your home loan questions. We follow up by email or text when you choose.",
+  ...pageMetadata({
+    title: "Contact",
+    description:
+      "Contact HomeLoanAgents about your home loan questions. We follow up by email or text when you choose.",
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {
