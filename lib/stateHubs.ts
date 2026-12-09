@@ -125,6 +125,7 @@ const HUB_LO_OVERRIDE: Partial<Record<LicensedStateCode, string>> = {
   FL: "Loan officer: Mark Ramirez, NMLS #1192984.",
   WA: "Loan officer: Mark Ramirez (MLO-1192984), NMLS #1192984.",
   NV: "Loan officer: Mark Ramirez, NMLS #1192984.",
+  VA: "Loan officer: Mark Ramirez, NMLS #1192984.",
 };
 
 /** License card rows for a future or live hub. Does not change /licensing copy. */
@@ -2166,6 +2167,350 @@ const stateHubs: StateHub[] = [
     // internal flag only; public copy is informational only and does not call an originator licensed in this state
     status: "licensed",
     live: true,
+    slug: "kentucky",
+    code: "KY",
+    name: "Kentucky",
+    title: "Kentucky home loans",
+    description:
+      "Kentucky mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/kentucky",
+    h1: "Kentucky home loans with HomeLoanAgents",
+    indexLabel: "Kentucky home loans",
+    indexSummary:
+      "Kentucky Housing Corporation programs, loan-limit lookups, and real estate transfer tax and closing customs. United Fidelity Funding Corp. holds a Kentucky Mortgage Company License.",
+    hero: {
+      base: "/images/states/kentucky-hero",
+      alt: "Sunlit brick home with a full-width covered front porch and white columns, with rolling green hills behind, at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Kentucky neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a brick home with a wide front porch, a home on rolling hills, or a little more room outside the city. Wherever your Kentucky home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Kentucky mortgage company license",
+        text: "United Fidelity Funding Corp. holds a Mortgage Company License issued by the Kentucky Department of Financial Institutions.",
+      },
+      {
+        icon: "stamp",
+        title: "Real estate transfer tax",
+        text: "Kentucky imposes a real estate transfer tax on the grantor when many deeds are recorded.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      {
+        icon: "sun",
+        title: "State programs to explore",
+        text: "Kentucky Housing Corporation mortgage and down payment assistance programs.",
+      },
+    ],
+    license: hubLicenseCard("KY"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "KHC loan programs",
+        agency: "Kentucky Housing Corporation",
+        summary:
+          "KHC offers conventional, FHA, VA, and RHS mortgage options for eligible homebuyers purchasing a home in Kentucky, through its lending partners. Terms and eligibility are set by KHC.",
+        href: "https://www.kyhousing.org/page/loan-programs",
+        linkLabel: "Read about KHC loan programs",
+      },
+      {
+        icon: "coins",
+        name: "Down payment assistance",
+        agency: "Kentucky Housing Corporation",
+        summary:
+          "KHC down payment assistance helps eligible homebuyers with down payment and closing costs and is a secondary loan paired with a KHC first mortgage. Terms and eligibility are set by KHC.",
+        href: "https://www.kyhousing.org/page/down-payment-assistance",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "key",
+        name: "KHC homebuyers",
+        agency: "Kentucky Housing Corporation",
+        summary:
+          "KHC publishes its homebuying overview, eligibility information, and program list on its official homebuyers page. Terms and eligibility are set by KHC.",
+        href: "https://www.kyhousing.org/page/homebuyers",
+        linkLabel: "Read about buying with KHC",
+      },
+      {
+        icon: "search",
+        name: "Find a KHC lender",
+        agency: "Kentucky Housing Corporation",
+        summary:
+          "KHC publishes a lender directory for its mortgage programs. Check KHC's official page for current lenders and program rules.",
+        href: "https://www.kyhousing.org/lender-directory",
+        linkLabel: "Find a lending partner",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a KHC participating lender. Check KHC's official site for current rules and lending partners. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Kentucky, the real estate transfer tax, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Real estate transfer tax",
+          text: [
+            text(
+              "Kentucky imposes a real estate transfer tax on the grantor when many deeds are recorded, unless an exemption applies. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company or an attorney may handle a Kentucky purchase, depending on local custom, including title work and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county clerk where the property is located. Recording practices can vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Kentucky purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Company License issued by the Kentucky Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Kentucky FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#kentucky", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Kentucky loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Kentucky",
+        icon: "home",
+        highlight: {
+          text: "KHC offers conventional, FHA, VA, and RHS mortgage options, and some KHC loans are Mortgage Revenue Bond loans that are mainly for first-time homebuyers, with published exceptions in certain targeted areas. KHC down payment assistance is a secondary loan. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Kentucky Housing Corporation (KHC) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Kentucky housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Kentucky Housing Corporation (KHC) offers mortgage loans and down payment assistance through its lending partners.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Kentucky",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Kentucky",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A Kentucky purchase may close with a title company or an attorney, depending on local custom. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Kentucky imposes a real estate transfer tax on the grantor when a deed is recorded, unless an exemption applies. See ",
+              ),
+              external(
+                "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=43160",
+                "Kentucky Revised Statutes 142.050",
+              ),
+              text(
+                ". The deed and mortgage are recorded with the county clerk where the property is located. This page does not quote a fee amount. Your title company or attorney can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Kentucky purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a Kentucky mortgage company license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Company License No. MC23287, issued by the Kentucky Department of Financial Institutions. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Kentucky?",
+        a: [
+          text(
+            "Kentucky Housing Corporation publishes mortgage loan programs and down payment assistance on its official site. Eligibility and lending partners are set by KHC and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Kentucky county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Kentucky charge a real estate transfer tax?",
+        a: [
+          text(
+            "Yes. Kentucky imposes a real estate transfer tax on the grantor when many deeds are recorded, unless an exemption applies. Ask your title company or attorney, or use the Kentucky Revised Statutes 142.050 page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Kentucky property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
     slug: "massachusetts",
     code: "MA",
     name: "Massachusetts",
@@ -4179,6 +4524,351 @@ const stateHubs: StateHub[] = [
         a: [
           text(
             "Yes. Article XVI, Section 50(a)(6) of the Texas Constitution sets special rules for many homestead-secured home-equity loans, separate from an ordinary purchase-money mortgage. Read the official statute and talk with a licensed loan officer before you rely on a summary.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
+    slug: "virginia",
+    code: "VA",
+    name: "Virginia",
+    title: "Virginia home loans",
+    description:
+      "Virginia mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/virginia",
+    h1: "Virginia home loans with HomeLoanAgents",
+    indexLabel: "Virginia home loans",
+    indexSummary:
+      "Virginia Housing programs, loan-limit lookups, and grantor's tax, recordation tax, and closing customs. United Fidelity Funding Corp. holds a Virginia Lender License.",
+    hero: {
+      base: "/images/states/virginia-hero",
+      alt: "Sunlit red-brick colonial with white trim, black shutters, and a white columned portico on a tree-lined residential street at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Virginia neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a red-brick colonial with a white portico on a tree-lined street, a home near the coast, or a little more room in the countryside. Wherever your Virginia home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Virginia lender license",
+        text: "United Fidelity Funding Corp. holds a Virginia Lender License from the Virginia State Corporation Commission.",
+      },
+      {
+        icon: "stamp",
+        title: "Grantor's tax and recordation tax",
+        text: "Virginia imposes a grantor's tax and a state recordation tax on many recorded deeds.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "Virginia Housing mortgage and down payment assistance programs." },
+    ],
+    license: hubLicenseCard("VA"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "Virginia Housing home loans",
+        agency: "Virginia Housing",
+        summary:
+          "Virginia Housing offers conventional, FHA, VA, and USDA mortgage options for eligible homebuyers purchasing a home in Virginia, through its lending partners. Terms and eligibility are set by Virginia Housing.",
+        href: "https://www.virginiahousing.com/homebuyers/home-loans",
+        linkLabel: "Read about Virginia Housing loans",
+      },
+      {
+        icon: "coins",
+        name: "Down Payment Assistance Grant",
+        agency: "Virginia Housing",
+        summary:
+          "A Virginia Housing grant that helps eligible homebuyers with the down payment, used with an eligible Virginia Housing loan. Terms and eligibility are set by Virginia Housing.",
+        href: "https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant",
+        linkLabel: "Read about the Down Payment Assistance Grant",
+      },
+      {
+        icon: "key",
+        name: "Virginia Housing homebuyers",
+        agency: "Virginia Housing",
+        summary:
+          "Virginia Housing publishes its homebuying overview and program information on its official homebuyers page. Terms and eligibility are set by Virginia Housing.",
+        href: "https://www.virginiahousing.com/homebuyers",
+        linkLabel: "Read about buying with Virginia Housing",
+      },
+      {
+        icon: "search",
+        name: "Find a Virginia Housing lender",
+        agency: "Virginia Housing",
+        summary:
+          "Virginia Housing publishes a find-a-lender page for its mortgage programs. Check Virginia Housing's official page for current lenders and program rules.",
+        href: "https://www.virginiahousing.com/homebuyers/find-lender",
+        linkLabel: "Find a lending partner",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a Virginia Housing participating lender. Check Virginia Housing's official site for current rules and lending partners. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Virginia, the grantor's tax and recordation tax, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Grantor's tax and recordation tax",
+          text: [
+            text(
+              "Virginia imposes a grantor's tax, paid by the grantor unless the parties arrange otherwise, and a state recordation tax on many recorded deeds. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A settlement agent, which may be a title company or an attorney, commonly handles a Virginia purchase, including title work and recording. The buyer may choose the settlement agent.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and deed of trust are recorded with the clerk of the circuit court where the property is located. Recording practices can vary by locality.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association or transfer charges, are common items on a Virginia purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Virginia Lender License from the Virginia State Corporation Commission. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Virginia FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#virginia", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a Virginia loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Virginia",
+        icon: "home",
+        highlight: {
+          text: "Virginia Housing's Down Payment Assistance Grant is for qualified first-time homebuyers, and also for repeat buyers purchasing in an Area of Economic Opportunity. It is used with an eligible Virginia Housing loan. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Virginia Housing and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Virginia housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("Virginia Housing offers mortgage loans and down payment assistance through its lending partners."),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Virginia",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Virginia",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A Virginia residential purchase is commonly closed by a settlement agent, which may be a title company or an attorney, and the buyer may choose the settlement agent. Who pays which charge is set by the purchase contract and local custom, and it can vary by locality. Virginia imposes a grantor's tax on many deeds that convey real estate that is sold; see ",
+              ),
+              external(
+                "https://law.lis.virginia.gov/vacode/title58.1/chapter31/section58.1-802/",
+                "Code of Virginia § 58.1-802",
+              ),
+              text(
+                ". Virginia also levies a state recordation tax on deeds admitted to record, unless an exemption applies; see ",
+              ),
+              external(
+                "https://law.lis.virginia.gov/vacode/title58.1/chapter8/section58.1-801/",
+                "Code of Virginia § 58.1-801",
+              ),
+              text(
+                ". The deed and deed of trust are recorded with the clerk of the circuit court where the property is located. This page does not quote a fee amount. Your settlement agent can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a Virginia purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a Virginia lender license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., NMLS ID # 34381 (www.nmlsconsumeraccess.org), Virginia Lender License No. MC-7052, licensed by the Virginia State Corporation Commission. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Virginia?",
+        a: [
+          text(
+            "Virginia Housing publishes mortgage loans and down payment assistance, including the Down Payment Assistance Grant, on its official site. Eligibility and lending partners are set by Virginia Housing and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Virginia county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Virginia charge a grantor's tax or recordation tax?",
+        a: [
+          text(
+            "Yes. Virginia imposes a grantor's tax on many deeds that convey real estate that is sold, and a state recordation tax on deeds admitted to record, unless an exemption applies. Ask your settlement agent, or use the Code of Virginia pages, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a Virginia property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
           ),
         ],
       },

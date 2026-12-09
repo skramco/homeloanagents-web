@@ -9,7 +9,7 @@ import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "State mortgage guides",
   description:
-    "Arizona, California, Colorado, Florida, Illinois, Indiana, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
+    "Arizona, California, Colorado, Florida, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Virginia, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
   alternates: { canonical: MORTGAGE_INDEX_PATH },
   robots: { index: true, follow: true },
 };
