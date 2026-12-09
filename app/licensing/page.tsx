@@ -6,15 +6,9 @@ import { AI_DISCLOSURE, HLA_CONSUMER_PHONE, HLA_CONSUMER_PHONE_TEL, NMLS_CONSUME
 import { licensingPageHeader, stateLicenseBlocks } from "@/lib/licenseStates";
 import { TALK_MICROCOPY } from "@/lib/stateHubs";
 import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
-import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Licensing & disclosures",
-    description:
-      "State licenses, NMLS #34381, and required disclosures for HomeLoanAgents, a trade name of United Fidelity Funding Corp.",
-    path: "/licensing",
-  }),
+  title: "Licensing & disclosures",
 };
 
 const INTRO =
