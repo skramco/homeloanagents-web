@@ -20,8 +20,11 @@
 }
 
 /* Header block that overlaps hero */
-.sh-head{position:relative;margin-top:-72px;background:var(--paper);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:32px 0 0}
-@media (max-width:640px){.sh-head{margin-top:-28px;padding-top:22px}}
+/* The card gets its own side padding so the copy never sits on its edge.
+   Where the hero is wider than the text column, the card is pulled out by the
+   same amount, so the header copy still lines up with the body copy below. */
+.sh-head{--sh-head-x:clamp(20px,3vw,32px);position:relative;margin-top:-72px;margin-inline:calc(-1 * min(var(--sh-head-x),max(0px,(100vw - var(--max-text)) / 2)));background:var(--paper);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:32px var(--sh-head-x) 0}
+@media (max-width:640px){.sh-head{--sh-head-x:var(--gutter);margin-top:-28px;margin-inline:calc(-1 * var(--gutter));padding-top:22px}}
 .sh-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald-700);background:var(--emerald-50);border:1px solid var(--emerald-100);padding:6px 12px;border-radius:var(--radius-pill);margin:0 0 16px}
 .sh-eyebrow svg{width:14px;height:14px}
 .sh-h1{font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink-900);margin:0 0 18px;font-weight:700}
@@ -154,7 +157,7 @@
 .sh-page .state-license-verbatim{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem;line-height:1.55;color:var(--ink-800)}
 
 /* Licensing page: same warmer cards, no hero overlap */
-.sh-page.licensing-page .sh-head{margin-top:0;padding-top:4px;border-radius:0;background:transparent}
+.sh-page.licensing-page .sh-head{margin-top:0;margin-inline:0;padding-top:4px;padding-inline:0;border-radius:0;background:transparent}
 .sh-page.licensing-page .licensing-company{margin-top:8px}
 .sh-page.licensing-page .licensing-company .sh-h2{font-size:1.25rem;line-height:1.35;margin:0 0 14px}
 .sh-page.licensing-page .sh-toc-states{margin-top:8px;border:0;padding:0 0 8px}
