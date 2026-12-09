@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { PhoneLeadForm } from "@/components/forms/PhoneLeadForm";
 import { FORM_AI_DISCLOSURE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Request a loan review",
-  description:
-    "Tell us about your home loan scenario. This is not a rate quote; a licensed team member will follow up.",
+  ...pageMetadata({
+    title: "Request a loan review",
+    description:
+      "Tell us about your home loan scenario. This is not a rate quote; a licensed team member will follow up.",
+    path: "/quote",
+  }),
 };
 
 export default function QuotePage() {

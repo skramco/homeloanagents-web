@@ -6,11 +6,15 @@ import {
   UFF_CORPORATE_PHONE_TEL,
   UFF_PRINCIPAL_OFFICE,
 } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "Privacy policy and GLBA privacy notice for HomeLoanAgents, a trade name of United Fidelity Funding Corp., NMLS #34381.",
+  ...pageMetadata({
+    title: "Privacy",
+    description:
+      "Privacy policy and GLBA privacy notice for HomeLoanAgents, a trade name of United Fidelity Funding Corp., NMLS #34381.",
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {

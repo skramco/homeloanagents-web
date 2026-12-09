@@ -5,12 +5,15 @@ import { StateCardImage, indexStatusTag } from "@/components/StateHubArticle";
 import { UFF_CONSUMER_PHONE_TEL } from "@/lib/constants";
 import { getLiveStateHubs, MORTGAGE_INDEX_PATH } from "@/lib/stateHubs";
 import { APPLY_LINK_PROPS, APPLY_URL } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "State mortgage guides",
-  description:
-    "Arizona, California, Colorado, Florida, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Virginia, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
-  alternates: { canonical: MORTGAGE_INDEX_PATH },
+  ...pageMetadata({
+    title: "State mortgage guides",
+    description:
+      "Arizona, California, Colorado, Florida, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Virginia, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
+    path: MORTGAGE_INDEX_PATH,
+  }),
   robots: { index: true, follow: true },
 };
 

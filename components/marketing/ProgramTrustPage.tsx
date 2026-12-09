@@ -8,6 +8,8 @@ import { APPLY_LINK_PROPS, APPLY_URL, BORROWER_CONTACT_CHANNELS, linkTargetProps
 import { ProgramDocumentChecklist } from "./ProgramDocumentChecklist";
 import { ProgramSubnav, type ProgramSubnavItem } from "./ProgramSubnav";
 import { MarketingLicensingBlock } from "./MarketingLicensingBlock";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 const SUBNAV_ITEMS: ProgramSubnavItem[] = [
   { id: "fit", label: "Is it a fit?" },
@@ -385,13 +387,16 @@ export function createProgramPage(config: ProgramTrustConfig): {
   metadata: Metadata;
   ProgramPage: () => JSX.Element;
 } {
-  const metadata: Metadata = {
-    title: config.metadata.title,
-    description: config.metadata.description,
-  };
+  const metadata: Metadata = pageMetadata({ ...config.metadata, path: config.path });
 
   function ProgramPage() {
-    return <ProgramTrustPage config={config} />;
+    return (
+      <>
+        {config.breadcrumbs.length > 0 && <JsonLd data={breadcrumbJsonLd(config.breadcrumbs, config.path)} />}
+        {config.faqs.length > 0 && <JsonLd data={faqJsonLd(config.faqs)} />}
+        <ProgramTrustPage config={config} />
+      </>
+    );
   }
 
   return { metadata, ProgramPage };

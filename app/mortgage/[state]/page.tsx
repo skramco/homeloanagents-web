@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HeroPreload, StateHubArticle, StateHubJsonLd } from "@/components/StateHubArticle";
 import { getLiveStateHubs, getStateHub } from "@/lib/stateHubs";
+import { pageMetadata } from "@/lib/seo";
 
 type StatePageProps = {
   params: Promise<{ state: string }>;
@@ -18,22 +19,15 @@ export async function generateMetadata({ params }: StatePageProps): Promise<Meta
     return {};
   }
   return {
-    title: hub.title,
-    description: hub.description,
-    alternates: { canonical: hub.canonicalPath },
+    ...pageMetadata({
+      title: hub.title,
+      description: hub.description,
+      path: hub.canonicalPath,
+      image: hub.hero
+        ? { url: `/images/states/${hub.slug}-og.jpg`, width: 1200, height: 630, alt: hub.hero.alt }
+        : undefined,
+    }),
     robots: { index: true, follow: true },
-    openGraph: hub.hero
-      ? {
-          images: [
-            {
-              url: `/images/states/${hub.slug}-og.jpg`,
-              width: 1200,
-              height: 630,
-              alt: hub.hero.alt,
-            },
-          ],
-        }
-      : undefined,
   };
 }
 

@@ -3,11 +3,13 @@ import Script from "next/script";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { fraunces, interTight, jetbrainsMono } from "@/lib/fonts";
+import { JsonLd } from "@/components/JsonLd";
 import { GA_MEASUREMENT_ID, TAGLINE } from "@/lib/constants";
+import { DEFAULT_OG_IMAGE, organizationJsonLd, SITE_NAME, SITE_URL, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://homeloanagents.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "HomeLoanAgents",
     template: "%s · HomeLoanAgents",
@@ -19,10 +21,14 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "HomeLoanAgents",
+    title: SITE_NAME,
     description: TAGLINE,
-    siteName: "HomeLoanAgents",
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -36,6 +42,8 @@ export default function RootLayout({
       className={`${interTight.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
     >
       <body>
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <a className="skip" href="#main">
           Skip to content
         </a>

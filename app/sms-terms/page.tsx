@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { UFF_CONSUMER_PHONE, UFF_CONSUMER_PHONE_TEL, UFF_PRINCIPAL_OFFICE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "SMS terms",
-  description:
-    "Text messaging program terms for HomeLoanAgents loan updates from United Fidelity Funding Corp., NMLS #34381.",
+  ...pageMetadata({
+    title: "SMS terms",
+    description:
+      "Text messaging program terms for HomeLoanAgents loan updates from United Fidelity Funding Corp., NMLS #34381.",
+    path: "/sms-terms",
+  }),
 };
 
 export default function SmsTermsPage() {

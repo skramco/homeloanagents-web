@@ -1,43 +1,14 @@
 import type { MetadataRoute } from "next";
+import { SITEMAP_LAST_MODIFIED, SITEMAP_PATHS } from "@/lib/sitePages";
 import { getLiveStateHubs, MORTGAGE_INDEX_PATH } from "@/lib/stateHubs";
-
-const baseUrl = "https://homeloanagents.com";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-27");
-  const hubLastModified = new Date("2026-12-09");
-  const paths = [
-    "",
-    "/contact",
-    "/quote",
-    "/pricing",
-    "/how-it-works",
-    "/licensing",
-    "/privacy",
-    "/terms",
-    "/sms-terms",
-    "/learn",
-    "/calculators",
-    "/buy",
-    "/refinance",
-    "/why-homeloanagents",
-    "/learn/how-much-to-put-down-on-a-house",
-    "/learn/why-mortgage-payments-start-mostly-interest",
-    "/learn/debt-to-income-ratio-before-buying",
-  ];
+  const lastModified = new Date(SITEMAP_LAST_MODIFIED);
+  const hubPaths = [MORTGAGE_INDEX_PATH, ...getLiveStateHubs().map((hub) => hub.canonicalPath)];
 
-  const pages = paths.map((path) => ({
-    url: `${baseUrl}${path}`,
+  return [...SITEMAP_PATHS, ...hubPaths].map((path) => ({
+    url: absoluteUrl(path),
     lastModified,
   }));
-
-  const hubs = [
-    { url: `${baseUrl}${MORTGAGE_INDEX_PATH}`, lastModified: hubLastModified },
-    ...getLiveStateHubs().map((hub) => ({
-      url: `${baseUrl}${hub.canonicalPath}`,
-      lastModified: hubLastModified,
-    })),
-  ];
-
-  return [...pages, ...hubs];
 }
