@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DettCalculatorEmbed } from "@/components/DettCalculatorEmbed";
@@ -24,9 +24,11 @@ const SUBNAV_ITEMS: ProgramSubnavItem[] = [
 
 type ProgramTrustPageProps = {
   config: ProgramTrustConfig;
+  /** Extra section rendered right after "Who reviews" (#team). */
+  afterTeam?: ReactNode;
 };
 
-export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
+export function ProgramTrustPage({ config, afterTeam }: ProgramTrustPageProps) {
   const subnavCta = config.subnavCta ?? { href: APPLY_URL, label: "Get started" };
 
   return (
@@ -105,7 +107,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section" id="fit">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Program fit</p>
             <h2 className="h2">{config.fit.headline}</h2>
             <p className="lead">{config.fit.lead}</p>
           </header>
@@ -163,7 +164,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section section-warm" id="eligibility">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Guidelines</p>
             <h2 className="h2">{config.eligibility.headline}</h2>
             {config.eligibility.lead ? <p className="lead">{config.eligibility.lead}</p> : null}
           </header>
@@ -184,7 +184,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section" id="process">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Process</p>
             <h2 className="h2">{config.howItWorks.headline}</h2>
             {config.howItWorks.lead ? <p className="lead">{config.howItWorks.lead}</p> : null}
           </header>
@@ -217,7 +216,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section section-warm" id="documents">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Paperwork</p>
             <h2 className="h2">{config.documentChecklist.headline}</h2>
             <p className="lead">{config.documentChecklist.lead}</p>
           </header>
@@ -237,7 +235,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section on-deep" id="timeline">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Milestones</p>
             <h2 className="h2">{config.timeline.headline}</h2>
             <p className="lead">{config.timeline.lead}</p>
           </header>
@@ -265,7 +262,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section" id="team">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Supervision</p>
             <h2 className="h2">{config.reviewers.headline}</h2>
             <p className="lead">{config.reviewers.lead}</p>
           </header>
@@ -289,10 +285,11 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
         </div>
       </section>
 
+      {afterTeam}
+
       <section className="section section-warm" id="fees">
         <div className="wrap">
           <header className="section-head">
-            <p className="eyebrow">Pricing</p>
             <h2 className="h2">{config.fees.headline}</h2>
             <p className="lead">{config.fees.lead}</p>
           </header>
@@ -355,7 +352,6 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
       <section className="section" id="faq">
         <div className="wrap faq-wrap">
           <header className="section-head">
-            <p className="eyebrow">Questions</p>
             <h2 className="h2">Frequently asked questions</h2>
             <p className="lead">{config.faqLead}</p>
           </header>
@@ -383,7 +379,10 @@ export function ProgramTrustPage({ config }: ProgramTrustPageProps) {
   );
 }
 
-export function createProgramPage(config: ProgramTrustConfig): {
+export function createProgramPage(
+  config: ProgramTrustConfig,
+  options: { afterTeam?: ReactNode } = {},
+): {
   metadata: Metadata;
   ProgramPage: () => JSX.Element;
 } {
@@ -394,7 +393,7 @@ export function createProgramPage(config: ProgramTrustConfig): {
       <>
         {config.breadcrumbs.length > 0 && <JsonLd data={breadcrumbJsonLd(config.breadcrumbs, config.path)} />}
         {config.faqs.length > 0 && <JsonLd data={faqJsonLd(config.faqs)} />}
-        <ProgramTrustPage config={config} />
+        <ProgramTrustPage config={config} afterTeam={options.afterTeam} />
       </>
     );
   }

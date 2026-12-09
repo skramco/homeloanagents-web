@@ -376,3 +376,4 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 }
 .mega .mega-feature .eyebrow{color:var(--emerald-300)}
 .mega .mega-feature .eyebrow::before{box-shadow:0 0 0 4px rgba(127,227,179,.15)}
+.mega:not(:has(.mega-feature)):not(.mega-2col){grid-template-columns:1fr;width:min(400px,80vw)}

@@ -64,7 +64,7 @@ export const INBOUND_VOICE_AGENT_ARIA_LABEL = `Call our voice agent anytime at $
 export const INBOUND_VOICE_AGENT_CTA = `${INBOUND_VOICE_AGENT_LABEL} · ${UFF_CONSUMER_PHONE}`;
 
 /** Desktop site header: compact published number; full dial string on hover (title). */
-export const INBOUND_VOICE_AGENT_HEADER_CTA = `${INBOUND_VOICE_AGENT_LABEL} · ${UFF_CONSUMER_PHONE_COMPACT}`;
+export const INBOUND_VOICE_AGENT_HEADER_CTA = UFF_CONSUMER_PHONE_COMPACT;
 export const INBOUND_VOICE_AGENT_HEADER_ARIA_LABEL = `Call HomeLoanAgents at ${UFF_CONSUMER_PHONE_DIAL}`;
 
 export const BORROWER_COMMUNICATION_POLICY =
