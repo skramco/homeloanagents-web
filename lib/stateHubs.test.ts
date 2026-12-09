@@ -32,7 +32,7 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Washington, and Wisconsin as live licensed hubs", () => {
+  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Virginia, Washington, and Wisconsin as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
       "arizona",
@@ -41,12 +41,14 @@ describe("state hubs", () => {
       "florida",
       "illinois",
       "indiana",
+      "kentucky",
       "massachusetts",
       "missouri",
       "nevada",
       "new-jersey",
       "oregon",
       "texas",
+      "virginia",
       "washington",
       "wisconsin",
     ]);
@@ -174,17 +176,12 @@ describe("state hubs", () => {
     assert.equal(/in plain language/i.test(source), false);
   });
 
-  it("builds future-state license cards without changing short loan-officer lines", () => {
-    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO"] as const) {
+  it("builds license cards and keeps short loan-officer lines on hub cards", () => {
+    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO", "VA"] as const) {
       const card = hubLicenseCard(code);
       const officer = card.find((row) => row.label === "Loan officer");
       assert.equal(officer?.value, "Mark Ramirez, NMLS #1192984.");
     }
-    const virginia = hubLicenseCard("VA");
-    assert.equal(
-      virginia.find((row) => row.label === "Loan officer")?.value,
-      "Mark Ramirez, NMLS #1192984, VA Mortgage Loan Originator License No. MLO-81360VA.",
-    );
     const colorado = hubLicenseCard("CO");
     assert.equal(colorado.some((row) => row.value === "(417) 524-3687"), true);
     const washington = hubLicenseCard("WA").map((row) => row.value).join(" ");
@@ -726,8 +723,117 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(newJersey as StateHub), "Residential mortgage lender license");
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, and New Jersey hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey"] as const) {
+  it("matches Virginia and Kentucky metadata, intros, program summaries, and license cards", () => {
+    const virginia = getStateHub("virginia");
+    const kentucky = getStateHub("kentucky");
+    const vaLicense =
+      "United Fidelity Funding Corp., NMLS ID # 34381 (www.nmlsconsumeraccess.org), Virginia Lender License No. MC-7052, licensed by the Virginia State Corporation Commission.";
+    const kyLicense =
+      "United Fidelity Funding Corp., Mortgage Company License No. MC23287, issued by the Kentucky Department of Financial Institutions. NMLS #34381.";
+
+    assert.equal(virginia?.title, "Virginia home loans");
+    assert.equal(
+      virginia?.description,
+      "Virginia mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(virginia?.canonicalPath, "/mortgage/virginia");
+    assert.equal(virginia?.h1, "Virginia home loans with HomeLoanAgents");
+    assert.equal(
+      virginia?.indexSummary,
+      "Virginia Housing programs, loan-limit lookups, and grantor's tax, recordation tax, and closing customs. United Fidelity Funding Corp. holds a Virginia Lender License.",
+    );
+    assert.equal(
+      virginia?.intro,
+      "Maybe it is a red-brick colonial with a white portico on a tree-lined street, a home near the coast, or a little more room in the countryside. Wherever your Virginia home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      virginia?.programs?.map((program) => program.summary),
+      [
+        "Virginia Housing offers conventional, FHA, VA, and USDA mortgage options for eligible homebuyers purchasing a home in Virginia, through its lending partners. Terms and eligibility are set by Virginia Housing.",
+        "A Virginia Housing grant that helps eligible homebuyers with the down payment, used with an eligible Virginia Housing loan. Terms and eligibility are set by Virginia Housing.",
+        "Virginia Housing publishes its homebuying overview and program information on its official homebuyers page. Terms and eligibility are set by Virginia Housing.",
+        "Virginia Housing publishes a find-a-lender page for its mortgage programs. Check Virginia Housing's official page for current lenders and program rules.",
+      ],
+    );
+    const vaCard = virginia?.license ?? [];
+    assert.equal(
+      vaCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(vaCard.find((row) => row.label === "Virginia license")?.value, vaLicense);
+    assert.equal(vaCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(/MLO/i.test(vaCard.find((row) => row.label === "Loan officer")?.value ?? ""), false);
+    assert.equal(virginia?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: virginiaStatus, ...virginiaPublic } = virginia as StateHub;
+    assert.equal(virginiaStatus, "licensed");
+    const vaPublic = JSON.stringify(virginiaPublic);
+    assert.equal(vaPublic.includes("MLO-81360VA"), false);
+    const vaCopy = vaPublic.replaceAll("licensed by the Virginia State Corporation Commission.", "");
+    assert.equal(/\blicensed\b/i.test(vaCopy), false);
+    assert.equal(vaCopy.includes("temporary authority"), false);
+    assert.equal(vaCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(vaCopy), false);
+    assert.equal(vaPublic.includes(vaLicense), true);
+    assert.equal(vaPublic.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/virginia-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/virginia-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(virginia as StateHub), "Lender license");
+
+    assert.equal(kentucky?.title, "Kentucky home loans");
+    assert.equal(
+      kentucky?.description,
+      "Kentucky mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(kentucky?.canonicalPath, "/mortgage/kentucky");
+    assert.equal(kentucky?.h1, "Kentucky home loans with HomeLoanAgents");
+    assert.equal(
+      kentucky?.indexSummary,
+      "Kentucky Housing Corporation programs, loan-limit lookups, and real estate transfer tax and closing customs. United Fidelity Funding Corp. holds a Kentucky Mortgage Company License.",
+    );
+    assert.equal(
+      kentucky?.intro,
+      "Maybe it is a brick home with a wide front porch, a home on rolling hills, or a little more room outside the city. Wherever your Kentucky home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      kentucky?.programs?.map((program) => program.summary),
+      [
+        "KHC offers conventional, FHA, VA, and RHS mortgage options for eligible homebuyers purchasing a home in Kentucky, through its lending partners. Terms and eligibility are set by KHC.",
+        "KHC down payment assistance helps eligible homebuyers with down payment and closing costs and is a secondary loan paired with a KHC first mortgage. Terms and eligibility are set by KHC.",
+        "KHC publishes its homebuying overview, eligibility information, and program list on its official homebuyers page. Terms and eligibility are set by KHC.",
+        "KHC publishes a lender directory for its mortgage programs. Check KHC's official page for current lenders and program rules.",
+      ],
+    );
+    const kyCard = kentucky?.license ?? [];
+    assert.equal(
+      kyCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(kyCard.find((row) => row.label === "Kentucky license")?.value, kyLicense);
+    assert.equal(kyCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(/MLO/i.test(kyCard.find((row) => row.label === "Loan officer")?.value ?? ""), false);
+    assert.equal(kentucky?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: kentuckyStatus, ...kentuckyPublic } = kentucky as StateHub;
+    assert.equal(kentuckyStatus, "licensed");
+    const kyCopy = JSON.stringify(kentuckyPublic);
+    assert.equal(/\blicensed\b/i.test(kyCopy), false);
+    assert.equal(kyCopy.includes("temporary authority"), false);
+    assert.equal(kyCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(kyCopy), false);
+    assert.equal(kyCopy.includes(kyLicense), true);
+    assert.equal(kyCopy.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/kentucky-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/kentucky-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(kentucky as StateHub), "Mortgage company license");
+    assert.equal(indexStatusTag(getStateHub("colorado") as StateHub), "Mortgage company registration");
+    assert.equal(indexStatusTag(getStateHub("missouri") as StateHub), "Mortgage company license");
+    assert.equal(indexStatusTag(getStateHub("massachusetts") as StateHub), "Mortgage lender license");
+    assert.equal(indexStatusTag(getStateHub("new-jersey") as StateHub), "Residential mortgage lender license");
+    assert.equal(indexStatusTag(getStateHub("indiana") as StateHub), "Licensed");
+    assert.equal(indexStatusTag(getStateHub("wisconsin") as StateHub), "Licensed");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, New Jersey, Virginia, and Kentucky hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey", "virginia", "kentucky"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);
