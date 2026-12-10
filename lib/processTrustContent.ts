@@ -5,6 +5,7 @@ import {
   BORROWER_CONTACT_CHANNELS_DETAIL,
 } from "./constants";
 import { finishPage, type SiblingLink } from "./programTrustContent";
+import { flatFeeAmountLabel, flatFeeScope } from "./pricingCopy";
 
 const closingCompliance =
   "HomeLoanAgents is a trade name of United Fidelity Funding Corp., NMLS #34381, a licensed mortgage lender. This page is educational and not a commitment to lend. Rates, payments, and program availability vary and are subject to underwriting.";
@@ -56,9 +57,10 @@ export const buyHubProcessTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Covers underwriting, processing, and the credit report on loans we originate.",
+      v: flatFeeAmountLabel,
+      d: `Covers underwriting, processing, and the credit report, ${flatFeeScope}.`,
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Supervision", v: "Humans decide", d: "Licensed loan officers and underwriters supervise lending decisions." },
     { k: "Updates", v: BORROWER_CONTACT_CHANNELS, d: BORROWER_CONTACT_CHANNELS_DETAIL },
@@ -125,9 +127,10 @@ export const preApprovalProcessTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Applies when you originate with us; disclosed on your Loan Estimate.",
+      v: flatFeeAmountLabel,
+      d: `Applies ${flatFeeScope} when you originate with us; disclosed on your Loan Estimate.`,
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Letter", v: "Not final underwriting", d: "Shows a conditional budget range sellers may request with an offer." },
     { k: "Review", v: "Human supervision", d: "Licensed staff review the file before a letter is issued." },
@@ -190,9 +193,10 @@ export const firstTimeBuyerProcessTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Same flat origination fee on loans we originate, regardless of loan size.",
+      v: flatFeeAmountLabel,
+      d: `Same flat origination fee regardless of loan size, ${flatFeeScope}.`,
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Programs", v: "FHA, conventional 3%, VA+", d: "Options depend on credit, income, and occupancy." },
     { k: "Education", v: "Learn hub", d: "Guides on credit, closing costs, and affordability without rate pitches." },
@@ -254,9 +258,10 @@ export const howItWorksProcessTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Underwriting, processing, and lender-ordered credit report on loans we originate.",
+      v: flatFeeAmountLabel,
+      d: `Underwriting, processing, and lender-ordered credit report, ${flatFeeScope}.`,
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Agents", v: "Workflow automation", d: "Document labeling, checklist nudges, and status visibility." },
     { k: "Humans", v: "Credit decisions", d: "Licensed loan officers and underwriters approve, suspend, or deny." },
@@ -353,9 +358,10 @@ export const refinanceHubProcessTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Same flat origination on refinances we originate.",
+      v: flatFeeAmountLabel,
+      d: `Same flat origination on refinances we originate, ${flatFeeScope}.`,
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Paths", v: "Rate-term vs. cash-out", d: "Different LTV limits, seasoning, and cash-back rules." },
     { k: "Appraisal", v: "Often required", d: "Value affects loan amount and available equity." },
@@ -422,9 +428,10 @@ export const usdaProgramTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Our origination charge on USDA loans we originate.",
+      v: flatFeeAmountLabel,
+      d: "Same flat origination fee on USDA loans we originate, not a percentage of the loan.",
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Location", v: "Eligible areas", d: "USDA maps define eligible rural and suburban addresses." },
     { k: "Income", v: "Household limits", d: "Combined household income must fall within USDA caps for the area." },
@@ -466,7 +473,7 @@ export const usdaProgramTrust = finishPage({
     },
   ],
   fees: {
-    lead: "Our Flat lender origination fee applies to USDA loans we originate. USDA program fees and third-party closing costs are separate line items on your Loan Estimate.",
+    lead: "Our flat lender origination fee applies to USDA loans we originate. USDA program fees and third-party closing costs are separate line items on your Loan Estimate.",
   },
   faqs: [
     { q: "How do I check if an address is eligible?", a: "USDA publishes eligibility maps. We verify eligibility during your application; maps can change." },
@@ -505,9 +512,10 @@ export const nonQmProgramTrust = finishPage({
   keyFacts: [
     {
       k: "Lender fee",
-      v: "Flat",
-      d: "Flat origination on non-QM loans we originate.",
+      v: flatFeeAmountLabel,
+      d: "Same flat origination fee on non-QM loans we originate, not a percentage of the loan.",
       highlight: true,
+      feeDisclosure: true,
     },
     { k: "Documentation", v: "Bank statements+", d: "Personal or business statements may qualify per program." },
     { k: "Availability", v: "Investor-driven", d: "Programs open and close with investor appetite." },
@@ -645,7 +653,7 @@ export const mortgagePaymentCalculatorTrust = finishPage({
     { k: "Includes", v: "Monthly cost", d: "Principal, interest, taxes, insurance, HOA, and mortgage insurance when you enter them.", highlight: true },
     { k: "Rate", v: "Example input", d: "A starting rate is shown for illustration. Change it. It is not a HomeLoanAgents quote." },
     { k: "Offer", v: "Not a loan", d: "Education only." },
-    { k: "Lender fee", v: "Flat", d: "Disclosed separately on a real Loan Estimate." },
+    { k: "Lender fee", v: flatFeeAmountLabel, d: `Flat lender origination fee ${flatFeeScope}, disclosed on a real Loan Estimate.`, feeDisclosure: true },
   ],
   fit: {
     headline: "How to use this tool",
@@ -705,7 +713,7 @@ export const affordabilityCalculatorTrust = finishPage({
     { k: "Method", v: "Simplified DTI", d: "Conservative illustration, not underwriting.", highlight: true },
     { k: "Income", v: "Gross estimate", d: "Lenders use verified taxable income rules." },
     { k: "Debts", v: "You list them", d: "Missing debts skew results." },
-    { k: "Lender fee", v: "Flat", d: "Disclosed on your Loan Estimate when you apply." },
+    { k: "Lender fee", v: flatFeeAmountLabel, d: `Flat lender origination fee ${flatFeeScope}, disclosed on your Loan Estimate when you apply.`, feeDisclosure: true },
   ],
   fit: {
     headline: "Pair the calculator with education",

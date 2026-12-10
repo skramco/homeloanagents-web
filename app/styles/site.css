@@ -208,25 +208,32 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 .fee-calc.light .fc-result b{color:var(--ink-900)}
 .fc-note{margin-top:14px;font-size:var(--fs-xs);opacity:.75;line-height:1.5}
 .fc-heading{font-size:1.15rem;line-height:1.35;margin:0 0 16px;letter-spacing:-0.02em}
-.fee-disclosure-surface{background:#fff;color:#595959;border-radius:10px;padding:10px 12px;margin-top:10px}
-.fee-disclosure-inline,.fee-disclosure-panel{font-size:0.75rem;line-height:1.4;color:#595959}
+.fee-disclosure-surface{background:none;color:var(--ink-500);padding:0;margin-top:8px}
+.fee-disclosure-inline,.fee-disclosure-panel{font-size:0.75rem;line-height:1.45;color:var(--ink-500)}
 .fee-disclosure-surface .fee-disclosure-inline{margin:0}
-.fee-disclosure-inline a,.fee-disclosure-toggle,.fee-disclosure-link{color:#1a4fa0;text-decoration:underline;font-size:0.75rem}
+.fee-disclosure-inline a,.fee-disclosure-toggle,.fee-disclosure-link{color:var(--emerald-700);text-decoration:underline;text-decoration-color:var(--emerald-300);text-underline-offset:2px;font-size:0.75rem}
+.fee-disclosure-inline a:hover,.fee-disclosure-toggle:hover,.fee-disclosure-link:hover{color:var(--emerald-800);text-decoration-color:currentColor}
 .fee-amount-link{color:inherit;text-decoration:underline}
 .fee-disclosure-toggle{background:none;border:0;padding:0;cursor:pointer;font-weight:600;text-align:left}
 .fee-disclosure-details{margin-top:8px}
 .fee-disclosure-details .fee-disclosure-inline{margin-top:8px}
 .fee-disclosure-surface > .fee-disclosure-inline + .fee-disclosure-details + .fee-disclosure-inline{margin-top:8px}
-.fee-disclosure-toggle:focus-visible,.fee-disclosure-inline a:focus-visible,.fee-disclosure-link:focus-visible,.fee-amount-link:focus-visible{outline:2px solid #1a4fa0;outline-offset:2px}
+.fee-disclosure-toggle:focus-visible,.fee-disclosure-inline a:focus-visible,.fee-disclosure-link:focus-visible,.fee-amount-link:focus-visible{outline:2px solid var(--emerald-600);outline-offset:2px}
 .fee-disclosure-panel{margin-top:12px}
 .fee-disclosure-panel[hidden]{display:none}
-.fee-disclosure-panel h3{font-size:1rem;color:#222;margin:0 0 8px}
+.fee-disclosure-panel h3{font-size:1rem;color:var(--ink-900);margin:0 0 8px}
 .fee-disclosure-panel p{margin:0 0 10px}
 .fee-disclosure-panel .apr{font-weight:700}
 .fee-disclosure-panel .apr th,.fee-disclosure-panel .apr td{font-weight:700;font-size:1em}
 .fee-example-block{margin-top:16px}
-.fee-example-table{font-size:0.75rem;line-height:1.4;color:#595959}
-.mega .mega-feature .fee-disclosure-surface a,.big-fee .fee-disclosure-surface a,.fee-calc .fee-disclosure-surface a{color:#1a4fa0;display:inline;font-weight:400;padding:0}
+.fee-example-table{font-size:0.75rem;line-height:1.4;color:var(--ink-500)}
+.mega .mega-feature .fee-disclosure-surface a,.big-fee .fee-disclosure-surface a,.fee-calc .fee-disclosure-surface a{display:inline;font-weight:400;padding:0}
+/* Fee disclosures on deep-green grounds: light mint text instead of a white box. */
+.fact.hl .fee-disclosure-inline{margin:8px 0 0}
+.feebox .fb-l .fee-disclosure-inline{margin:12px 0 0}
+.fact.hl .fee-disclosure-inline,.feebox .fb-l .fee-disclosure-inline,.mega .mega-feature .fee-disclosure-surface,.mega .mega-feature .fee-disclosure-inline,.big-fee .fee-disclosure-surface,.big-fee .fee-disclosure-inline,.fee-calc:not(.light) .fee-disclosure-surface,.fee-calc:not(.light) .fee-disclosure-inline{color:var(--text-on-deep-muted)}
+.fact.hl .fee-disclosure-inline a,.feebox .fb-l .fee-disclosure-inline a,.mega .mega-feature .fee-disclosure-surface a,.big-fee .fee-disclosure-surface a,.fee-calc:not(.light) .fee-disclosure-surface a{color:var(--emerald-200);text-decoration-color:rgba(184,246,213,.5)}
+.fact.hl .fee-disclosure-inline a:hover,.feebox .fb-l .fee-disclosure-inline a:hover,.mega .mega-feature .fee-disclosure-surface a:hover,.big-fee .fee-disclosure-surface a:hover,.fee-calc:not(.light) .fee-disclosure-surface a:hover{color:#fff}
 .mega .mega-feature a.fee-amount-link{color:#fff;display:inline;padding:0}
 @media print{.fee-disclosure-panel[hidden]{display:block !important}}
 

@@ -16,7 +16,7 @@
   .hero-copy{gap:10px}
   .hero-copy .h-display{max-width:22ch;font-size:clamp(2.35rem,.85rem + 2.35vw,3.35rem);line-height:1.02}
   .hero-copy .lead{font-size:1rem;line-height:1.36}
-  .hero-copy .fee-disclosure-surface{margin-top:0;padding:8px 10px}
+  .hero-copy .fee-disclosure-surface{margin-top:0;padding:0}
 }
 .intent{width:100%;max-width:600px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:8px 8px 18px;box-shadow:var(--shadow-md)}
 .intent-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ink-100);border-radius:14px;padding:4px}
@@ -356,6 +356,7 @@ article.body li{margin-bottom:8px}
 .simple-trust{display:flex;align-items:flex-start;gap:clamp(20px,4vw,56px);flex-wrap:wrap;justify-content:center;margin-top:14px;padding-top:22px;border-top:1px solid var(--line)}
 .simple-trust>div{display:grid;gap:2px;text-align:center;font-size:var(--fs-sm)}
 .simple-trust b{font-size:1rem}
+.simple-trust .fee-disclosure-surface{max-width:320px;margin:6px auto 0}
 @media (max-width:640px){.big-intent{min-width:100%}.simple-ctas{width:100%}}
 .who-sample{display:flex;justify-content:center;margin-top:28px}
 .who-sample .float-file{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:min(460px,100%)}

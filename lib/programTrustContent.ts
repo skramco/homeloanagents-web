@@ -1,11 +1,13 @@
 import { marketingPhotos } from "./marketingPhotos";
+import { flatFeeAmountLabel, flatFeeScope } from "./pricingCopy";
 import { programPhotoByPath, type ProgramTilePath } from "./programTilePhotos";
 
 export type MarketingPhoto = (typeof marketingPhotos)[keyof typeof marketingPhotos];
 
 export type Breadcrumb = { label: string; href?: string };
 
-export type KeyFact = { k: string; v: string; d: string; highlight?: boolean };
+/** feeDisclosure: show the dollar fee's APR example line under this fact. */
+export type KeyFact = { k: string; v: string; d: string; highlight?: boolean; feeDisclosure?: boolean };
 
 export type SiblingLink = { href: string; title: string; description: string; current?: boolean };
 
@@ -87,6 +89,8 @@ export type ProgramTrustConfig = {
     lead: string;
     amount: string;
     leftLead: string;
+    /** Show the dollar fee's APR example line under the amount. */
+    feeDisclosure?: boolean;
     included: string[];
     excluded: string[];
     footnote?: string;
@@ -100,14 +104,14 @@ export type ProgramTrustConfig = {
   embedIllustrativeTool?: "mortgage-cost" | "affordability" | "refinance";
 };
 
-const flatFeeAmount = "Flat";
-
 const flatFeeFact: KeyFact = {
   k: "Lender fee",
-  v: flatFeeAmount,
-  d: "Covers underwriting, processing, and the credit report on loans we originate.",
+  v: flatFeeAmountLabel,
+  d: `Covers underwriting, processing, and the credit report, ${flatFeeScope}.`,
   highlight: true,
+  feeDisclosure: true,
 };
+
 
 const complianceFootnote =
   "All programs are subject to underwriting, investor guidelines, property appraisal, and documentation. Rates, terms, and closing timelines depend on your file and market conditions.";
@@ -222,7 +226,8 @@ const standardReviewers: ReviewerRole[] = [
 
 const standardFeeBlock = {
   headline: "Transparent lender pricing",
-  amount: flatFeeAmount,
+  amount: flatFeeAmountLabel,
+  feeDisclosure: true,
   included: [
     "Loan processing and file setup",
     "Underwriting review",
@@ -234,8 +239,7 @@ const standardFeeBlock = {
     "Prepaid taxes, insurance, and interest",
     "Government or program fees (FHA UFMIP, VA funding fee, etc.)",
   ],
-  leftLead:
-    "One flat lender origination fee instead of a percentage of your loan amount, disclosed on your Loan Estimate.",
+  leftLead: `One flat lender origination fee ${flatFeeScope}, instead of a percentage of your loan amount, disclosed on your Loan Estimate.`,
 };
 
 function loanSiblings(current: string): SiblingLink[] {
@@ -341,6 +345,7 @@ export function finishPage(seed: PageSeed): ProgramTrustConfig {
       headline: seed.fees?.headline ?? standardFeeBlock.headline,
       amount: seed.fees?.amount ?? standardFeeBlock.amount,
       leftLead: seed.fees?.leftLead ?? standardFeeBlock.leftLead,
+      feeDisclosure: seed.fees?.feeDisclosure ?? standardFeeBlock.feeDisclosure,
       included: seed.fees?.included ?? standardFeeBlock.included,
       excluded: seed.fees?.excluded ?? standardFeeBlock.excluded,
     },
@@ -493,7 +498,7 @@ export const fhaProgramTrust: ProgramTrustConfig = finishPage({
     { q: "Can FHA be used on a refinance?", a: "Yes. FHA offers streamline and full credit qualifying refinances when guidelines are met and the loan is FHA-insured." },
     { q: "Are FHA rates lower than conventional?", a: "Rates change daily and depend on your profile. Compare Loan Estimates for the same loan amount and structure rather than relying on marketing claims." },
     { q: "What credit score do I need?", a: "FHA has published minimums, but lenders may set higher floors. We review your full file, not a single number." },
-    { q: "Is the flat lender fee the only cost?", a: `Our ${flatFeeAmount.toLowerCase()} lender origination charge is disclosed in Section A of your Loan Estimate. Appraisal, title, recording, prepaids, and FHA UFMIP are separate line items on your Loan Estimate.` },
+    { q: "Is the flat lender fee the only cost?", a: "Our flat lender origination charge is disclosed in Section A of your Loan Estimate. Appraisal, title, recording, prepaids, and FHA UFMIP are separate line items on your Loan Estimate." },
     { q: "Can I remove FHA mortgage insurance?", a: "FHA MIP rules differ from conventional PMI. For many FHA loans, MIP remains for the life of the loan unless you refinance out of FHA or meet specific legacy removal rules." },
     { q: "Does FHA insurance replace underwriting?", a: "No. FHA insurance does not replace underwriting; we must still verify eligibility and property condition." },
   ],
@@ -517,7 +522,7 @@ export const vaProgramTrust: ProgramTrustConfig = finishPage({
   keyFacts: [
     {
       ...flatFeeFact,
-      d: "Flat lender origination on loans we originate. VA program limits, exemption status, and seller credits may affect cash to close.",
+      d: "Same flat lender origination fee on VA loans we originate. VA program limits, exemption status, and seller credits may affect cash to close.",
     },
     { k: "Eligibility", v: "Certificate of Eligibility", d: "We help verify VA entitlement; COE confirms benefit use." },
     { k: "Down payment", v: "Often $0", d: "When entitlement covers the price and guidelines are met; exceptions apply." },
@@ -590,7 +595,7 @@ export const jumboProgramTrust: ProgramTrustConfig = finishPage({
     lead: "Jumbo financing is designed for high-balance mortgages that do not fit conforming loan limits. Underwriting is often documentation-heavy, with emphasis on reserves, credit depth, and property type.",
   },
   keyFacts: [
-    flatFeeFact,
+    { ...flatFeeFact, d: "Same flat lender origination fee on jumbo loans, no matter how large the balance." },
     { k: "Loan size", v: "Above conforming", d: "Limits update annually; your county and occupancy determine the threshold." },
     { k: "Documentation", v: "Full financial picture", d: "Income, assets, and sometimes multiple appraisals or condo reviews." },
     { k: "Reserves", v: "Often required", d: "Months of housing payments in liquid assets after closing may be needed." },
@@ -618,7 +623,7 @@ export const jumboProgramTrust: ProgramTrustConfig = finishPage({
     footnote: complianceFootnote,
   },
   fees: {
-    lead: "Jumbo loans are for amounts above the conforming limit. Lender fees on jumbo loans depend on the investor and your file, and they are itemized on your Loan Estimate.",
+    lead: "Jumbo loans are for amounts above the conforming limit. Our lender origination fee is the same flat amount on a jumbo loan as on any other loan; investor, third-party and prepaid charges are itemized on your Loan Estimate.",
     footnote: "The illustrative table uses rounded figures for education. Your Loan Estimate is the binding disclosure of lender and third-party charges.",
   },
   faqs: [
