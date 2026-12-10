@@ -32,13 +32,14 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Colorado, Florida, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, Texas, Virginia, Washington, and Wisconsin as live licensed hubs", () => {
+  it("includes Arizona, California, Colorado, Florida, Idaho, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, South Dakota, Texas, Virginia, Washington, and Wisconsin as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
       "arizona",
       "california",
       "colorado",
       "florida",
+      "idaho",
       "illinois",
       "indiana",
       "kentucky",
@@ -47,6 +48,7 @@ describe("state hubs", () => {
       "nevada",
       "new-jersey",
       "oregon",
+      "south-dakota",
       "texas",
       "virginia",
       "washington",
@@ -177,7 +179,7 @@ describe("state hubs", () => {
   });
 
   it("builds license cards and keeps short loan-officer lines on hub cards", () => {
-    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO", "VA"] as const) {
+    for (const code of ["AL", "CO", "KY", "NJ", "NM", "MA", "MO", "VA", "ID", "SD"] as const) {
       const card = hubLicenseCard(code);
       const officer = card.find((row) => row.label === "Loan officer");
       assert.equal(officer?.value, "Mark Ramirez, NMLS #1192984.");
@@ -830,10 +832,117 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(getStateHub("new-jersey") as StateHub), "Residential mortgage lender license");
     assert.equal(indexStatusTag(getStateHub("indiana") as StateHub), "Licensed");
     assert.equal(indexStatusTag(getStateHub("wisconsin") as StateHub), "Licensed");
+    assert.equal(indexStatusTag(getStateHub("idaho") as StateHub), "Licensed");
+    assert.equal(indexStatusTag(getStateHub("south-dakota") as StateHub), "Licensed");
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, New Jersey, Virginia, and Kentucky hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey", "virginia", "kentucky"] as const) {
+  it("matches Idaho and South Dakota metadata, intros, program summaries, and license cards", () => {
+    const idaho = getStateHub("idaho");
+    const southDakota = getStateHub("south-dakota");
+    const idLicense =
+      "United Fidelity Funding Corp., Mortgage Broker/Lender License No. MBL-2080034381, issued by the Idaho Department of Finance. NMLS #34381.";
+    const sdLicense =
+      "United Fidelity Funding Corp., Mortgage Lender License No. 34381.ML, issued by the South Dakota Division of Banking. NMLS #34381.";
+
+    assert.equal(idaho?.title, "Idaho home loans");
+    assert.equal(
+      idaho?.description,
+      "Idaho mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(idaho?.canonicalPath, "/mortgage/idaho");
+    assert.equal(idaho?.h1, "Idaho home loans with HomeLoanAgents");
+    assert.equal(
+      idaho?.indexSummary,
+      "Idaho Housing programs, loan-limit lookups, and recording and closing customs. United Fidelity Funding Corp. holds an Idaho Mortgage Broker/Lender License.",
+    );
+    assert.equal(
+      idaho?.intro,
+      "Maybe it is a craftsman home with a stone porch in the foothills, a home in a mountain town, or a little more room outside the city. Wherever your Idaho home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      idaho?.programs?.map((program) => program.summary),
+      [
+        "Idaho Housing offers conventional, FHA, VA, and Rural Development mortgage options for eligible homebuyers purchasing a home in Idaho, through its lending partners. Terms and eligibility are set by Idaho Housing.",
+        "Idaho Housing down payment assistance helps eligible homebuyers with down payment and closing costs and is provided as a second mortgage. Terms and eligibility are set by Idaho Housing.",
+        "Idaho Housing publishes its homebuying steps and program overview on its official homebuyers page. Terms and eligibility are set by Idaho Housing.",
+        "Idaho Housing publishes a find-a-lender page for its mortgage programs. Check Idaho Housing's official page for current lenders and program rules.",
+      ],
+    );
+    const idCard = idaho?.license ?? [];
+    assert.equal(
+      idCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(idCard.find((row) => row.label === "Idaho license")?.value, idLicense);
+    assert.equal(idCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(idaho?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: idahoStatus, ...idahoPublic } = idaho as StateHub;
+    assert.equal(idahoStatus, "licensed");
+    const idPublic = JSON.stringify(idahoPublic);
+    assert.equal(idPublic.includes("MLO-2081192984"), false);
+    assert.equal(idPublic.includes("1192984.MLO"), false);
+    assert.equal(idPublic.includes("Licensed in Idaho"), false);
+    assert.equal(idPublic.includes("Licensed Idaho"), false);
+    assert.equal(idPublic.includes("licensed loan officer"), false);
+    assert.equal(idPublic.includes("temporary authority"), false);
+    assert.equal(idPublic.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(idPublic), false);
+    assert.equal(idPublic.includes(idLicense), true);
+    assert.equal(existsSync("public/images/states/idaho-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/idaho-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(idaho as StateHub), "Licensed");
+
+    assert.equal(southDakota?.title, "South Dakota home loans");
+    assert.equal(
+      southDakota?.description,
+      "South Dakota mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(southDakota?.canonicalPath, "/mortgage/south-dakota");
+    assert.equal(southDakota?.h1, "South Dakota home loans with HomeLoanAgents");
+    assert.equal(
+      southDakota?.indexSummary,
+      "South Dakota Housing programs, loan-limit lookups, and real estate transfer fee and closing customs. United Fidelity Funding Corp. holds a South Dakota Mortgage Lender License.",
+    );
+    assert.equal(
+      southDakota?.intro,
+      "Maybe it is a prairie farmhouse with a wraparound porch, a home in a small town, or a little more room outside the city. Wherever your South Dakota home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      southDakota?.programs?.map((program) => program.summary),
+      [
+        "A South Dakota Housing mortgage program for eligible first-time homebuyers purchasing a home in South Dakota, offered through participating lenders. Terms and eligibility are set by South Dakota Housing.",
+        "South Dakota Housing down payment assistance helps eligible homebuyers with down payment and closing costs through its Fixed Rate Plus option, provided as a second mortgage. Terms and eligibility are set by South Dakota Housing.",
+        "South Dakota Housing publishes its first-time, repeat, and down payment assistance programs on its official programs page. Terms and eligibility are set by South Dakota Housing.",
+        "South Dakota Housing publishes a find-a-lender page for its mortgage programs. Check South Dakota Housing's official page for current lenders and program rules.",
+      ],
+    );
+    const sdCard = southDakota?.license ?? [];
+    assert.equal(
+      sdCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(sdCard.find((row) => row.label === "South Dakota license")?.value, sdLicense);
+    assert.equal(sdCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(southDakota?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: southDakotaStatus, ...southDakotaPublic } = southDakota as StateHub;
+    assert.equal(southDakotaStatus, "licensed");
+    const sdPublic = JSON.stringify(southDakotaPublic);
+    assert.equal(sdPublic.includes("MLO-2081192984"), false);
+    assert.equal(sdPublic.includes("1192984.MLO"), false);
+    assert.equal(sdPublic.includes("Licensed in South Dakota"), false);
+    assert.equal(sdPublic.includes("Licensed South Dakota"), false);
+    assert.equal(sdPublic.includes("licensed loan officer"), false);
+    assert.equal(sdPublic.includes("temporary authority"), false);
+    assert.equal(sdPublic.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(sdPublic), false);
+    assert.equal(sdPublic.includes(sdLicense), true);
+    assert.equal(existsSync("public/images/states/south-dakota-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/south-dakota-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(southDakota as StateHub), "Licensed");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, New Jersey, Virginia, Kentucky, Idaho, and South Dakota hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey", "virginia", "kentucky", "idaho", "south-dakota"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);

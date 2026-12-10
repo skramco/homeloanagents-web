@@ -126,6 +126,8 @@ const HUB_LO_OVERRIDE: Partial<Record<LicensedStateCode, string>> = {
   WA: "Loan officer: Mark Ramirez (MLO-1192984), NMLS #1192984.",
   NV: "Loan officer: Mark Ramirez, NMLS #1192984.",
   VA: "Loan officer: Mark Ramirez, NMLS #1192984.",
+  ID: "Loan officer: Mark Ramirez, NMLS #1192984.",
+  SD: "Loan officer: Mark Ramirez, NMLS #1192984.",
 };
 
 /** License card rows for a future or live hub. Does not change /licensing copy. */
@@ -1485,6 +1487,345 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about a Florida property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "idaho",
+    code: "ID",
+    name: "Idaho",
+    title: "Idaho home loans",
+    description:
+      "Idaho mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/idaho",
+    h1: "Idaho home loans with HomeLoanAgents",
+    indexLabel: "Idaho home loans",
+    indexSummary:
+      "Idaho Housing programs, loan-limit lookups, and recording and closing customs. United Fidelity Funding Corp. holds an Idaho Mortgage Broker/Lender License.",
+    hero: {
+      base: "/images/states/idaho-hero",
+      alt: "Sunlit craftsman-style home with stone and cedar siding and a covered front porch, with forested foothills behind, on a tree-lined street at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Idaho neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a craftsman home with a stone porch in the foothills, a home in a mountain town, or a little more room outside the city. Wherever your Idaho home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Idaho mortgage broker/lender license",
+        text: "United Fidelity Funding Corp. holds a Mortgage Broker/Lender License issued by the Idaho Department of Finance.",
+      },
+      {
+        icon: "stamp",
+        title: "County recording fees",
+        text: "Deeds are recorded with the county recorder, which charges recording fees set by Idaho Code.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "Idaho Housing mortgage and down payment assistance programs." },
+    ],
+    license: hubLicenseCard("ID"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "Idaho Housing home loans",
+        agency: "Idaho Housing and Finance Association",
+        summary:
+          "Idaho Housing offers conventional, FHA, VA, and Rural Development mortgage options for eligible homebuyers purchasing a home in Idaho, through its lending partners. Terms and eligibility are set by Idaho Housing.",
+        href: "https://www.idahohousing.com/homebuyers/home-loans/",
+        linkLabel: "Read about Idaho Housing loans",
+      },
+      {
+        icon: "coins",
+        name: "Down payment and closing cost assistance",
+        agency: "Idaho Housing and Finance Association",
+        summary:
+          "Idaho Housing down payment assistance helps eligible homebuyers with down payment and closing costs and is provided as a second mortgage. Terms and eligibility are set by Idaho Housing.",
+        href: "https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/",
+        linkLabel: "Read about down payment assistance",
+      },
+      {
+        icon: "key",
+        name: "Idaho Housing homebuyers",
+        agency: "Idaho Housing and Finance Association",
+        summary:
+          "Idaho Housing publishes its homebuying steps and program overview on its official homebuyers page. Terms and eligibility are set by Idaho Housing.",
+        href: "https://www.idahohousing.com/homebuyers/",
+        linkLabel: "Read about buying with Idaho Housing",
+      },
+      {
+        icon: "search",
+        name: "Find an Idaho Housing lender",
+        agency: "Idaho Housing and Finance Association",
+        summary:
+          "Idaho Housing publishes a find-a-lender page for its mortgage programs. Check Idaho Housing's official page for current lenders and program rules.",
+        href: "https://www.idahohousing.com/homebuyers/find-a-lender-broker/",
+        linkLabel: "Find a lending partner",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an Idaho Housing participating lender. Check Idaho Housing's official site for current rules and lending partners. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Idaho, recording fees, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "County recording fees",
+          text: [
+            text(
+              "Deeds are recorded with the county recorder, which charges recording fees set by Idaho Code. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company commonly handles an Idaho purchase, including escrow, title insurance, and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and deed of trust are recorded with the county recorder where the property is located. Recording practices can vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association charges, are common items on an Idaho purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Broker/Lender License issued by the Idaho Department of Finance. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Idaho FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#idaho", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How an Idaho loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Idaho",
+        icon: "home",
+        highlight: {
+          text: "Idaho Housing's down payment assistance is available to eligible Idaho homebuyers, not only first-time homebuyers, and is provided as a second mortgage. Homebuyer education is required for that assistance. Confirm those details on the official program pages, because rules can change.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Idaho Housing and Finance Association (Idaho Housing) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Idaho housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Idaho Housing and Finance Association (Idaho Housing) offers mortgage loans and down payment and closing cost assistance through its lending partners.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Idaho",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Idaho",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A title company commonly handles an Idaho residential closing, including escrow and recording. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. The county recorder charges recording fees set by ",
+              ),
+              external(
+                "https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH32/SECT31-3205/",
+                "Idaho Code § 31-3205",
+              ),
+              text(
+                ". The deed and deed of trust are recorded with the county recorder where the property is located. This page does not quote a fee amount. Your title company can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss an Idaho purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold an Idaho mortgage broker/lender license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Broker/Lender License No. MBL-2080034381, issued by the Idaho Department of Finance. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Idaho?",
+        a: [
+          text(
+            "Idaho Housing publishes mortgage loans and down payment and closing cost assistance on its official site. Eligibility and lending partners are set by Idaho Housing and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Idaho county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Where is an Idaho deed recorded?",
+        a: [
+          text(
+            "With the county recorder where the property is located, which charges recording fees set by Idaho Code § 31-3205. Ask your title company for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about an Idaho property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
@@ -4136,6 +4477,349 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about an Oregon property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    status: "licensed",
+    live: true,
+    slug: "south-dakota",
+    code: "SD",
+    name: "South Dakota",
+    title: "South Dakota home loans",
+    description:
+      "South Dakota mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/south-dakota",
+    h1: "South Dakota home loans with HomeLoanAgents",
+    indexLabel: "South Dakota home loans",
+    indexSummary:
+      "South Dakota Housing programs, loan-limit lookups, and real estate transfer fee and closing customs. United Fidelity Funding Corp. holds a South Dakota Mortgage Lender License.",
+    hero: {
+      base: "/images/states/south-dakota-hero",
+      alt: "Sunlit cream clapboard prairie farmhouse with a wraparound porch and white columns, with open rolling prairie behind, at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative South Dakota neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a prairie farmhouse with a wraparound porch, a home in a small town, or a little more room outside the city. Wherever your South Dakota home is, this guide walks you through the state programs, county loan limits, and closing customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "South Dakota mortgage lender license",
+        text: "United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking.",
+      },
+      {
+        icon: "stamp",
+        title: "Real estate transfer fee",
+        text: "South Dakota imposes a real estate transfer fee on the grantor when title to real property is transferred.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      {
+        icon: "sun",
+        title: "State programs to explore",
+        text: "South Dakota Housing first-time, repeat, and down payment assistance programs.",
+      },
+    ],
+    license: hubLicenseCard("SD"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "First-Time Homebuyer Program",
+        agency: "South Dakota Housing Development Authority",
+        summary:
+          "A South Dakota Housing mortgage program for eligible first-time homebuyers purchasing a home in South Dakota, offered through participating lenders. Terms and eligibility are set by South Dakota Housing.",
+        href: "https://www.sdhousing.org/ready-to-buy/first-time-homebuyer",
+        linkLabel: "Read about the First-Time Homebuyer Program",
+      },
+      {
+        icon: "coins",
+        name: "Downpayment assistance",
+        agency: "South Dakota Housing Development Authority",
+        summary:
+          "South Dakota Housing down payment assistance helps eligible homebuyers with down payment and closing costs through its Fixed Rate Plus option, provided as a second mortgage. Terms and eligibility are set by South Dakota Housing.",
+        href: "https://www.sdhousing.org/ready-to-buy/available-programs/downpayment-assistance",
+        linkLabel: "Read about downpayment assistance",
+      },
+      {
+        icon: "key",
+        name: "South Dakota Housing homebuyer programs",
+        agency: "South Dakota Housing Development Authority",
+        summary:
+          "South Dakota Housing publishes its first-time, repeat, and down payment assistance programs on its official programs page. Terms and eligibility are set by South Dakota Housing.",
+        href: "https://www.sdhousing.org/ready-to-buy/available-homebuyer-programs",
+        linkLabel: "Read about South Dakota Housing programs",
+      },
+      {
+        icon: "search",
+        name: "Find a South Dakota Housing lender",
+        agency: "South Dakota Housing Development Authority",
+        summary:
+          "South Dakota Housing publishes a find-a-lender page for its mortgage programs. Check South Dakota Housing's official page for current lenders and program rules.",
+        href: "https://www.sdhousing.org/ready-to-buy/find-a-lender",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a South Dakota Housing participating lender. Check South Dakota Housing's official site for current rules and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In South Dakota, the real estate transfer fee, county loan limits, and closing customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Real estate transfer fee",
+          text: [
+            text(
+              "South Dakota imposes a real estate transfer fee on the grantor when title to real property is transferred. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "A title company commonly handles a South Dakota purchase, including title insurance and recording.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county register of deeds where the property is located. Recording practices can vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association charges, are common items on a South Dakota purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "South Dakota FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#south-dakota", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a South Dakota loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in South Dakota",
+        icon: "home",
+        highlight: {
+          text: "South Dakota Housing generally treats you as a first-time homebuyer if you have not owned a home in the past three years, and it also publishes a Repeat Homebuyer Program. Down payment assistance may be available as a second mortgage paired with a South Dakota Housing first mortgage. Confirm those definitions on the official program pages, because exceptions can apply.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The South Dakota Housing Development Authority (South Dakota Housing) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "South Dakota housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The South Dakota Housing Development Authority (South Dakota Housing) offers first-time and repeat homebuyer loans and down payment assistance through its participating lenders.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in South Dakota",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in South Dakota",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A title company commonly handles a South Dakota residential closing. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. South Dakota imposes a real estate transfer fee, paid by the grantor, on the privilege of transferring title to real property. See ",
+              ),
+              external(
+                "https://sdlegislature.gov/Statutes/43-4-21",
+                "South Dakota Codified Law 43-4-21",
+              ),
+              text(
+                ". The deed and mortgage are recorded with the register of deeds in the county where the property is located. This page does not quote a fee amount. Your title company can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a South Dakota purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a South Dakota mortgage lender license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Lender License No. 34381.ML, issued by the South Dakota Division of Banking. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in South Dakota?",
+        a: [
+          text(
+            "South Dakota Housing publishes first-time and repeat homebuyer programs and down payment assistance on its official site. Eligibility and participating lenders are set by South Dakota Housing and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my South Dakota county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does South Dakota charge a real estate transfer fee?",
+        a: [
+          text(
+            "Yes. South Dakota imposes a real estate transfer fee on the grantor when title to real property is transferred. Ask your title company, or use the South Dakota Codified Law 43-4-21 page, for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a South Dakota property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
