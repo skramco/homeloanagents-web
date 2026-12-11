@@ -58,4 +58,4 @@ export const NOT_IN_SITEMAP: Record<string, string> = {
 };
 
 /** Bump when page content changes in a way worth recrawling. */
-export const SITEMAP_LAST_MODIFIED = "2026-12-10";
+export const SITEMAP_LAST_MODIFIED = "2026-12-11";

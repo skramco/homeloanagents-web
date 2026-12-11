@@ -32,9 +32,10 @@ describe("state hubs", () => {
     );
   });
 
-  it("includes Arizona, California, Colorado, Florida, Idaho, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, South Dakota, Texas, Virginia, Washington, and Wisconsin as live licensed hubs", () => {
+  it("includes Alabama, Arizona, California, Colorado, Florida, Idaho, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, New Mexico, Oregon, South Dakota, Texas, Virginia, Washington, and Wisconsin as live licensed hubs", () => {
     const slugs = liveStateSlugs();
     assert.deepEqual(slugs, [
+      "alabama",
       "arizona",
       "california",
       "colorado",
@@ -47,6 +48,7 @@ describe("state hubs", () => {
       "missouri",
       "nevada",
       "new-jersey",
+      "new-mexico",
       "oregon",
       "south-dakota",
       "texas",
@@ -62,8 +64,8 @@ describe("state hubs", () => {
   });
 
   it("excludes a not-live slug", () => {
-    assert.equal(getStateHub("alabama"), undefined);
-    assert.equal(liveStateSlugs().includes("alabama"), false);
+    assert.equal(getStateHub("georgia"), undefined);
+    assert.equal(liveStateSlugs().includes("georgia"), false);
   });
 
   it("labels every live external link", () => {
@@ -834,6 +836,8 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(getStateHub("wisconsin") as StateHub), "Licensed");
     assert.equal(indexStatusTag(getStateHub("idaho") as StateHub), "Licensed");
     assert.equal(indexStatusTag(getStateHub("south-dakota") as StateHub), "Licensed");
+    assert.equal(indexStatusTag(getStateHub("alabama") as StateHub), "Consumer credit license");
+    assert.equal(indexStatusTag(getStateHub("new-mexico") as StateHub), "Mortgage loan company license");
   });
 
   it("matches Idaho and South Dakota metadata, intros, program summaries, and license cards", () => {
@@ -941,8 +945,107 @@ describe("state hubs", () => {
     assert.equal(indexStatusTag(southDakota as StateHub), "Licensed");
   });
 
-  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, New Jersey, Virginia, Kentucky, Idaho, and South Dakota hub copy", () => {
-    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey", "virginia", "kentucky", "idaho", "south-dakota"] as const) {
+  it("matches Alabama and New Mexico metadata, intros, program summaries, and license cards", () => {
+    const alabama = getStateHub("alabama");
+    const newMexico = getStateHub("new-mexico");
+    const alLicense =
+      "United Fidelity Funding Corp., Consumer Credit License No. 23184, issued by the Alabama State Banking Department. NMLS #34381.";
+    const nmLicense =
+      "United Fidelity Funding Corp., Mortgage Loan Company License, NMLS #34381, issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division.";
+
+    assert.equal(alabama?.title, "Alabama home loans");
+    assert.equal(
+      alabama?.description,
+      "Alabama mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(alabama?.canonicalPath, "/mortgage/alabama");
+    assert.equal(alabama?.h1, "Alabama home loans with HomeLoanAgents");
+    assert.equal(
+      alabama?.indexSummary,
+      "AHFA programs, loan-limit lookups, and deed tax, mortgage tax, and recording customs. United Fidelity Funding Corp. holds an Alabama Consumer Credit License.",
+    );
+    assert.equal(
+      alabama?.intro,
+      "Maybe it is a white Southern home with a deep front porch under tall pines, a home near the Gulf Coast, or a little more room outside the city. Wherever your Alabama home is, this guide walks you through the state programs, county loan limits, and recording customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      alabama?.programs?.map((program) => program.summary),
+      [
+        "An AHFA mortgage program for first-time or repeat homebuyers purchasing a home in Alabama, offered through participating lenders, with down payment assistance secured by a second mortgage. Terms and eligibility are set by AHFA.",
+        "An AHFA homeownership program for moderate-income home buyers who need help with the down payment, with assistance secured by a second mortgage. Terms and eligibility are set by AHFA.",
+        "AHFA publishes its homebuyer programs, including First Step, Step Up, and the Affordable Income Subsidy Grant, on its official programs page. Terms and eligibility are set by AHFA.",
+        "AHFA publishes a list of participating lenders on its how-do-I-apply page. Check AHFA's official page for current lenders and program rules.",
+      ],
+    );
+    const alCard = alabama?.license ?? [];
+    assert.equal(
+      alCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(alCard.find((row) => row.label === "Alabama license")?.value, alLicense);
+    assert.equal(alCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(alabama?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: alabamaStatus, ...alabamaPublic } = alabama as StateHub;
+    assert.equal(alabamaStatus, "licensed");
+    const alCopy = JSON.stringify(alabamaPublic);
+    assert.equal(/\blicensed\b/i.test(alCopy), false);
+    assert.equal(alCopy.includes("temporary authority"), false);
+    assert.equal(alCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(alCopy), false);
+    assert.equal(alCopy.includes(alLicense), true);
+    assert.equal(alCopy.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/alabama-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/alabama-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(alabama as StateHub), "Consumer credit license");
+
+    assert.equal(newMexico?.title, "New Mexico home loans");
+    assert.equal(
+      newMexico?.description,
+      "New Mexico mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    );
+    assert.equal(newMexico?.canonicalPath, "/mortgage/new-mexico");
+    assert.equal(newMexico?.h1, "New Mexico home loans with HomeLoanAgents");
+    assert.equal(
+      newMexico?.indexSummary,
+      "Housing New Mexico programs, loan-limit lookups, and recording and transfer declaration customs. United Fidelity Funding Corp. holds a New Mexico Mortgage Loan Company License.",
+    );
+    assert.equal(
+      newMexico?.intro,
+      "Maybe it is an adobe-style home with a covered portal, a home near the mountains, or a little more room outside the city. Wherever your New Mexico home is, this guide walks you through the state programs, county loan limits, and recording customs that shape a purchase here.",
+    );
+    assert.deepEqual(
+      newMexico?.programs?.map((program) => program.summary),
+      [
+        "First Home is a Housing New Mexico mortgage program for first-time homebuyers, and First Down is a down payment and closing cost assistance second mortgage used with First Home. Terms and eligibility are set by Housing New Mexico.",
+        "A Housing New Mexico mortgage program for buyers who have owned a home in the past three years or who do not qualify for First Home, which may be used with down payment assistance. Terms and eligibility are set by Housing New Mexico.",
+        "Housing New Mexico publishes its homebuyer resources, including homebuyer education and income and purchase price limits, on its official homebuyers page. Terms and eligibility are set by Housing New Mexico.",
+        "Housing New Mexico publishes a participating lender list for its mortgage programs. Check Housing New Mexico's official page for current lenders and program rules.",
+      ],
+    );
+    const nmCard = newMexico?.license ?? [];
+    assert.equal(
+      nmCard.find((row) => row.label === "Company")?.value,
+      "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381.",
+    );
+    assert.equal(nmCard.find((row) => row.label === "New Mexico license")?.value, nmLicense);
+    assert.equal(nmCard.find((row) => row.label === "Loan officer")?.value, "Mark Ramirez, NMLS #1192984.");
+    assert.equal(newMexico?.steps?.[2]?.title, "A loan officer reviews");
+    const { status: newMexicoStatus, ...newMexicoPublic } = newMexico as StateHub;
+    assert.equal(newMexicoStatus, "licensed");
+    const nmCopy = JSON.stringify(newMexicoPublic);
+    assert.equal(/\blicensed\b/i.test(nmCopy), false);
+    assert.equal(nmCopy.includes("temporary authority"), false);
+    assert.equal(nmCopy.includes("not yet accepting"), false);
+    assert.equal(/\bpending\b/i.test(nmCopy), false);
+    assert.equal(nmCopy.includes(nmLicense), true);
+    assert.equal(nmCopy.includes("This page is general information only."), true);
+    assert.equal(existsSync("public/images/states/new-mexico-og.jpg"), true);
+    assert.equal(existsSync("public/images/states/new-mexico-hero-wide-1280.avif"), true);
+    assert.equal(indexStatusTag(newMexico as StateHub), "Mortgage loan company license");
+  });
+
+  it("keeps amounts, rates, and temporary-authority wording off Washington, Nevada, Illinois, Oregon, Colorado, Indiana, Missouri, Wisconsin, Massachusetts, New Jersey, Virginia, Kentucky, Idaho, South Dakota, Alabama, and New Mexico hub copy", () => {
+    for (const slug of ["washington", "nevada", "illinois", "oregon", "colorado", "indiana", "missouri", "wisconsin", "massachusetts", "new-jersey", "virginia", "kentucky", "idaho", "south-dakota", "alabama", "new-mexico"] as const) {
       const hub = getStateHub(slug);
       const source = JSON.stringify(hub);
       assert.equal(source.includes("temporary authority"), false, slug);

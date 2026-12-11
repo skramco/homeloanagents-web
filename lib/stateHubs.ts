@@ -180,6 +180,344 @@ const loanLimitLinks: RichBlock = {
 
 const stateHubs: StateHub[] = [
   {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
+    slug: "alabama",
+    code: "AL",
+    name: "Alabama",
+    title: "Alabama home loans",
+    description:
+      "Alabama mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/alabama",
+    h1: "Alabama home loans with HomeLoanAgents",
+    indexLabel: "Alabama home loans",
+    indexSummary:
+      "AHFA programs, loan-limit lookups, and deed tax, mortgage tax, and recording customs. United Fidelity Funding Corp. holds an Alabama Consumer Credit License.",
+    hero: {
+      base: "/images/states/alabama-hero",
+      alt: "Sunlit white two-story Southern home with a deep columned front porch and dark shutters, framed by tall pines and moss-draped oaks at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative Alabama neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is a white Southern home with a deep front porch under tall pines, a home near the Gulf Coast, or a little more room outside the city. Wherever your Alabama home is, this guide walks you through the state programs, county loan limits, and recording customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "Alabama consumer credit license",
+        text: "United Fidelity Funding Corp. holds a Consumer Credit License issued by the Alabama State Banking Department.",
+      },
+      {
+        icon: "stamp",
+        title: "Deed tax and mortgage tax",
+        text: "Alabama imposes recordation taxes on many deeds and mortgages offered for record.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      { icon: "sun", title: "State programs to explore", text: "AHFA First Step and Step Up homebuyer programs." },
+    ],
+    license: hubLicenseCard("AL"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "First Step",
+        agency: "Alabama Housing Finance Authority",
+        summary:
+          "An AHFA mortgage program for first-time or repeat homebuyers purchasing a home in Alabama, offered through participating lenders, with down payment assistance secured by a second mortgage. Terms and eligibility are set by AHFA.",
+        href: "https://www.ahfa.com/programs/homeownership/available-programs/first-step-mortgage-revenue-bonds",
+        linkLabel: "Read about First Step",
+      },
+      {
+        icon: "coins",
+        name: "Step Up",
+        agency: "Alabama Housing Finance Authority",
+        summary:
+          "An AHFA homeownership program for moderate-income home buyers who need help with the down payment, with assistance secured by a second mortgage. Terms and eligibility are set by AHFA.",
+        href: "https://www.ahfa.com/programs/homeownership/available-programs/step-up",
+        linkLabel: "Read about Step Up",
+      },
+      {
+        icon: "key",
+        name: "AHFA available programs",
+        agency: "Alabama Housing Finance Authority",
+        summary:
+          "AHFA publishes its homebuyer programs, including First Step, Step Up, and the Affordable Income Subsidy Grant, on its official programs page. Terms and eligibility are set by AHFA.",
+        href: "https://www.ahfa.com/programs/homeownership/available-programs",
+        linkLabel: "Read about AHFA programs",
+      },
+      {
+        icon: "search",
+        name: "Find an AHFA lender",
+        agency: "Alabama Housing Finance Authority",
+        summary:
+          "AHFA publishes a list of participating lenders on its how-do-I-apply page. Check AHFA's official page for current lenders and program rules.",
+        href: "https://www.ahfa.com/programs/homeownership/how-do-i-apply",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be an AHFA participating lender. Check AHFA's official site for current rules and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In Alabama, the deed tax and mortgage tax, county loan limits, and recording customs each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "Deed tax and mortgage tax",
+          text: [
+            text(
+              "Alabama imposes a recordation tax on many deeds and on mortgages offered for record, unless an exception applies. This page does not quote a tax amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text("Title work, settlement, and recording are handled by the closing professional named for your transaction."),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and official records",
+          text: [
+            text(
+              "The deed and mortgage are recorded in the probate office of the county where the property is located. Recording practices can vary by county.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association charges, are common items on an Alabama purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Consumer Credit License issued by the Alabama State Banking Department. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "Alabama FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#alabama", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How an Alabama loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in Alabama",
+        icon: "home",
+        highlight: {
+          text: "AHFA's First Step program is open to first-time or repeat homebuyers, and AHFA down payment assistance is secured by a second mortgage. Step Up is for moderate-income home buyers who need help with the down payment. Confirm those details on the official program pages, because rules can change.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Alabama Housing Finance Authority (AHFA) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "Alabama housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "The Alabama Housing Finance Authority (AHFA) offers homebuyer mortgage programs and down payment assistance through its participating lenders.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in Alabama",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in Alabama",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Alabama imposes a privilege or license tax, often called a recordation tax, on many deeds and on mortgages offered for record. See the ",
+              ),
+              external(
+                "https://www.revenue.alabama.gov/tax-types/recordation-tax/",
+                "Alabama Department of Revenue recordation tax page",
+              ),
+              text(
+                ". Deeds and mortgages are recorded in the probate office of the county where the property is located. This page does not quote a tax or fee amount. Your closing professional can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss an Alabama purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold an Alabama consumer credit license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Consumer Credit License No. 23184, issued by the Alabama State Banking Department. NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in Alabama?",
+        a: [
+          text(
+            "The Alabama Housing Finance Authority publishes homebuyer programs, including First Step and Step Up, on its official site. Eligibility and participating lenders are set by AHFA and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my Alabama county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Does Alabama charge a deed tax or mortgage tax?",
+        a: [
+          text(
+            "Alabama imposes a recordation tax on many deeds and on mortgages offered for record, unless an exception applies. Ask your closing professional, or use the Alabama Department of Revenue recordation tax page, for what applies to your property. This page does not quote a tax amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about an Alabama property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     status: "licensed",
     live: true,
     slug: "arizona",
@@ -4156,6 +4494,357 @@ const stateHubs: StateHub[] = [
       },
       {
         q: "Can I call with questions about a New Jersey property?",
+        a: [
+          text(
+            "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    // internal flag only; public copy is informational only and does not call an originator licensed in this state
+    status: "licensed",
+    live: true,
+    slug: "new-mexico",
+    code: "NM",
+    name: "New Mexico",
+    title: "New Mexico home loans",
+    description:
+      "New Mexico mortgage guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. State programs, loan-limit lookups, and how to get started.",
+    canonicalPath: "/mortgage/new-mexico",
+    h1: "New Mexico home loans with HomeLoanAgents",
+    indexLabel: "New Mexico home loans",
+    indexSummary:
+      "Housing New Mexico programs, loan-limit lookups, and recording and transfer declaration customs. United Fidelity Funding Corp. holds a New Mexico Mortgage Loan Company License.",
+    hero: {
+      base: "/images/states/new-mexico-hero",
+      alt: "Sunlit tan adobe-style home with a covered portal porch, wooden vigas, and a turquoise door, with mountains behind at golden hour",
+      focal: { x: 66, y: 50 },
+      credit: "Illustrative New Mexico neighborhood. AI-generated image.",
+      source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    },
+    intro:
+      "Maybe it is an adobe-style home with a covered portal, a home near the mountains, or a little more room outside the city. Wherever your New Mexico home is, this guide walks you through the state programs, county loan limits, and recording customs that shape a purchase here.",
+    highlights: [
+      {
+        icon: "shield",
+        title: "New Mexico mortgage loan company license",
+        text: "United Fidelity Funding Corp. holds a Mortgage Loan Company License issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division.",
+      },
+      {
+        icon: "stamp",
+        title: "County recording fees",
+        text: "Deeds and mortgages are recorded with the county clerk, which collects recording fees set by state law.",
+      },
+      { icon: "map", title: "Loan limits vary by county", text: "Look up the property county before you shop." },
+      {
+        icon: "sun",
+        title: "State programs to explore",
+        text: "Housing New Mexico mortgage and down payment assistance programs.",
+      },
+    ],
+    license: hubLicenseCard("NM"),
+    steps: [
+      { title: "You share your goals", text: "Tell us about the home and what matters to you." },
+      { title: "We organize the file", text: "AI tools help with organizing and routine steps." },
+      { title: "A loan officer reviews", text: "Your options are reviewed by a person." },
+      { title: "A human underwriter decides", text: "People remain responsible for lending decisions." },
+    ],
+    programs: [
+      {
+        icon: "home",
+        name: "First Home and First Down",
+        agency: "Housing New Mexico",
+        summary:
+          "First Home is a Housing New Mexico mortgage program for first-time homebuyers, and First Down is a down payment and closing cost assistance second mortgage used with First Home. Terms and eligibility are set by Housing New Mexico.",
+        href: "https://housingnm.org/individuals-and-families/homebuyers/mortgage-programs",
+        linkLabel: "Read about Housing New Mexico programs",
+      },
+      {
+        icon: "coins",
+        name: "Home Forward",
+        agency: "Housing New Mexico",
+        summary:
+          "A Housing New Mexico mortgage program for buyers who have owned a home in the past three years or who do not qualify for First Home, which may be used with down payment assistance. Terms and eligibility are set by Housing New Mexico.",
+        href: "https://housingnm.org/individuals-and-families/homebuyers/mortgage-programs",
+        linkLabel: "Read about Housing New Mexico programs",
+      },
+      {
+        icon: "key",
+        name: "Housing New Mexico homebuyers",
+        agency: "Housing New Mexico",
+        summary:
+          "Housing New Mexico publishes its homebuyer resources, including homebuyer education and income and purchase price limits, on its official homebuyers page. Terms and eligibility are set by Housing New Mexico.",
+        href: "https://housingnm.org/individuals-and-families/homebuyers",
+        linkLabel: "Read about buying with Housing New Mexico",
+      },
+      {
+        icon: "search",
+        name: "Find a Housing New Mexico lender",
+        agency: "Housing New Mexico",
+        summary:
+          "Housing New Mexico publishes a participating lender list for its mortgage programs. Check Housing New Mexico's official page for current lenders and program rules.",
+        href: "https://housingnm.org/individuals-and-families/homebuyers/mfa-participating-lenders",
+        linkLabel: "Find a participating lender",
+      },
+    ],
+    programsNote:
+      "HomeLoanAgents does not claim on this page to be a Housing New Mexico participating lender. Check Housing New Mexico's official site for current rules and participating lenders. Local city, county, and nonprofit programs may also exist; this page does not list every one.",
+    pullQuote:
+      "In New Mexico, county recording fees, county loan limits, and transfer paperwork each follow state and local rules. Knowing how they work early makes the road ahead easier to plan.",
+    closingCosts: {
+      items: [
+        {
+          icon: "stamp",
+          title: "County recording fees",
+          text: [
+            text(
+              "The county clerk collects recording fees set by state law when deeds and mortgages are recorded. This page does not quote a fee amount.",
+            ),
+          ],
+        },
+        {
+          icon: "key",
+          title: "Title and closing",
+          text: [
+            text(
+              "Title work, settlement, and recording are handled by the title or closing professional named for your transaction.",
+            ),
+          ],
+        },
+        {
+          icon: "doc",
+          title: "Recording and transfer declaration",
+          text: [
+            text(
+              "The deed and mortgage are recorded with the county clerk. A Residential Property Transfer Declaration Affidavit is part of the paperwork for residential property transfers.",
+            ),
+          ],
+        },
+        {
+          icon: "calendar",
+          title: "Prepaids and HOA",
+          text: [
+            text(
+              "Prepaid taxes and insurance, plus any homeowners association charges, are common items on a New Mexico purchase.",
+            ),
+          ],
+        },
+      ],
+    },
+    lead: [
+      text(
+        "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Loan Company License issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division. Loan officer: Mark Ramirez, NMLS #1192984. This page is general information only. If you are buying a home, refinancing, or looking at first-time buyer programs, you can call ",
+      ),
+      phone,
+      text(" anytime, send a text or email, or start on our "),
+      internal(APPLY_URL, "Get started"),
+      text(" page. We do not promise a live conversation on that call, and we do not promise a callback."),
+    ],
+    faqTitle: "New Mexico FAQs",
+    sections: [
+      {
+        id: "working-with",
+        heading: "Who you are working with",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("The full company license block is on our "),
+              internal("/licensing#new-mexico", "Licensing and disclosures"),
+              text(" page. You can also review the company and individual records on "),
+              external(NMLS_COMPANY, "NMLS Consumer Access"),
+              text(" (company "),
+              external(NMLS_COMPANY, "NMLS #34381"),
+              text(", individual "),
+              external(NMLS_INDIVIDUAL, "NMLS #1192984"),
+              text(")."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "how",
+        heading: "How a New Mexico loan works with us",
+        icon: "handshake",
+        blocks: [
+          { kind: "steps" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "You share your goals, we help organize the file, a loan officer reviews your options, and a human underwriter makes the credit decision. AI tools help with organizing and routine steps. People remain responsible for lending decisions. We do not promise an approval, a timeline to close, or a particular loan product before your file is reviewed. Not all products are available in all states or for every property.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "first-time",
+        heading: "First-time buyers in New Mexico",
+        icon: "home",
+        highlight: {
+          text: "Housing New Mexico's First Home program is for first-time homebuyers, and First Down is a down payment assistance second mortgage used with First Home. Home Forward is for buyers who have owned a home in the past three years or who do not qualify for First Home. All homebuyers must receive pre-purchase homebuyer counseling. Confirm those details on the official program pages, because rules can change.",
+        },
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Housing New Mexico (the New Mexico Mortgage Finance Authority) and other official programs may be offered through lenders they have authorized. Eligibility is set by the program, the loan type, and underwriting, not by this page.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "A loan officer can walk through budget, documents, any required homebuyer education, and the loan limit for the property county. For a general overview of the purchase process, see our ",
+              ),
+              internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+              text(" and our "),
+              internal("/learn/mortgage-process", "mortgage process guide"),
+              text("."),
+            ],
+          },
+        ],
+      },
+      {
+        id: "programs",
+        heading: "New Mexico housing finance programs",
+        icon: "key",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Housing New Mexico (the New Mexico Mortgage Finance Authority) offers mortgage loans and down payment and closing cost assistance through its participating lenders.",
+              ),
+            ],
+          },
+          { kind: "programs" },
+        ],
+      },
+      {
+        id: "limits",
+        heading: "FHA and conforming loan limits in New Mexico",
+        icon: "map",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Loan limits cap how large certain loan types can be in a county. They are not a promise that a loan of that size will be available to you. FHFA sets annual conforming limits, and those limits vary by county. Look up the property county on FHFA's official list rather than assuming a number. FHA limits are set by HUD and also vary by county. A loan above the applicable conforming limit may be treated as a jumbo loan, which follows different guidelines.",
+              ),
+            ],
+          },
+          loanLimitLinks,
+          { kind: "lookups" },
+        ],
+      },
+      {
+        id: "closing",
+        heading: "Closing costs and customs in New Mexico",
+        icon: "doc",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text(
+                "Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Deeds and mortgages are recorded with the county clerk in the county where the property is located, and the county clerk collects recording fees set by state law. See the ",
+              ),
+              external(
+                "https://www.donaana.gov/departments/elected_officials/clerks_office/recording_fees_schedule.php",
+                "Doña Ana County Clerk recording fees page",
+              ),
+              text(
+                ". For residential property transfers, New Mexico law also calls for a Residential Property Transfer Declaration Affidavit. See the ",
+              ),
+              external(
+                "https://www.tax.newmexico.gov/businesses/wp-content/uploads/sites/4/2023/12/Real-Property-Affidavit.pdf",
+                "New Mexico Taxation and Revenue affidavit form",
+              ),
+              text(
+                ". This page does not quote a fee amount. Your title or closing professional can confirm what applies to a specific property.",
+              ),
+            ],
+          },
+          { kind: "costCards" },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "All of these items appear on your Closing Disclosure. This page is general information, not a Closing Disclosure or a quote.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "talk",
+        heading: "Talk with HomeLoanAgents",
+        icon: "chat",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              text("If you want to discuss a New Mexico purchase or refinance, call "),
+              phone,
+              text(" anytime, or send a text or email. You can also start on our "),
+              internal(APPLY_URL, "Get started"),
+              text(
+                " page. A loan officer is available to confirm anything you read here. This page is general information only. It is not a loan approval, a commitment to lend, or a promise of a closing date.",
+              ),
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              text(
+                "United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.",
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does United Fidelity Funding Corp. hold a New Mexico mortgage loan company license?",
+        a: [
+          text(
+            "United Fidelity Funding Corp., Mortgage Loan Company License, NMLS #34381, issued by the New Mexico Regulation and Licensing Department, Financial Institutions Division. Loan officer: Mark Ramirez, NMLS #1192984. The consumer phone is (417) 524-3687. This page is general information only. The full company license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+          ),
+        ],
+      },
+      {
+        q: "What first-time buyer programs are available in New Mexico?",
+        a: [
+          text(
+            "Housing New Mexico publishes mortgage programs and down payment assistance, including First Home, First Down, and Home Forward, on its official site. Eligibility and participating lenders are set by Housing New Mexico and can change. This page does not promise that any program will be available on your loan.",
+          ),
+        ],
+      },
+      {
+        q: "How do I find the loan limit for my New Mexico county?",
+        a: [
+          text(
+            "Use FHFA's conforming loan limit county list for conventional limits, and HUD's FHA mortgage limits lookup for FHA limits. Enter the county where the property is located. Limits change by year and by county.",
+          ),
+        ],
+      },
+      {
+        q: "Where are New Mexico deeds recorded?",
+        a: [
+          text(
+            "Deeds and mortgages are recorded with the county clerk in the county where the property is located, and the county clerk collects recording fees set by state law. Residential property transfers also involve a Residential Property Transfer Declaration Affidavit. Ask your title or closing professional for what applies to your property. This page does not quote a fee amount.",
+          ),
+        ],
+      },
+      {
+        q: "Can I call with questions about a New Mexico property?",
         a: [
           text(
             "Yes. Call (417) 524-3687 anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
