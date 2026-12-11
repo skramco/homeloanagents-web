@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "State mortgage guides",
     description:
-      "Arizona, California, Colorado, Florida, Idaho, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, Oregon, South Dakota, Texas, Virginia, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
+      "Alabama, Arizona, California, Colorado, Florida, Idaho, Illinois, Indiana, Kentucky, Massachusetts, Missouri, Nevada, New Jersey, New Mexico, Oregon, South Dakota, Texas, Virginia, Washington, and Wisconsin mortgage guides from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381, with official program and loan-limit links.",
     path: MORTGAGE_INDEX_PATH,
   }),
   robots: { index: true, follow: true },
