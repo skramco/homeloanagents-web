@@ -23,6 +23,14 @@ const WIDE = [640, 960, 1280, 1600, 2240];
 const TALL = [480, 800, 1170];
 const CARD = [480, 720];
 
+const FHFA_HREFS = [
+  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
+  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx",
+  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
+  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx",
+  "https://www.fhfa.gov/data/conforming-loan-limit",
+];
+
 const ALLOWED_DOLLARS = new Set([
   "$832,750",
   "$1,066,250",
@@ -35,19 +43,76 @@ const ALLOWED_DOLLARS = new Set([
   flatFeeAmountLabel,
 ]);
 
-const REQUIRED_HREFS = [
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx",
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx",
-  "https://www.fhfa.gov/data/conforming-loan-limit",
-  "https://www.phoenix.gov/newsroom/ced-news/city-of-phoenix-celebrates-tsmc-arizona-s-continued-expansion.html",
-  "https://www.phoenix.gov/administration/departments/pdd/planning-zoning/villages.html",
-  "https://pr.tsmc.com/english/news/3358",
-  "https://www.tsmc.com/static/abouttsmcaz/index.htm",
-  "https://www.realtor.com/news/local/phoenix-az/real-estate-market-phoenix-az-november-2026/",
-  "https://www.azleg.gov/ars/11/01133.htm",
-  "https://www.azleg.gov/ars/11/00475.htm",
+const TA_CODES = new Set(["AL", "CO", "KY", "MA", "MO", "NJ", "NM", "VA"]);
+
+type Fixture = {
+  state: string;
+  city: string;
+  stateName: string;
+  county: string;
+  licenseMarker: string;
+  forbiddenLo: string;
+  hrefs: string[];
+};
+
+const FIXTURES: Fixture[] = [
+  {
+    state: "arizona",
+    city: "phoenix",
+    stateName: "Arizona",
+    county: "Maricopa",
+    licenseMarker: "BK-2015110",
+    forbiddenLo: "LO-1034683",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.phoenix.gov/newsroom/ced-news/city-of-phoenix-celebrates-tsmc-arizona-s-continued-expansion.html",
+      "https://www.phoenix.gov/administration/departments/pdd/planning-zoning/villages.html",
+      "https://pr.tsmc.com/english/news/3358",
+      "https://www.tsmc.com/static/abouttsmcaz/index.htm",
+      "https://www.realtor.com/news/local/phoenix-az/real-estate-market-phoenix-az-november-2026/",
+      "https://www.azleg.gov/ars/11/01133.htm",
+      "https://www.azleg.gov/ars/11/00475.htm",
+    ],
+  },
+  {
+    state: "arizona",
+    city: "tucson",
+    stateName: "Arizona",
+    county: "Pima",
+    licenseMarker: "BK-2015110",
+    forbiddenLo: "LO-1034683",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://news.arizona.edu/news/arizona-taiwan-partnership-opens-tucson-semiconductor-hub",
+      "https://www.pima.gov/content/news/pima-county-helps-launch-international-semiconductor-hub-in-downtown-tucson",
+      "https://www.tucsonrealtors.org/wp-content/uploads/MLSSAZ-TAR-Nov-2026.pdf",
+      "https://www.pima.gov/incorporated-areas",
+      "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Housing-Assistance/Down-Payment-Assistance-Program",
+      "https://cictucson.org/downpayment-assistance/",
+      "https://www.pima.gov/home-owner-resources",
+      "https://www.azleg.gov/ars/11/01133.htm",
+      "https://www.azleg.gov/ars/11/00475.htm",
+    ],
+  },
+  {
+    state: "idaho",
+    city: "boise",
+    stateName: "Idaho",
+    county: "Ada",
+    licenseMarker: "MBL-2080034381",
+    forbiddenLo: "MLO-2081192984",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.micron.com/us-expansion/id",
+      "https://www.boirealtors.com/wp-content/uploads/2026/12/Market-Report-November-2026-Ada-County.pdf",
+      "https://www.cityofboise.org/programs/energize/neighborhood-associations/",
+      "https://www.cityofboise.org/departments/planning-and-development-services/housing-and-community-development/",
+      "https://www.cityofboise.org/media/18029/homeownership-opportunity-program-policy-2025-revision.pdf",
+      "https://adacounty.id.gov/clerk/property-records/",
+      "https://adacounty.id.gov/clerk/wp-content/uploads/sites/9/2023/02/AdaCities.pdf",
+      "https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH32/SECT31-3205/",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -63,6 +128,14 @@ function partsOf(city: CityHub): RichPart[] {
   return parts;
 }
 
+function externalHrefs(city: CityHub): Set<string> {
+  return new Set(
+    partsOf(city)
+      .filter((part) => part.kind === "external")
+      .map((part) => (part.kind === "external" ? part.href : "")),
+  );
+}
+
 function knownRoutes(): Set<string> {
   return new Set<string>([
     ...SITEMAP_PATHS,
@@ -72,18 +145,42 @@ function knownRoutes(): Set<string> {
   ]);
 }
 
+function assertImages(city: CityHub) {
+  const base = `public${city.hero.base}`;
+  assert.equal(existsSync(`public/images/cities/${city.slug}-og.jpg`), true, city.slug);
+  for (const width of WIDE) {
+    assert.equal(existsSync(`${base}-wide-${width}.avif`), true, `${city.slug} wide ${width}`);
+    assert.equal(existsSync(`${base}-wide-${width}.webp`), true, `${city.slug} wide ${width}`);
+  }
+  for (const width of TALL) {
+    assert.equal(existsSync(`${base}-tall-${width}.avif`), true, `${city.slug} tall ${width}`);
+    assert.equal(existsSync(`${base}-tall-${width}.webp`), true, `${city.slug} tall ${width}`);
+  }
+  for (const width of CARD) {
+    assert.equal(existsSync(`${base}-card-${width}.avif`), true, `${city.slug} card ${width}`);
+    assert.equal(existsSync(`${base}-card-${width}.webp`), true, `${city.slug} card ${width}`);
+  }
+}
+
 describe("city hubs", () => {
-  it("returns only Phoenix as a live city hub", () => {
+  it("returns Phoenix, Tucson, and Boise as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix"],
+      ["phoenix", "tucson", "boise"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
-    assert.equal(getCityHub("california", "phoenix"), undefined);
-    assert.equal(getCityHub("arizona", "tucson"), undefined);
+    assert.ok(getCityHub("arizona", "tucson"));
+    assert.ok(getCityHub("idaho", "boise"));
+    assert.equal(getCityHub("idaho", "tucson"), undefined);
+    assert.equal(getCityHub("arizona", "boise"), undefined);
+    assert.equal(getCityHub("california", "boise"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
-      ["phoenix"],
+      ["phoenix", "tucson"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("idaho").map((city) => city.slug),
+      ["boise"],
     );
     assert.deepEqual(getLiveCityHubsForState("texas"), []);
   });
@@ -96,43 +193,33 @@ describe("city hubs", () => {
       assert.equal(city.canonicalPath, `/mortgage/${city.stateSlug}/${city.slug}`);
       assert.equal(city.canonicalPath.includes("http"), false);
       assert.equal(city.canonicalPath.includes("netlify.app"), false);
-      assert.ok(city.description.length < 160, String(city.description.length));
+      assert.ok(city.description.length < 160, `${city.slug} ${city.description.length}`);
     }
   });
 
-  it("has the Phoenix image set on disk", () => {
-    const city = getCityHub("arizona", "phoenix");
-    assert.ok(city);
-    const base = `public${city.hero.base}`;
-    assert.equal(existsSync(`public/images/cities/${city.slug}-og.jpg`), true);
-    for (const width of WIDE) {
-      assert.equal(existsSync(`${base}-wide-${width}.avif`), true);
-      assert.equal(existsSync(`${base}-wide-${width}.webp`), true);
+  it("has each city image set on disk", () => {
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      assertImages(city);
     }
-    for (const width of TALL) {
-      assert.equal(existsSync(`${base}-tall-${width}.avif`), true);
-      assert.equal(existsSync(`${base}-tall-${width}.webp`), true);
-    }
-    for (const width of CARD) {
-      assert.equal(existsSync(`${base}-card-${width}.avif`), true);
-      assert.equal(existsSync(`${base}-card-${width}.webp`), true);
-    }
-    assert.equal(existsSync(`${base}-wide-1280.avif`), true);
-    assert.equal(existsSync(`${base}-tall-800.webp`), true);
-    assert.equal(existsSync(`${base}-card-720.avif`), true);
   });
 
-  it("uses the Arizona license card without the loan officer state number", () => {
-    const city = getCityHub("arizona", "phoenix");
-    assert.ok(city);
-    const json = JSON.stringify(city);
-    assert.equal(json.includes("NMLS #34381"), true);
-    assert.equal(json.includes("BK-2015110"), true);
-    assert.equal(
-      city.license.find((row) => row.label === "Loan officer")?.value,
-      "Mark Ramirez, NMLS #1192984.",
-    );
-    assert.equal(json.includes("LO-1034683"), false);
+  it("uses the state license card without the loan officer state number", () => {
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      const json = JSON.stringify(city);
+      assert.equal(json.includes("NMLS #34381"), true, fixture.city);
+      assert.equal(json.includes(fixture.licenseMarker), true, fixture.city);
+      assert.equal(json.includes(fixture.county), true, fixture.city);
+      assert.equal(
+        city.license.find((row) => row.label === "Loan officer")?.value,
+        "Mark Ramirez, NMLS #1192984.",
+        fixture.city,
+      );
+      assert.equal(json.includes(fixture.forbiddenLo), false, fixture.city);
+    }
   });
 
   it("keeps banned phrases, dashes, rates, and the 855 phone off city copy", () => {
@@ -164,34 +251,39 @@ describe("city hubs", () => {
     }
   });
 
-  it("allows only the Maricopa limits and the flat origination fee as dollar amounts", () => {
-    const city = getCityHub("arizona", "phoenix");
-    assert.ok(city);
-    const json = JSON.stringify(city);
-    const amounts = json.match(/\$\d{1,3}(?:,\d{3})*/g) ?? [];
-    assert.ok(amounts.length > 0);
-    for (const amount of amounts) {
-      assert.equal(ALLOWED_DOLLARS.has(amount), true, amount);
+  it("allows only the FHFA limits and the flat origination fee as dollar amounts", () => {
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      const json = JSON.stringify(city);
+      const amounts = json.match(/\$\d{1,3}(?:,\d{3})*/g) ?? [];
+      assert.ok(amounts.length > 0, fixture.city);
+      for (const amount of amounts) {
+        assert.equal(ALLOWED_DOLLARS.has(amount), true, `${fixture.city} ${amount}`);
+      }
+      assert.equal(
+        json.includes(
+          "2026: one unit $832,750, two units $1,066,250, three units $1,288,800, four units $1,601,750.",
+        ),
+        true,
+        fixture.city,
+      );
+      assert.equal(
+        json.includes(
+          "2027: one unit $855,400, two units $1,095,250, three units $1,323,900, four units $1,645,350.",
+        ),
+        true,
+        fixture.city,
+      );
+      assert.equal(
+        json.includes("one-unit limit of $832,750 for 2026 and $855,400 for 2027"),
+        true,
+        fixture.city,
+      );
     }
-    assert.equal(
-      json.includes(
-        "2026: one unit $832,750, two units $1,066,250, three units $1,288,800, four units $1,601,750.",
-      ),
-      true,
-    );
-    assert.equal(
-      json.includes(
-        "2027: one unit $855,400, two units $1,095,250, three units $1,323,900, four units $1,645,350.",
-      ),
-      true,
-    );
-    assert.equal(
-      json.includes("one-unit limit of $832,750 for 2026 and $855,400 for 2027"),
-      true,
-    );
   });
 
-  it("labels external links and includes the Phoenix source list", () => {
+  it("labels external links and includes each city's source list", () => {
     for (const city of getLiveCityHubs()) {
       for (const part of partsOf(city)) {
         if (part.kind !== "external") continue;
@@ -199,55 +291,67 @@ describe("city hubs", () => {
         assert.equal(part.label.startsWith("http"), false, part.href);
       }
     }
-    const hrefs = new Set(
-      partsOf(getCityHub("arizona", "phoenix") as CityHub)
-        .filter((part) => part.kind === "external")
-        .map((part) => (part.kind === "external" ? part.href : "")),
-    );
-    for (const href of REQUIRED_HREFS) {
-      assert.equal(hrefs.has(href), true, href);
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      const hrefs = externalHrefs(city);
+      for (const href of fixture.hrefs) {
+        assert.equal(hrefs.has(href), true, `${fixture.city} ${href}`);
+      }
     }
   });
 
-  it("links Phoenix back to Arizona and to real routes", () => {
-    const city = getCityHub("arizona", "phoenix");
-    assert.ok(city);
-    const internals = partsOf(city).filter((part) => part.kind === "internal");
-    const hrefs = internals.map((part) => (part.kind === "internal" ? part.href : ""));
-    assert.equal(hrefs.includes("/mortgage/arizona"), true);
-    assert.equal(hrefs.includes("/mortgage/arizona#programs"), true);
-    assert.equal(hrefs.includes("/mortgage/arizona#closing"), true);
+  it("links each city back to its state hub and to real routes", () => {
     const routes = knownRoutes();
-    for (const href of hrefs) {
-      if (!href.startsWith("/")) continue;
-      const [path, hash] = href.split("#");
-      assert.equal(routes.has(path), true, href);
-      if (!hash) continue;
-      const state = getLiveStateHubs().find((hub) => hub.canonicalPath === path);
-      if (!state) continue;
-      const ids = new Set([...state.sections.map((section) => section.id), "faq", "cities"]);
-      assert.equal(ids.has(hash), true, href);
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      const internals = partsOf(city).filter((part) => part.kind === "internal");
+      const hrefs = internals.map((part) => (part.kind === "internal" ? part.href : ""));
+      assert.equal(hrefs.includes(`/mortgage/${fixture.state}`), true, fixture.city);
+      assert.equal(hrefs.includes(`/mortgage/${fixture.state}#programs`), true, fixture.city);
+      assert.equal(hrefs.includes(`/mortgage/${fixture.state}#closing`), true, fixture.city);
+      for (const href of hrefs) {
+        if (!href.startsWith("/")) continue;
+        const [path, hash] = href.split("#");
+        assert.equal(routes.has(path), true, href);
+        if (!hash) continue;
+        const state = getLiveStateHubs().find((hub) => hub.canonicalPath === path);
+        if (!state) continue;
+        const ids = new Set([...state.sections.map((section) => section.id), "faq", "cities"]);
+        assert.equal(ids.has(hash), true, href);
+      }
     }
   });
 
-  it("lists the Phoenix URL once in the sitemap and in static params", () => {
+  it("lists each city URL once in the sitemap and in static params", () => {
     const paths = sitemapPathsWithCities(
       SITEMAP_PATHS,
       MORTGAGE_INDEX_PATH,
       getLiveStateHubs().map((hub) => hub.canonicalPath),
     );
     const urls = paths.map((path) => absoluteUrl(path));
-    const phoenix = urls.filter((url) => url === "https://homeloanagents.com/mortgage/arizona/phoenix");
-    assert.deepEqual(phoenix, ["https://homeloanagents.com/mortgage/arizona/phoenix"]);
-    assert.deepEqual(generateStaticParams(), [{ state: "arizona", city: "phoenix" }]);
-    assert.deepEqual(cityStaticParams(), [{ state: "arizona", city: "phoenix" }]);
+    for (const fixture of FIXTURES) {
+      const url = `https://homeloanagents.com/mortgage/${fixture.state}/${fixture.city}`;
+      assert.deepEqual(
+        urls.filter((item) => item === url),
+        [url],
+      );
+    }
+    const params = [
+      { state: "arizona", city: "phoenix" },
+      { state: "arizona", city: "tucson" },
+      { state: "idaho", city: "boise" },
+    ];
+    assert.deepEqual(generateStaticParams(), params);
+    assert.deepEqual(cityStaticParams(), params);
   });
 
-  it("links Arizona down to Phoenix and Phoenix up through the breadcrumb", () => {
+  it("links state hubs down to cities and cities up through the breadcrumb", () => {
     const arizona = getStateHub("arizona");
+    const idaho = getStateHub("idaho");
     const texas = getStateHub("texas");
-    const phoenix = getCityHub("arizona", "phoenix");
-    assert.ok(arizona && texas && phoenix);
+    assert.ok(arizona && idaho && texas);
     const arizonaHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: arizona,
@@ -255,8 +359,17 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(arizonaHtml.includes('href="/mortgage/arizona/phoenix"'), true);
+    assert.equal(arizonaHtml.includes('href="/mortgage/arizona/tucson"'), true);
     assert.equal(arizonaHtml.includes("Cities in Arizona"), true);
     assert.equal(arizonaHtml.includes('href="#cities"'), true);
+    const idahoHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: idaho,
+        cities: getLiveCityHubsForState("idaho"),
+      }),
+    );
+    assert.equal(idahoHtml.includes('href="/mortgage/idaho/boise"'), true);
+    assert.equal(idahoHtml.includes("Cities in Idaho"), true);
     const texasHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: texas,
@@ -264,41 +377,64 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(texasHtml.includes("Cities in"), false);
-    const phoenixHtml = renderToStaticMarkup(
-      createElement(StateHubArticle, {
-        hub: phoenix,
-        eyebrow: phoenix.eyebrow,
-        crumbs: [
-          { label: "Home", href: "/" },
-          { label: "Mortgage", href: "/mortgage" },
-          { label: "Arizona", href: "/mortgage/arizona" },
-          { label: "Phoenix" },
-        ],
-      }),
-    );
-    const homeAt = phoenixHtml.indexOf(">Home<");
-    const mortgageAt = phoenixHtml.indexOf(">Mortgage<");
-    const arizonaAt = phoenixHtml.indexOf('href="/mortgage/arizona"');
-    const phoenixAt = phoenixHtml.indexOf('aria-current="page">Phoenix<');
-    assert.ok(homeAt >= 0 && mortgageAt > homeAt && arizonaAt > mortgageAt && phoenixAt > arizonaAt);
-    const jsonHtml = renderToStaticMarkup(
-      createElement(StateHubJsonLd, {
-        hub: phoenix,
-        canonicalPath: phoenix.canonicalPath,
-        crumbs: [
-          { name: "Home", href: "/" },
-          { name: "Mortgage", href: "/mortgage" },
-          { name: "Arizona", href: "/mortgage/arizona" },
-          { name: "Phoenix", href: phoenix.canonicalPath },
-        ],
-      }),
-    );
-    assert.equal(jsonHtml.includes("BreadcrumbList"), true);
-    assert.equal(jsonHtml.includes("FAQPage"), true);
-    assert.equal(jsonHtml.split('"@type":"ListItem"').length - 1, 4);
+
+    for (const fixture of FIXTURES) {
+      const city = getCityHub(fixture.state, fixture.city);
+      assert.ok(city);
+      const html = renderToStaticMarkup(
+        createElement(StateHubArticle, {
+          hub: city,
+          eyebrow: city.eyebrow,
+          crumbs: [
+            { label: "Home", href: "/" },
+            { label: "Mortgage", href: "/mortgage" },
+            { label: fixture.stateName, href: `/mortgage/${fixture.state}` },
+            { label: city.name },
+          ],
+        }),
+      );
+      const homeAt = html.indexOf(">Home<");
+      const mortgageAt = html.indexOf(">Mortgage<");
+      const stateAt = html.indexOf(`href="/mortgage/${fixture.state}"`);
+      const cityAt = html.indexOf(`aria-current="page">${city.name}<`);
+      assert.ok(homeAt >= 0 && mortgageAt > homeAt && stateAt > mortgageAt && cityAt > stateAt, fixture.city);
+      const jsonHtml = renderToStaticMarkup(
+        createElement(StateHubJsonLd, {
+          hub: city,
+          canonicalPath: city.canonicalPath,
+          crumbs: [
+            { name: "Home", href: "/" },
+            { name: "Mortgage", href: "/mortgage" },
+            { name: fixture.stateName, href: `/mortgage/${fixture.state}` },
+            { name: city.name, href: city.canonicalPath },
+          ],
+        }),
+      );
+      assert.equal(jsonHtml.includes("BreadcrumbList"), true, fixture.city);
+      assert.equal(jsonHtml.includes("FAQPage"), true, fixture.city);
+      assert.equal(jsonHtml.split('"@type":"ListItem"').length - 1, 4, fixture.city);
+    }
+
     const stateHtml = renderToStaticMarkup(createElement(StateHubJsonLd, { hub: arizona }));
     assert.equal(stateHtml.includes("State guides"), true);
     assert.equal(stateHtml.includes("Cities in"), false);
     assert.equal(stateHtml.split('"@type":"ListItem"').length - 1, 2);
+  });
+
+  it("keeps temporary-authority wording off future cities in those states", () => {
+    for (const city of getLiveCityHubs()) {
+      if (!TA_CODES.has(city.stateCode)) continue;
+      const json = JSON.stringify(city).toLowerCase();
+      for (const phrase of ["licensed in", "licensed to", "is licensed", "are licensed"]) {
+        assert.equal(json.includes(phrase), false, `${city.slug} ${phrase}`);
+      }
+      const spoken = [...city.lead, ...city.faqs.flatMap((faq) => faq.a)];
+      for (const part of spoken) {
+        if (part.kind !== "text") continue;
+        const lower = part.text.toLowerCase();
+        if (!lower.includes("mark") && !lower.includes("originator")) continue;
+        assert.equal(lower.includes("licensed"), false, part.text);
+      }
+    }
   });
 });
