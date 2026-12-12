@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { FaqSection } from "@/components/FaqSection";
 import { HubIcon } from "@/components/HubIcon";
 import { APPLY_LINK_PROPS, APPLY_URL, UFF_CONSUMER_PHONE_TEL, linkTargetProps } from "@/lib/constants";
+import type { CityHub } from "@/lib/cityHubs";
 import {
   CALLBACK_MICROCOPY,
   HUB_LOOKUPS,
@@ -174,14 +175,55 @@ function plainAnswer(parts: RichPart[]): string {
     .join("");
 }
 
-export function StateHubJsonLd({ hub }: { hub: StateHub }) {
+export type ArticleHub = Pick<StateHub, "name" | "h1" | "lead" | "sections" | "faqs" | "faqTitle"> &
+  Partial<
+    Pick<
+      StateHub,
+      | "hero"
+      | "intro"
+      | "highlights"
+      | "license"
+      | "programs"
+      | "programsNote"
+      | "pullQuote"
+      | "closingCosts"
+      | "steps"
+    >
+  > & { canonicalPath?: string };
+
+type Crumb = { label: string; href?: string };
+type JsonCrumb = { name: string; href: string };
+
+function crumbUrl(href: string): string {
+  if (href.startsWith("http")) return href;
+  if (href === "/") return SITE;
+  return `${SITE}${href}`;
+}
+
+export function StateHubJsonLd({
+  hub,
+  crumbs,
+  canonicalPath,
+}: {
+  hub: Pick<StateHub, "name" | "faqs"> & { canonicalPath?: string };
+  crumbs?: JsonCrumb[];
+  canonicalPath?: string;
+}) {
+  const path = canonicalPath ?? hub.canonicalPath ?? "";
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "State guides", item: `${SITE}/mortgage` },
-      { "@type": "ListItem", position: 2, name: hub.name, item: `${SITE}${hub.canonicalPath}` },
-    ],
+    itemListElement: crumbs
+      ? crumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumbUrl(crumb.href),
+        }))
+      : [
+          { "@type": "ListItem", position: 1, name: "State guides", item: `${SITE}/mortgage` },
+          { "@type": "ListItem", position: 2, name: hub.name, item: `${SITE}${path}` },
+        ],
   };
   const faq = {
     "@context": "https://schema.org",
@@ -214,9 +256,51 @@ export function indexStatusTag(hub: StateHub): string {
   return "Licensed";
 }
 
-export function StateHubArticle({ hub }: { hub: StateHub }) {
+function CitiesSection({ stateName, cities }: { stateName: string; cities: CityHub[] }) {
+  return (
+    <section className="sh-section" id="cities">
+      <h2 className="sh-h2">
+        <span className="sh-ico">
+          <HubIcon name="map" />
+        </span>
+        Cities in {stateName}
+      </h2>
+      <p>
+        Local guides for cities in {stateName}, with county loan limits, local news that can matter to buyers, and
+        closing customs.
+      </p>
+      <div className="sh-index-grid">
+        {cities.map((city) => (
+          <Link className="sh-scard" href={city.canonicalPath} key={city.slug}>
+            <StateCardImage image={city.hero} />
+            <div className="sh-scard-body">
+              <span className="tag">City guide</span>
+              <h3>{city.indexLabel}</h3>
+              <p>{city.indexSummary}</p>
+              <span className="go">Read the {city.name} guide</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function StateHubArticle({
+  hub,
+  eyebrow,
+  crumbs,
+  cities,
+}: {
+  hub: ArticleHub;
+  eyebrow?: string;
+  crumbs?: Crumb[];
+  cities?: CityHub[];
+}) {
+  const cityList = cities ?? [];
   const toc = [
     ...hub.sections.filter((section) => section.id !== "talk"),
+    ...(cityList.length > 0 ? [{ id: "cities", heading: `Cities in ${hub.name}` }] : []),
     { id: "faq", heading: hub.faqTitle },
   ];
 
@@ -229,13 +313,31 @@ export function StateHubArticle({ hub }: { hub: StateHub }) {
       ) : null}
       <div className="sh-col">
         <header className="sh-head">
-          <nav className="sh-crumbs" aria-label="Breadcrumb">
-            <Link href="/mortgage">State guides</Link>
-            <span aria-hidden>/</span>
-            <span>{hub.name}</span>
-          </nav>
+          {crumbs ? (
+            <nav className="sh-crumbs" aria-label="Breadcrumb">
+              {crumbs.map((crumb, index) => {
+                const last = index === crumbs.length - 1;
+                return (
+                  <Fragment key={`${crumb.label}-${index}`}>
+                    {index > 0 ? <span aria-hidden>/</span> : null}
+                    {last || !crumb.href ? (
+                      <span aria-current={last ? "page" : undefined}>{crumb.label}</span>
+                    ) : (
+                      <Link href={crumb.href}>{crumb.label}</Link>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </nav>
+          ) : (
+            <nav className="sh-crumbs" aria-label="Breadcrumb">
+              <Link href="/mortgage">State guides</Link>
+              <span aria-hidden>/</span>
+              <span>{hub.name}</span>
+            </nav>
+          )}
           <p className="sh-eyebrow">
-            <HubIcon name="pin" /> {hub.name} state guide
+            <HubIcon name="pin" /> {eyebrow ?? `${hub.name} state guide`}
           </p>
           <h1 className="sh-h1">
             <EmphasizedH1 text={hub.h1} />
@@ -278,7 +380,9 @@ export function StateHubArticle({ hub }: { hub: StateHub }) {
           {hub.sections.map((section) => {
             if (section.id === "talk") {
               return (
-                <section className="sh-cta" id="talk" key="talk">
+                <Fragment key="talk">
+                  {cityList.length > 0 ? <CitiesSection stateName={hub.name} cities={cityList} /> : null}
+                <section className="sh-cta" id="talk">
                   <h2>{section.heading}</h2>
                   {section.blocks.map((block, index) => {
                     if (block.kind !== "p") return null;
@@ -300,6 +404,7 @@ export function StateHubArticle({ hub }: { hub: StateHub }) {
                   <CtaRow mint />
                   <p className="sh-micro">{TALK_MICROCOPY}</p>
                 </section>
+                </Fragment>
               );
             }
 

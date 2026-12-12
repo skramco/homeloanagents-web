@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HeroPreload, StateHubArticle, StateHubJsonLd } from "@/components/StateHubArticle";
+import { getLiveCityHubsForState } from "@/lib/cityHubs";
 import { getLiveStateHubs, getStateHub } from "@/lib/stateHubs";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,7 +43,7 @@ export default async function StateHubPage({ params }: StatePageProps) {
     <>
       {hub.hero ? <HeroPreload hero={hub.hero} /> : null}
       <StateHubJsonLd hub={hub} />
-      <StateHubArticle hub={hub} />
+      <StateHubArticle hub={hub} cities={getLiveCityHubsForState(hub.slug)} />
     </>
   );
 }

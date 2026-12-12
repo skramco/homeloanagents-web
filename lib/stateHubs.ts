@@ -94,25 +94,25 @@ export type StateHub = {
   steps?: { title: string; text: string }[];
 };
 
-const NMLS_COMPANY = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
-const NMLS_INDIVIDUAL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
+export const NMLS_COMPANY = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
+export const NMLS_INDIVIDUAL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
 const FHFA_2026 =
   "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026";
 const FHFA_2027 =
   "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027";
-const FHFA_COUNTY = "https://www.fhfa.gov/data/conforming-loan-limit";
+export const FHFA_COUNTY = "https://www.fhfa.gov/data/conforming-loan-limit";
 const FHFA_CLL = "https://www.fhfa.gov/CLL";
 const HUD_LOOKUP = "https://entp.hud.gov/idapp/html/hicostlook.cfm";
 
-function text(value: string): RichPart {
+export function text(value: string): RichPart {
   return { kind: "text", text: value };
 }
 
-function external(href: string, label = href): RichPart {
+export function external(href: string, label = href): RichPart {
   return { kind: "external", href, label };
 }
 
-function internal(href: string, label: string): RichPart {
+export function internal(href: string, label: string): RichPart {
   return { kind: "internal", href, label };
 }
 
