@@ -55,6 +55,7 @@ export const NOT_IN_SITEMAP: Record<string, string> = {
   "/why-homeloanagents": "redirects to /pricing#why (next.config.ts)",
   "/mortgage": "added with the state hubs",
   "/mortgage/[state]": "added with the state hubs",
+  "/mortgage/[state]/[city]": "added with the city hubs",
 };
 
 /** Bump when page content changes in a way worth recrawling. */
