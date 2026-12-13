@@ -1329,16 +1329,10 @@ const spokane: CityHub = {
   ],
   hero: {
     base: "/images/cities/spokane-hero",
-    focal: { x: 40, y: 50 },
-    credit:
-      "Downtown Spokane from the air. Photo by Quintin Soloviev, CC BY 4.0, via Wikimedia Commons. Cropped, resized and retouched to blur commercial lettering.",
-    source: {
-      kind: "wikimedia",
-      url: "https://commons.wikimedia.org/wiki/File:Spokane,_Washington_skyline.jpg",
-      author: "Quintin Soloviev",
-      license: "CC BY 4.0",
-    },
-    alt: "Aerial view of downtown Spokane in daylight, with a concrete arch bridge over the Spokane River, brick and glass buildings, and hills under a cloudy sky in the distance",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Spokane neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Craftsman home with a stone porch and pine trees on a quiet Spokane street at golden hour",
   },
   highlights: [
     {
@@ -1669,16 +1663,10 @@ const siouxFalls: CityHub = {
   ],
   hero: {
     base: "/images/cities/siouxfalls-hero",
-    focal: { x: 50, y: 60 },
-    credit:
-      "Falls Park and downtown Sioux Falls in March 2023. Photo by Maxpower2727, CC BY-SA 4.0, via Wikimedia Commons. Cropped and resized.",
-    source: {
-      kind: "wikimedia",
-      url: "https://commons.wikimedia.org/wiki/File:Sioux_Falls_Skyline_and_Falls_Park_03-20-23.jpg",
-      author: "Maxpower2727",
-      license: "CC BY-SA 4.0",
-    },
-    alt: "Snow and ice on the pink quartzite falls of the Big Sioux River in Falls Park, with downtown buildings and construction cranes behind under a clear blue sky",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Sioux Falls neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Cream Prairie-style home with a stone porch on a tree-lined Sioux Falls street at sunset",
   },
   highlights: [
     {

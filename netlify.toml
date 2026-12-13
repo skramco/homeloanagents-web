@@ -7,3 +7,4 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+# 2026-12-13: redeploy to flush stale Durable Cache 404 on /mortgage/washington/spokane
