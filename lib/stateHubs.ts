@@ -39,7 +39,7 @@ export type HubImage = {
   alt: string;
   focal: { x: number; y: number };
   credit: string;
-  source: { kind: "generated" | "unsplash" | "pexels" | "owned"; url?: string; author?: string; license: string };
+  source: { kind: "generated" | "unsplash" | "pexels" | "owned" | "wikimedia"; url?: string; author?: string; license: string };
 };
 
 export type HubHighlight = { icon: IconName; title: string; text: string };
