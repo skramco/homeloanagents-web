@@ -53,6 +53,8 @@ type Fixture = {
   licenseMarker: string;
   forbiddenLo: string;
   hrefs: string[];
+  /** Hero and og file slug. Defaults to the city URL slug. */
+  imageSlug?: string;
 };
 
 const FIXTURES: Fixture[] = [
@@ -113,6 +115,43 @@ const FIXTURES: Fixture[] = [
       "https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH32/SECT31-3205/",
     ],
   },
+  {
+    state: "washington",
+    city: "spokane",
+    stateName: "Washington",
+    county: "Spokane",
+    licenseMarker: "CL-34381",
+    forbiddenLo: "MLO-1192984",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.solstice.com/us/en/news-events/press-releases/2025/12/solstice-advanced-materials-spokane-expansion-semiconductor-innovation",
+      "https://www.spokanerealtors.com/Market%20Activity/market-activity-1226.pdf",
+      "https://heretohome.org/loans/home-advantage/",
+      "https://heretohome.org/downpayment-assistance/",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=36.18.010",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=82.45",
+      "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax",
+    ],
+  },
+  {
+    state: "south-dakota",
+    city: "sioux-falls",
+    stateName: "South Dakota",
+    county: "Minnehaha",
+    licenseMarker: "34381.ML",
+    forbiddenLo: "1192984.MLO",
+    imageSlug: "siouxfalls",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://siouxfallschamber.com/sioux-falls-facility-takes-shape-as-cj-schwans-builds-for-the-future/",
+      "https://rase-inc.org/market-data-news",
+      "https://www.sdhousing.org/ready-to-buy/first-time-homebuyer",
+      "https://www.sdhousing.org/ready-to-buy/available-programs/downpayment-assistance",
+      "https://www.sdhousing.org/ready-to-buy/find-a-lender",
+      "https://www.siouxfalls.gov/housing",
+      "https://sdlegislature.gov/Statutes/43-4-21",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -145,9 +184,10 @@ function knownRoutes(): Set<string> {
   ]);
 }
 
-function assertImages(city: CityHub) {
-  const base = `public${city.hero.base}`;
-  assert.equal(existsSync(`public/images/cities/${city.slug}-og.jpg`), true, city.slug);
+function assertImages(city: CityHub, imageSlug = city.slug) {
+  const base = `public/images/cities/${imageSlug}-hero`;
+  assert.equal(city.hero.base, `/images/cities/${imageSlug}-hero`, city.slug);
+  assert.equal(existsSync(`public/images/cities/${imageSlug}-og.jpg`), true, city.slug);
   for (const width of WIDE) {
     assert.equal(existsSync(`${base}-wide-${width}.avif`), true, `${city.slug} wide ${width}`);
     assert.equal(existsSync(`${base}-wide-${width}.webp`), true, `${city.slug} wide ${width}`);
@@ -163,17 +203,22 @@ function assertImages(city: CityHub) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, and Boise as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, and Sioux Falls as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
     assert.ok(getCityHub("idaho", "boise"));
+    assert.ok(getCityHub("washington", "spokane"));
+    assert.ok(getCityHub("south-dakota", "sioux-falls"));
     assert.equal(getCityHub("idaho", "tucson"), undefined);
     assert.equal(getCityHub("arizona", "boise"), undefined);
     assert.equal(getCityHub("california", "boise"), undefined);
+    assert.equal(getCityHub("washington", "sioux-falls"), undefined);
+    assert.equal(getCityHub("south-dakota", "spokane"), undefined);
+    assert.equal(getCityHub("idaho", "spokane"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -181,6 +226,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("idaho").map((city) => city.slug),
       ["boise"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("washington").map((city) => city.slug),
+      ["spokane"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("south-dakota").map((city) => city.slug),
+      ["sioux-falls"],
     );
     assert.deepEqual(getLiveCityHubsForState("texas"), []);
   });
@@ -201,7 +254,7 @@ describe("city hubs", () => {
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
       assert.ok(city);
-      assertImages(city);
+      assertImages(city, fixture.imageSlug ?? fixture.city);
     }
   });
 
@@ -232,7 +285,8 @@ describe("city hubs", () => {
       assert.equal(json.includes("Clozable"), false);
       assert.equal(json.includes("100520774"), false);
       assert.equal(/\(?855\)?[\s.-]?\d{3}/.test(json), false, city.slug);
-      assert.equal(json.includes("%"), false);
+      // Href values can contain percent-encoding (the Spokane REALTORS PDF). Visible copy cannot.
+      assert.equal(json.replace(/"href":"[^"]*"/g, "").includes("%"), false);
       assert.equal(json.includes("APR"), false);
       assert.equal(json.toLowerCase().includes("guarantee"), false);
       assert.equal(json.toLowerCase().includes("lowest"), false);
@@ -342,6 +396,8 @@ describe("city hubs", () => {
       { state: "arizona", city: "phoenix" },
       { state: "arizona", city: "tucson" },
       { state: "idaho", city: "boise" },
+      { state: "washington", city: "spokane" },
+      { state: "south-dakota", city: "sioux-falls" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -370,6 +426,26 @@ describe("city hubs", () => {
     );
     assert.equal(idahoHtml.includes('href="/mortgage/idaho/boise"'), true);
     assert.equal(idahoHtml.includes("Cities in Idaho"), true);
+    const washington = getStateHub("washington");
+    const southDakota = getStateHub("south-dakota");
+    assert.ok(washington && southDakota);
+    const washingtonHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: washington,
+        cities: getLiveCityHubsForState("washington"),
+      }),
+    );
+    assert.equal(washingtonHtml.includes('href="/mortgage/washington/spokane"'), true);
+    assert.equal(washingtonHtml.includes("Cities in Washington"), true);
+    assert.equal(washingtonHtml.includes('href="#cities"'), true);
+    const southDakotaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: southDakota,
+        cities: getLiveCityHubsForState("south-dakota"),
+      }),
+    );
+    assert.equal(southDakotaHtml.includes('href="/mortgage/south-dakota/sioux-falls"'), true);
+    assert.equal(southDakotaHtml.includes("Cities in South Dakota"), true);
     const texasHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: texas,
@@ -419,6 +495,29 @@ describe("city hubs", () => {
     assert.equal(stateHtml.includes("State guides"), true);
     assert.equal(stateHtml.includes("Cities in"), false);
     assert.equal(stateHtml.split('"@type":"ListItem"').length - 1, 2);
+  });
+
+  it("credits Wikimedia Commons photos on Spokane and Sioux Falls", () => {
+    for (const pair of [
+      ["washington", "spokane", "CC BY 4.0"],
+      ["south-dakota", "sioux-falls", "CC BY-SA 4.0"],
+    ] as const) {
+      const city = getCityHub(pair[0], pair[1]);
+      assert.ok(city);
+      assert.equal(city.hero.source.kind, "wikimedia");
+      assert.ok(city.hero.source.author);
+      assert.equal(city.hero.source.url?.startsWith("https://commons.wikimedia.org/wiki/File:"), true);
+      assert.equal(city.hero.credit.includes("Wikimedia Commons"), true);
+      assert.equal(city.hero.credit.includes(pair[2]), true);
+    }
+    for (const pair of [
+      ["arizona", "phoenix"],
+      ["arizona", "tucson"],
+      ["idaho", "boise"],
+    ] as const) {
+      const city = getCityHub(pair[0], pair[1]);
+      assert.equal(city?.hero.source.kind, "generated");
+    }
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {

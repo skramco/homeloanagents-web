@@ -59,6 +59,22 @@ const TUCSON_DPA =
   "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Housing-Assistance/Down-Payment-Assistance-Program";
 const CIC_DPA = "https://cictucson.org/downpayment-assistance/";
 const PIMA_OWNER = "https://www.pima.gov/home-owner-resources";
+const SOLSTICE_RELEASE =
+  "https://www.solstice.com/us/en/news-events/press-releases/2025/12/solstice-advanced-materials-spokane-expansion-semiconductor-innovation";
+const SPOKANE_MARKET = "https://www.spokanerealtors.com/Market%20Activity/market-activity-1226.pdf";
+const WA_HOME_ADVANTAGE = "https://heretohome.org/loans/home-advantage/";
+const WA_DPA = "https://heretohome.org/downpayment-assistance/";
+const RCW_3618010 = "https://app.leg.wa.gov/RCW/default.aspx?cite=36.18.010";
+const RCW_8245 = "https://app.leg.wa.gov/RCW/default.aspx?cite=82.45";
+const WA_REET = "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax";
+const CHAMBER_SCHWAN =
+  "https://siouxfallschamber.com/sioux-falls-facility-takes-shape-as-cj-schwans-builds-for-the-future/";
+const RASE_MARKET = "https://rase-inc.org/market-data-news";
+const SD_FIRST_TIME = "https://www.sdhousing.org/ready-to-buy/first-time-homebuyer";
+const SD_DPA = "https://www.sdhousing.org/ready-to-buy/available-programs/downpayment-assistance";
+const SD_FIND_LENDER = "https://www.sdhousing.org/ready-to-buy/find-a-lender";
+const SIOUX_FALLS_HOUSING = "https://www.siouxfalls.gov/housing";
+const SD_43_4_21 = "https://sdlegislature.gov/Statutes/43-4-21";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -1284,7 +1300,667 @@ const tucson: CityHub = {
   ],
 };
 
-const cityHubs: CityHub[] = [phoenix, tucson, boise];
+const spokane: CityHub = {
+  live: true,
+  slug: "spokane",
+  stateSlug: "washington",
+  stateCode: "WA",
+  stateName: "Washington",
+  name: "Spokane",
+  title: "Spokane, Washington home loans",
+  description:
+    "Spokane, WA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Spokane County loan limits and local context.",
+  canonicalPath: cityHubPath("washington", "spokane"),
+  h1: "Spokane home loans with HomeLoanAgents",
+  eyebrow: "Spokane, Washington city guide",
+  indexLabel: "Spokane home loans",
+  indexSummary:
+    "Solstice's Spokane Valley expansion, Spokane County loan limits, Washington program links, and closing customs for Spokane buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Spokane area for a new job, buying a first home near the river, or thinking about a refinance after years in the same house. This guide covers what is happening in Spokane Valley, how Spokane County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Washington mortgage loan originator. If you are buying a home in the Spokane area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/spokane-hero",
+    focal: { x: 40, y: 50 },
+    credit:
+      "Downtown Spokane from the air. Photo by Quintin Soloviev, CC BY 4.0, via Wikimedia Commons. Cropped, resized and retouched to blur commercial lettering.",
+    source: {
+      kind: "wikimedia",
+      url: "https://commons.wikimedia.org/wiki/File:Spokane,_Washington_skyline.jpg",
+      author: "Quintin Soloviev",
+      license: "CC BY 4.0",
+    },
+    alt: "Aerial view of downtown Spokane in daylight, with a concrete arch bridge over the Spokane River, brick and glass buildings, and hills under a cloudy sky in the distance",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Washington consumer loan company license",
+      text: "United Fidelity Funding Corp. holds a Consumer Loan Company License issued by the Washington Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Solstice in Spokane Valley",
+      text: "Solstice says its Spokane Valley expansion is expected to double sputtering target capacity by the end of 2029.",
+    },
+    {
+      icon: "map",
+      title: "Spokane County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Spokane-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Washington MLO number via HUB_LO_OVERRIDE. City pages stay NMLS-only.
+  license: hubLicenseCard("WA").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Spokane FAQs",
+  sections: [
+    workingWithSection("Washington", "washington"),
+    {
+      id: "solstice",
+      heading: "Solstice and Spokane Valley: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Solstice Advanced Materials said on Dec. 2, 2025 that it had broken ground on an expansion of its electronic materials facility in Spokane Valley, Washington, according to its ",
+            ),
+            external(SOLSTICE_RELEASE, "Solstice press release"),
+            text(
+              ". Solstice says the facility's current production capacity for sputtering targets is expected to double by the end of 2029, and that it plans to add over 80 new positions.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Solstice describes sputtering targets as vital for producing the interconnects in advanced logic and memory chips, and says the project includes investments to upskill technicians. Every figure and date here is Solstice's own projection or schedule, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? An expansion like this can bring new residents to the Spokane area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Spokane area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Spokane areas, nearby cities, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Spokane REALTORS groups Spokane County sales into regions in its monthly residential report, including Downtown, North, South, Valley, and West Plains, according to its ",
+            ),
+            external(SPOKANE_MARKET, "November 2026 residential report"),
+            text(
+              ". These are the association's reporting regions, not official neighborhood boundaries, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Spokane is in Spokane County. A listing with a Spokane mailing address can fall in a different city, in a nearby community such as Spokane Valley, or in unincorporated county land, which can change which services, taxes, and rules apply. FHFA's county list also places Spokane County and Stevens County in one metro area, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Spokane-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Spokane area housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Spokane REALTORS reported 357 closed sales of single-family homes on less than one acre, including condominiums, in November 2026, with 1,387 properties for sale at the end of the month and 3.9 months of supply (",
+            ),
+            external(SPOKANE_MARKET, "Spokane REALTORS, November 2026 residential report"),
+            text(
+              ", closed sales reported through Dec. 6, 2026). That is one source's snapshot of one month for one county, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Spokane County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Spokane is in Spokane County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Spokane County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Spokane area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Spokane purchase usually moves through the same steps as elsewhere in Washington: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Washington State Housing Finance Commission offers first-mortgage programs such as ",
+            ),
+            external(WA_HOME_ADVANTAGE, "Home Advantage"),
+            text(" and House Key Opportunity, and "),
+            external(WA_DPA, "down payment assistance"),
+            text(
+              " options, through lenders it has authorized. HomeLoanAgents does not claim on this page to be a Commission participating lender. See the ",
+            ),
+            internal("/mortgage/washington#programs", "Washington programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Spokane County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Spokane from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Spokane"),
+    costSection(),
+    howSection("Spokane"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Spokane County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Washington purchases typically close in escrow with a title company or escrow agent. After closing, the deed and deed of trust are recorded with the county auditor, the county recording officer, who for Spokane County is the Spokane County Auditor. County auditor fees are set by ",
+            ),
+            external(RCW_3618010, "RCW 36.18.010"),
+            text(", and the real estate excise tax is imposed under "),
+            external(RCW_8245, "chapter 82.45 RCW"),
+            text(" and described on the "),
+            external(WA_REET, "Washington Department of Revenue real estate excise tax page"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/washington#closing", "Washington state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Solstice, Spokane County housing activity, and loan limits come from these sources, read on Dec. 13, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                SOLSTICE_RELEASE,
+                "Solstice Advanced Materials, press release on breaking ground on its Spokane Valley expansion",
+              ),
+            ],
+            [external(SPOKANE_MARKET, "Spokane REALTORS, November 2026 residential report")],
+            [external(WA_HOME_ADVANTAGE, "Washington State Housing Finance Commission, Home Advantage")],
+            [
+              external(
+                WA_DPA,
+                "Washington State Housing Finance Commission, down payment assistance",
+              ),
+            ],
+            [external(RCW_3618010, "RCW 36.18.010")],
+            [external(RCW_8245, "Chapter 82.45 RCW")],
+            [external(WA_REET, "Washington Department of Revenue, real estate excise tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Spokane"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Spokane?",
+      a: [
+        text(
+          "Yes, in Washington. United Fidelity Funding Corp. d/b/a UFF West Funding Corp., powered by United Fidelity Funding Corp., NMLS #34381, holds a Consumer Loan Company License, No. CL-34381, issued by the Washington Department of Financial Institutions. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Spokane?",
+      a: [
+        text(
+          "Spokane is in Spokane County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does Solstice's expansion change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Spokane area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Spokane property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const siouxFalls: CityHub = {
+  live: true,
+  slug: "sioux-falls",
+  stateSlug: "south-dakota",
+  stateCode: "SD",
+  stateName: "South Dakota",
+  name: "Sioux Falls",
+  title: "Sioux Falls, South Dakota home loans",
+  description:
+    "Sioux Falls, SD home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Minnehaha County loan limits and local context.",
+  canonicalPath: cityHubPath("south-dakota", "sioux-falls"),
+  h1: "Sioux Falls home loans with HomeLoanAgents",
+  eyebrow: "Sioux Falls, South Dakota city guide",
+  indexLabel: "Sioux Falls home loans",
+  indexSummary:
+    "CJ Schwan's Foundation Park plant, Minnehaha County loan limits, South Dakota Housing program links, and closing customs for Sioux Falls buyers and homeowners.",
+  intro:
+    "Maybe you are moving to Sioux Falls for a new job, buying a first home near the falls, or thinking about a refinance after years in the same house. This guide covers what is happening in northwest Sioux Falls, how Minnehaha County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Sioux Falls area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/siouxfalls-hero",
+    focal: { x: 50, y: 60 },
+    credit:
+      "Falls Park and downtown Sioux Falls in March 2023. Photo by Maxpower2727, CC BY-SA 4.0, via Wikimedia Commons. Cropped and resized.",
+    source: {
+      kind: "wikimedia",
+      url: "https://commons.wikimedia.org/wiki/File:Sioux_Falls_Skyline_and_Falls_Park_03-20-23.jpg",
+      author: "Maxpower2727",
+      license: "CC BY-SA 4.0",
+    },
+    alt: "Snow and ice on the pink quartzite falls of the Big Sioux River in Falls Park, with downtown buildings and construction cranes behind under a clear blue sky",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "South Dakota mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking.",
+    },
+    {
+      icon: "calendar",
+      title: "CJ Schwan's in Sioux Falls",
+      text: "The Chamber says a nearly 400,000-square-foot plant is moving toward a 2027 opening in Foundation Park.",
+    },
+    {
+      icon: "map",
+      title: "Minnehaha County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Sioux Falls-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("SD"),
+  faqTitle: "Sioux Falls FAQs",
+  sections: [
+    workingWithSection("South Dakota", "south-dakota"),
+    {
+      id: "foundation-park",
+      heading: "CJ Schwan's and Foundation Park: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Greater Sioux Falls Chamber of Commerce reported on Nov. 11, 2026 that CJ Schwan's is moving toward the opening of a nearly 400,000-square-foot production facility in Foundation Park in northwest Sioux Falls in 2027, according to the Chamber's ",
+            ),
+            external(CHAMBER_SCHWAN, "article"),
+            text(
+              ". The Chamber says that once operational the facility is expected to employ approximately 650 people in positions spanning production, engineering, maintenance, automation and other skilled manufacturing roles.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Chamber says the plant will produce egg rolls and dumplings, that construction should be largely completed by year's end, and that commissioning and testing will follow. Every job figure and date here is the Chamber's report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A project like this can bring new residents to the Sioux Falls area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Sioux Falls area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Sioux Falls, nearby counties, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Sioux Falls is in Minnehaha County. FHFA's county list places Minnehaha, Lincoln, McCook, and Turner counties in South Dakota in one metro area with the same conforming limits, so confirm the property county before you rely on a loan limit or a quote. A listing with a Sioux Falls mailing address can fall in a different city or in unincorporated county land, which can change which services, taxes, and rules apply.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Sioux Falls-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Sioux Falls area housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The REALTOR\u00ae Association of the Sioux Empire reported 430 new listings and inventory of 1,661 in November 2026, with days on market of 98 (",
+            ),
+            external(RASE_MARKET, "REALTOR\u00ae Association of the Sioux Empire, November 2026 housing market statistics"),
+            text(
+              ", report dated Dec. 4, 2026). That is one source's snapshot of one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Minnehaha County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Sioux Falls is in Minnehaha County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Minnehaha County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Sioux Falls area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Sioux Falls purchase usually moves through the same steps as elsewhere in South Dakota: a purchase contract, a title company handling the closing, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("The South Dakota Housing Development Authority (South Dakota Housing) offers a "),
+            external(SD_FIRST_TIME, "First-Time Homebuyer Program"),
+            text(" and "),
+            external(SD_DPA, "downpayment assistance"),
+            text(
+              " through participating lenders. HomeLoanAgents does not claim on this page to be a South Dakota Housing participating lender. See the ",
+            ),
+            internal("/mortgage/south-dakota#programs", "South Dakota programs section"),
+            text(" and South Dakota Housing's "),
+            external(SD_FIND_LENDER, "find a lender page"),
+            text(", and check each program's rules yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Sioux Falls Housing division, part of Planning and Development Services, lists income-based housing programs on its ",
+            ),
+            external(SIOUX_FALLS_HOUSING, "Housing Programs page"),
+            text(
+              ". Eligibility is set by the City and requires income verification. Rules change, so confirm them with the City. We are not connected to those programs.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Sioux Falls from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Sioux Falls"),
+    costSection(),
+    howSection("Sioux Falls"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Minnehaha County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A title company commonly handles a South Dakota purchase, including title insurance and recording. After closing, the deed and mortgage are recorded with the register of deeds in the county where the property is located. South Dakota imposes a real estate transfer fee, paid by the grantor, under ",
+            ),
+            external(SD_43_4_21, "South Dakota Codified Law 43-4-21"),
+            text(
+              ", and this page does not quote a fee. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/south-dakota#closing", "South Dakota state guide"),
+            text(
+              ". Your title company or the county register of deeds can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about CJ Schwan's, Sioux Falls housing activity, and loan limits come from these sources, read on Dec. 13, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                CHAMBER_SCHWAN,
+                "Greater Sioux Falls Chamber of Commerce, Sioux Falls facility takes shape as CJ Schwan's builds for the future",
+              ),
+            ],
+            [external(RASE_MARKET, "REALTOR Association of the Sioux Empire, market data and news")],
+            [external(SD_FIRST_TIME, "South Dakota Housing, First-Time Homebuyer Program")],
+            [external(SD_DPA, "South Dakota Housing, downpayment assistance")],
+            [external(SD_FIND_LENDER, "South Dakota Housing, find a lender")],
+            [external(SIOUX_FALLS_HOUSING, "City of Sioux Falls, Housing Programs")],
+            [external(SD_43_4_21, "South Dakota Codified Law 43-4-21")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Sioux Falls"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Sioux Falls?",
+      a: [
+        text(
+          "Yes, in South Dakota. United Fidelity Funding Corp. holds a South Dakota Mortgage Lender License, No. 34381.ML, issued by the South Dakota Division of Banking, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Sioux Falls?",
+      a: [
+        text(
+          "Sioux Falls is in Minnehaha County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Lincoln County shows the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the CJ Schwan's plant change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to Sioux Falls for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Sioux Falls property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls];
 
 export function getLiveCityHubs(): CityHub[] {
   return cityHubs.filter((city) => city.live);
