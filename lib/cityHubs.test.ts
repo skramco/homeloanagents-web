@@ -497,27 +497,25 @@ describe("city hubs", () => {
     assert.equal(stateHtml.split('"@type":"ListItem"').length - 1, 2);
   });
 
-  it("credits Wikimedia Commons photos on Spokane and Sioux Falls", () => {
+  it("marks live city heroes as generated images", () => {
     for (const pair of [
-      ["washington", "spokane", "CC BY 4.0"],
-      ["south-dakota", "sioux-falls", "CC BY-SA 4.0"],
+      ["arizona", "phoenix", "Illustrative Phoenix neighborhood. AI-generated image."],
+      ["arizona", "tucson", "Illustrative Tucson neighborhood. AI-generated image."],
+      ["idaho", "boise", "Illustrative Boise neighborhood. AI-generated image."],
+      ["washington", "spokane", "Illustrative Spokane neighborhood. AI-generated image."],
+      ["south-dakota", "sioux-falls", "Illustrative Sioux Falls neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
-      assert.equal(city.hero.source.kind, "wikimedia");
-      assert.ok(city.hero.source.author);
-      assert.equal(city.hero.source.url?.startsWith("https://commons.wikimedia.org/wiki/File:"), true);
-      assert.equal(city.hero.credit.includes("Wikimedia Commons"), true);
-      assert.equal(city.hero.credit.includes(pair[2]), true);
+      assert.equal(city.hero.source.kind, "generated");
+      assert.equal(city.hero.source.license, "Generated for HomeLoanAgents");
+      assert.equal(city.hero.credit, pair[2]);
+      assert.equal(city.hero.credit.includes("Wikimedia Commons"), false);
     }
-    for (const pair of [
-      ["arizona", "phoenix"],
-      ["arizona", "tucson"],
-      ["idaho", "boise"],
-    ] as const) {
-      const city = getCityHub(pair[0], pair[1]);
-      assert.equal(city?.hero.source.kind, "generated");
-    }
+    const spokane = getCityHub("washington", "spokane");
+    const siouxFalls = getCityHub("south-dakota", "sioux-falls");
+    assert.deepEqual(spokane?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(siouxFalls?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
