@@ -75,6 +75,35 @@ const SD_DPA = "https://www.sdhousing.org/ready-to-buy/available-programs/downpa
 const SD_FIND_LENDER = "https://www.sdhousing.org/ready-to-buy/find-a-lender";
 const SIOUX_FALLS_HOUSING = "https://www.siouxfalls.gov/housing";
 const SD_43_4_21 = "https://sdlegislature.gov/Statutes/43-4-21";
+const EAU_CLAIRE_EDC =
+  "https://eauclaire-wi.com/abf-ingredients-selects-eau-claire-for-major-expansion/";
+const MOMENTUM_WEST =
+  "https://www.momentumwest.org/news-and-media/p/item/70435/ohly-breaks-ground-on-274m-north-american-hub";
+const EAU_CLAIRE_MAP =
+  "https://www.eauclairewi.gov/DocumentCenter/View/1038/Map-of-Existing-Neighborhood-Associations-PDF";
+const EAU_CLAIRE_DIRECTORY =
+  "https://www.eauclairewi.gov/BusinessDirectoryII.aspx?lngBusinessCategoryID=28";
+const CENSUS_WI_PLACES =
+  "https://www2.census.gov/programs-surveys/economic-census/2007/guidance/geonotes/wi/wisconsin-places.pdf";
+const REALTOR_EAU_CLAIRE =
+  "https://www.realtor.com/news/local/eau-claire-wi/real-estate-market-eau-claire-wi-november-2026/";
+const WHEDA_PROGRAMS =
+  "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs";
+const WHEDA_LENDERS = "https://www.wheda.com/home-buyers/find-a-wheda-lender/";
+const EAU_CLAIRE_DEEDS = "https://www.eauclairecounty.gov/departments/register_of_deeds/";
+const WIS_STAT_5943 = "https://docs.legis.wisconsin.gov/statutes/statutes/59/iv/43";
+const WI_RETR = "https://www.revenue.wi.gov/Pages/RETr/Home.aspx";
+const KTVZ_LONZA = "https://ktvz.com/news/2026/09/14/new-article-13/";
+const BULLETIN_LONZA =
+  "https://bendbulletin.com/2026/09/15/lonza-to-expand-bend-facility-add-more-than-80-jobs/";
+const BEACON_BEND =
+  "https://isellbendoregon.com/wp-content/uploads/2026/11/BEACON-REPORT-November-2026.pdf";
+const OHCS_FLEX =
+  "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx";
+const OHCS_DPA =
+  "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx";
+const DESCHUTES_RECORDING = "https://www.deschutescounty.gov/466/Recording";
+const ORS_205 = "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -1948,7 +1977,686 @@ const siouxFalls: CityHub = {
   ],
 };
 
-const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls];
+const eauClaire: CityHub = {
+  live: true,
+  slug: "eau-claire",
+  stateSlug: "wisconsin",
+  stateCode: "WI",
+  stateName: "Wisconsin",
+  name: "Eau Claire",
+  title: "Eau Claire, Wisconsin home loans",
+  description:
+    "Eau Claire, WI home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Eau Claire County loan limits and local context.",
+  canonicalPath: cityHubPath("wisconsin", "eau-claire"),
+  h1: "Eau Claire home loans with HomeLoanAgents",
+  eyebrow: "Eau Claire, Wisconsin city guide",
+  indexLabel: "Eau Claire home loans",
+  indexSummary:
+    "Ohly's Eau Claire facility, Eau Claire County loan limits, WHEDA program links, and closing customs for Eau Claire buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Eau Claire area for a new job, buying a first home near the rivers, or thinking about a refinance after years in the same house. This guide covers what is happening in Eau Claire, how Eau Claire County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Banker License issued by the Wisconsin Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Eau Claire area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/eauclaire-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Eau Claire neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Cream Victorian home with a wraparound porch and a neighboring Craftsman house among mature maples in autumn color on an Eau Claire street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Wisconsin mortgage banker license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Banker License issued by the Wisconsin Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Ohly in Eau Claire",
+      text: "Momentum West reported that Ohly broke ground on its Eau Claire facility in 2026, with development planned to continue through 2035.",
+    },
+    {
+      icon: "map",
+      title: "Eau Claire County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Eau Claire-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Wisconsin MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("WI").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Eau Claire FAQs",
+  sections: [
+    workingWithSection("Wisconsin", "wisconsin"),
+    {
+      id: "ohly",
+      heading: "Ohly and Eau Claire: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Eau Claire Area Economic Development Corporation said on April 29, 2026 that ABF Ingredients had selected Eau Claire for a new facility for Ohly, an ABFI business, with the creation of 90 to 100 jobs, according to its ",
+            ),
+            external(EAU_CLAIRE_EDC, "article"),
+            text(
+              ". The EDC says the 70 acres set aside for the project are in a local business park, and that the development will be executed in three phases over several years.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Momentum West reported on Oct. 29, 2026 that ABF Ingredients celebrated the groundbreaking of the Ohly project in Eau Claire, on a roughly 70-acre site in Eau Claire's Gateway Northwest Business Park that the Eau Claire City Council approved in April, and that the overall development is planned to continue through 2035 (",
+            ),
+            external(MOMENTUM_WEST, "Momentum West"),
+            text(
+              "). Momentum West describes Ohly as a yeast-based and nutritional products manufacturer. Every job figure and date here is the EDC's or Momentum West's report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A project like this can bring new residents to the Eau Claire area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Eau Claire area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Eau Claire neighborhoods, nearby counties, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Eau Claire recognizes official neighborhood associations, and its ",
+            ),
+            external(EAU_CLAIRE_MAP, "map of existing neighborhood associations"),
+            text(
+              " labels areas including Downtown, Randall Park, Third Ward, East Hill, North Side Hill, North River Fronts, Dells, Shawtown, Putnam Heights, and Otter Creek. The City also keeps a ",
+            ),
+            external(EAU_CLAIRE_DIRECTORY, "neighborhood association directory"),
+            text(
+              ". These are the City's association areas, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("The U.S. Census Bureau notes that "),
+            external(CENSUS_WI_PLACES, "Eau Claire city is in Chippewa and Eau Claire counties"),
+            text(
+              ", so a home with an Eau Claire address can be in either county. FHFA's county list places Chippewa County and Eau Claire County in one metro area, and both counties show the same conforming limits for 2026 and 2027. A listing can also fall in a nearby community or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Some Eau Claire-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Eau Claire area housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com reported 421 active listings in the Eau Claire metro area in November 2026, and said the median home spent 68 days on the market that month (",
+            ),
+            external(REALTOR_EAU_CLAIRE, "Realtor.com, Eau Claire, WI, December 3, 2026"),
+            text(
+              "). That is one source's snapshot of one month for one metro area, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Eau Claire County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Eau Claire is in Eau Claire County, and part of the city is in Chippewa County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Eau Claire County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Eau Claire area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "An Eau Claire purchase usually moves through the same steps as elsewhere in Wisconsin: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Wisconsin Housing and Economic Development Authority (WHEDA) offers first-mortgage programs such as WHEDA Advantage Conventional and WHEDA Advantage FHA, and down payment assistance, through approved WHEDA lenders. WHEDA lists its ",
+            ),
+            external(WHEDA_PROGRAMS, "available programs"),
+            text(" and a "),
+            external(WHEDA_LENDERS, "master lender list"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an approved WHEDA lender. See the ",
+            ),
+            internal("/mortgage/wisconsin#programs", "Wisconsin programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Eau Claire County and Chippewa County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Eau Claire from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Eau Claire"),
+    costSection(),
+    howSection("Eau Claire"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Eau Claire County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Wisconsin purchases typically close with a title company or closing agent. After closing, the deed and mortgage are recorded with the register of deeds in the county where the property is located, which for most of Eau Claire is the ",
+            ),
+            external(EAU_CLAIRE_DEEDS, "Eau Claire County Register of Deeds"),
+            text(
+              "; that office records real estate documents such as deeds and mortgages. The register of deeds' duties are set out in ",
+            ),
+            external(WIS_STAT_5943, "Wis. Stat. 59.43"),
+            text(
+              ", which includes recording documents and indicating the real estate transfer fee paid on conveyances, and the Wisconsin Department of Revenue describes the ",
+            ),
+            external(WI_RETR, "Real Estate Transfer Return"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/wisconsin#closing", "Wisconsin state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Ohly, Eau Claire neighborhoods and counties, Eau Claire metro housing activity, and loan limits come from these sources, read on Dec. 14, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                EAU_CLAIRE_EDC,
+                "Eau Claire Area Economic Development Corporation, ABF Ingredients selects Eau Claire for major expansion",
+              ),
+            ],
+            [external(MOMENTUM_WEST, "Momentum West, Ohly breaks ground on North American hub")],
+            [external(EAU_CLAIRE_MAP, "City of Eau Claire, map of existing neighborhood associations")],
+            [external(EAU_CLAIRE_DIRECTORY, "City of Eau Claire, neighborhood association directory")],
+            [external(CENSUS_WI_PLACES, "U.S. Census Bureau, Wisconsin places geonotes")],
+            [external(REALTOR_EAU_CLAIRE, "Realtor.com, Eau Claire, WI real estate market, November 2026")],
+            [external(WHEDA_PROGRAMS, "WHEDA, available programs")],
+            [external(WHEDA_LENDERS, "WHEDA, master lender list")],
+            [external(EAU_CLAIRE_DEEDS, "Eau Claire County, Register of Deeds Office")],
+            [external(WIS_STAT_5943, "Wisconsin Statutes 59.43, register of deeds")],
+            [external(WI_RETR, "Wisconsin Department of Revenue, Real Estate Transfer Return")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Eau Claire"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Eau Claire?",
+      a: [
+        text(
+          "Yes, in Wisconsin. United Fidelity Funding Corp. holds a Wisconsin Mortgage Banker License, No. 34381BA, issued by the Wisconsin Department of Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Eau Claire?",
+      a: [
+        text(
+          "Eau Claire is in Eau Claire County, and part of the city is in Chippewa County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Chippewa County shows the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Ohly project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Eau Claire area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about an Eau Claire property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const bend: CityHub = {
+  live: true,
+  slug: "bend",
+  stateSlug: "oregon",
+  stateCode: "OR",
+  stateName: "Oregon",
+  name: "Bend",
+  title: "Bend, Oregon home loans",
+  description:
+    "Bend, OR home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Deschutes County loan limits and local context.",
+  canonicalPath: cityHubPath("oregon", "bend"),
+  h1: "Bend home loans with HomeLoanAgents",
+  eyebrow: "Bend, Oregon city guide",
+  indexLabel: "Bend home loans",
+  indexSummary:
+    "Lonza's Bend expansion, Deschutes County loan limits, Oregon Housing and Community Services program links, and closing customs for Bend buyers and homeowners.",
+  intro:
+    "Maybe you are moving to Bend for a new job, buying a first home near the Deschutes River, or thinking about a refinance after years in the same house. This guide covers what is happening in Bend, how Deschutes County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds an Oregon Mortgage Lending License issued by the Oregon Division of Financial Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Bend area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/bend-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Bend neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Mountain modern home with wood siding, a stone base, big windows and a low pitch roof among ponderosa pines, with snow capped Cascade peaks rising behind at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Oregon mortgage lending license",
+      text: "United Fidelity Funding Corp. holds an Oregon Mortgage Lending License issued by the Oregon Division of Financial Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "Lonza in Bend",
+      text: "Lonza broke ground in September 2026 on a new manufacturing facility in Bend that is scheduled for completion in 2029.",
+    },
+    {
+      icon: "map",
+      title: "Deschutes County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Bend-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub notes that Oregon issues no separate MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("OR").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Bend FAQs",
+  sections: [
+    workingWithSection("Oregon", "oregon"),
+    {
+      id: "lonza",
+      heading: "Lonza and Bend: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KTVZ reported on Sept. 14, 2026 that Lonza broke ground that day on a commercial spray-drying pharmaceutical manufacturing facility in Bend, a development expected to create more than 80 new jobs in Central Oregon, according to ",
+            ),
+            external(KTVZ_LONZA, "KTVZ"),
+            text(
+              ". KTVZ says construction of the new facility is scheduled for completion in 2029, and that the company has conducted research and production in Bend for nearly 50 years.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Bulletin reported on Sept. 15, 2026 that the expansion will add two spray-drying units, along with new systems for handling and storing solvents, and that Lonza said the expansion will make Bend a hub for commercial-scale spray drying (",
+            ),
+            external(BULLETIN_LONZA, "The Bulletin"),
+            text(
+              "). The Bulletin describes spray drying as a process used to turn drug ingredients into particles that can dissolve and be absorbed more easily by the body. Every job figure and date here is a news report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? An expansion like this can bring new residents to the Bend area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Bend area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Bend neighborhoods, nearby counties, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Bend divides the city into 13 Neighborhood Districts, groups formally recognized by the City, including Awbrey Butte, Boyd Acres, Century West, Larkspur, Mountain View, Old Bend, Old Farm, Orchard, River West, Southeast Bend, Southern Crossing, Southwest Bend, and Summit West. Some newer areas near the edges of the city are outside existing Neighborhood District boundaries. These are the City's district names, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bend is in Deschutes County. FHFA's county list places Deschutes, Crook, and Jefferson counties in one metro area, and all three show the same conforming limits for 2026 and 2027. A listing with a Bend mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Bend-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Bend area housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Beacon Report for November 2026, compiled from the MLS of Central Oregon, listed 457 single-family homes currently listed in the Bend area and 1,776 sold in the 12 months before the report date (",
+            ),
+            external(BEACON_BEND, "Beacon Report, November 2026"),
+            text(
+              ", report dated Nov. 9, 2026; single-family residential, not including condominiums, manufactured homes, and acreage properties). That is one source's snapshot for one area, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Deschutes County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Bend is in Deschutes County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Deschutes County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Bend area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Bend purchase usually moves through the same steps as elsewhere in Oregon: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("Oregon Housing and Community Services (OHCS) offers "),
+            external(OHCS_FLEX, "Flex Lending"),
+            text(
+              ", which consists of two first-mortgage products, FirstHome and NextStep, and can be paired with ",
+            ),
+            external(OHCS_DPA, "down payment assistance"),
+            text(
+              ", through approved mortgage lenders. HomeLoanAgents does not claim on this page to be an OHCS approved lender. See the ",
+            ),
+            internal("/mortgage/oregon#programs", "Oregon programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Deschutes County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Bend from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Bend"),
+    costSection(),
+    howSection("Bend"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Deschutes County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Oregon purchases typically close in escrow with a title company or escrow agent. After closing, documents that affect title to real property in Deschutes County, such as the deed and the deed of trust, are recorded by the ",
+            ),
+            external(DESCHUTES_RECORDING, "Deschutes County Clerk's Office"),
+            text(", whose recording duties are described in "),
+            external(ORS_205, "ORS 205.130"),
+            text(
+              ". Oregon does not impose a statewide real estate transfer tax; Washington County imposes one on many transfers in that county, which is not Deschutes County. This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/oregon#closing", "Oregon state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Lonza, Bend neighborhoods and counties, Bend area housing activity, and loan limits come from these sources, read on Dec. 14, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                KTVZ_LONZA,
+                "KTVZ, Lonza invests in Bend with new spray-drying pharmaceutical facility",
+              ),
+            ],
+            [
+              external(
+                BULLETIN_LONZA,
+                "The Bulletin, Lonza to expand Bend facility, add more than 80 jobs",
+              ),
+            ],
+            [external(BEACON_BEND, "Beacon Report, November 2026")],
+            [external(OHCS_FLEX, "Oregon Housing and Community Services, Flex Lending")],
+            [external(OHCS_DPA, "Oregon Housing and Community Services, down payment assistance")],
+            [external(DESCHUTES_RECORDING, "Deschutes County Clerk, recording")],
+            [external(ORS_205, "Oregon Revised Statutes chapter 205, county clerks")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Bend"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Bend?",
+      a: [
+        text(
+          "Yes, in Oregon. United Fidelity Funding Corp. holds an Oregon Mortgage Lending License, No. 34381, issued by the Oregon Division of Financial Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Bend?",
+      a: [
+        text(
+          "Bend is in Deschutes County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Crook and Jefferson counties show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Lonza expansion change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to Bend for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Bend property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend];
 
 export function getLiveCityHubs(): CityHub[] {
   return cityHubs.filter((city) => city.live);
