@@ -152,6 +152,47 @@ const FIXTURES: Fixture[] = [
       "https://sdlegislature.gov/Statutes/43-4-21",
     ],
   },
+  {
+    state: "wisconsin",
+    city: "eau-claire",
+    stateName: "Wisconsin",
+    county: "Eau Claire",
+    licenseMarker: "34381BA",
+    forbiddenLo: "WI Mortgage Loan Originator License",
+    imageSlug: "eauclaire",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://eauclaire-wi.com/abf-ingredients-selects-eau-claire-for-major-expansion/",
+      "https://www.momentumwest.org/news-and-media/p/item/70435/ohly-breaks-ground-on-274m-north-american-hub",
+      "https://www.eauclairewi.gov/DocumentCenter/View/1038/Map-of-Existing-Neighborhood-Associations-PDF",
+      "https://www.eauclairewi.gov/BusinessDirectoryII.aspx?lngBusinessCategoryID=28",
+      "https://www2.census.gov/programs-surveys/economic-census/2007/guidance/geonotes/wi/wisconsin-places.pdf",
+      "https://www.realtor.com/news/local/eau-claire-wi/real-estate-market-eau-claire-wi-november-2026/",
+      "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
+      "https://www.wheda.com/home-buyers/find-a-wheda-lender/",
+      "https://www.eauclairecounty.gov/departments/register_of_deeds/",
+      "https://docs.legis.wisconsin.gov/statutes/statutes/59/iv/43",
+      "https://www.revenue.wi.gov/Pages/RETr/Home.aspx",
+    ],
+  },
+  {
+    state: "oregon",
+    city: "bend",
+    stateName: "Oregon",
+    county: "Deschutes",
+    licenseMarker: "Oregon Mortgage Lending License No. 34381",
+    forbiddenLo: "Oregon issues no separate MLO license number",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://ktvz.com/news/2026/09/14/new-article-13/",
+      "https://bendbulletin.com/2026/09/15/lonza-to-expand-bend-facility-add-more-than-80-jobs/",
+      "https://isellbendoregon.com/wp-content/uploads/2026/11/BEACON-REPORT-November-2026.pdf",
+      "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx",
+      "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx",
+      "https://www.deschutescounty.gov/466/Recording",
+      "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -203,22 +244,27 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, and Sioux Falls as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, and Bend as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
     assert.ok(getCityHub("idaho", "boise"));
     assert.ok(getCityHub("washington", "spokane"));
     assert.ok(getCityHub("south-dakota", "sioux-falls"));
+    assert.ok(getCityHub("wisconsin", "eau-claire"));
+    assert.ok(getCityHub("oregon", "bend"));
     assert.equal(getCityHub("idaho", "tucson"), undefined);
     assert.equal(getCityHub("arizona", "boise"), undefined);
     assert.equal(getCityHub("california", "boise"), undefined);
     assert.equal(getCityHub("washington", "sioux-falls"), undefined);
     assert.equal(getCityHub("south-dakota", "spokane"), undefined);
     assert.equal(getCityHub("idaho", "spokane"), undefined);
+    assert.equal(getCityHub("oregon", "eau-claire"), undefined);
+    assert.equal(getCityHub("wisconsin", "bend"), undefined);
+    assert.equal(getCityHub("wisconsin", "eauclaire"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -234,6 +280,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("south-dakota").map((city) => city.slug),
       ["sioux-falls"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("wisconsin").map((city) => city.slug),
+      ["eau-claire"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("oregon").map((city) => city.slug),
+      ["bend"],
     );
     assert.deepEqual(getLiveCityHubsForState("texas"), []);
   });
@@ -352,6 +406,12 @@ describe("city hubs", () => {
       for (const href of fixture.hrefs) {
         assert.equal(hrefs.has(href), true, `${fixture.city} ${href}`);
       }
+      if (fixture.city === "eau-claire" || fixture.city === "bend") {
+        for (const href of hrefs) {
+          assert.equal(href.includes("lonza.com"), false, href);
+          assert.equal(href.includes("bendoregon.gov"), false, href);
+        }
+      }
     }
   });
 
@@ -398,6 +458,8 @@ describe("city hubs", () => {
       { state: "idaho", city: "boise" },
       { state: "washington", city: "spokane" },
       { state: "south-dakota", city: "sioux-falls" },
+      { state: "wisconsin", city: "eau-claire" },
+      { state: "oregon", city: "bend" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -446,6 +508,26 @@ describe("city hubs", () => {
     );
     assert.equal(southDakotaHtml.includes('href="/mortgage/south-dakota/sioux-falls"'), true);
     assert.equal(southDakotaHtml.includes("Cities in South Dakota"), true);
+    const wisconsin = getStateHub("wisconsin");
+    const oregon = getStateHub("oregon");
+    assert.ok(wisconsin && oregon);
+    const wisconsinHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: wisconsin,
+        cities: getLiveCityHubsForState("wisconsin"),
+      }),
+    );
+    assert.equal(wisconsinHtml.includes('href="/mortgage/wisconsin/eau-claire"'), true);
+    assert.equal(wisconsinHtml.includes("Cities in Wisconsin"), true);
+    assert.equal(wisconsinHtml.includes('href="#cities"'), true);
+    const oregonHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: oregon,
+        cities: getLiveCityHubsForState("oregon"),
+      }),
+    );
+    assert.equal(oregonHtml.includes('href="/mortgage/oregon/bend"'), true);
+    assert.equal(oregonHtml.includes("Cities in Oregon"), true);
     const texasHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: texas,
@@ -504,6 +586,8 @@ describe("city hubs", () => {
       ["idaho", "boise", "Illustrative Boise neighborhood. AI-generated image."],
       ["washington", "spokane", "Illustrative Spokane neighborhood. AI-generated image."],
       ["south-dakota", "sioux-falls", "Illustrative Sioux Falls neighborhood. AI-generated image."],
+      ["wisconsin", "eau-claire", "Illustrative Eau Claire neighborhood. AI-generated image."],
+      ["oregon", "bend", "Illustrative Bend neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -514,8 +598,12 @@ describe("city hubs", () => {
     }
     const spokane = getCityHub("washington", "spokane");
     const siouxFalls = getCityHub("south-dakota", "sioux-falls");
+    const eauClaire = getCityHub("wisconsin", "eau-claire");
+    const bend = getCityHub("oregon", "bend");
     assert.deepEqual(spokane?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(siouxFalls?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(eauClaire?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(bend?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
