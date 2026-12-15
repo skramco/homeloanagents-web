@@ -193,6 +193,46 @@ const FIXTURES: Fixture[] = [
       "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html",
     ],
   },
+  {
+    state: "indiana",
+    city: "fort-wayne",
+    stateName: "Indiana",
+    county: "Allen",
+    licenseMarker: "Mortgage Lending License No. 11139",
+    forbiddenLo: "IN Mortgage Loan Originator License",
+    imageSlug: "fortwayne",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://iedc.in.gov/events/news/details/2026/11/17/gov.-braun-grows-indiana's-aerospace-sector-jobs-with-bombardier-ribbon-cutting",
+      "https://hdp-us-prod-app-fw-engage-files.s3.us-west-2.amazonaws.com/1017/5155/0648/Fort_Wayne_Registered_Neighborhoods_-_Update-_07.03.2025.pdf",
+      "https://engage.cityoffortwayne.org/fortwayneneighborhoods",
+      "https://www.realtor.com/news/local/fort-wayne-in/real-estate-market-fort-wayne-in-november-2026/",
+      "https://www.in.gov/ihcda/homebuyers/programs/",
+      "https://www.in.gov/ihcda/homebuyers/participating-lenders-list",
+      "https://www.allencountyrecorder.us/record-a-document",
+      "https://www.in.gov/dlgf/assessments/sales-disclosure-form-information",
+    ],
+  },
+  {
+    state: "nevada",
+    city: "henderson",
+    stateName: "Nevada",
+    county: "Clark",
+    licenseMarker: "Nevada Mortgage Company License No. NMC-1197589",
+    forbiddenLo: "NMLO-101021",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.ktnv.com/neighborhoods/henderson/haas-automation-opens-massive-henderson-factory-promising-more-than-650-local-jobs-and-future-growth",
+      "https://www.fox5vegas.com/2026/12/02/henderson-celebrates-economic-growth-new-pet-owners-support-during-recent-council-meeting/",
+      "https://www.clarkcountynv.gov/government/elected_officials/cities-in-clark-county",
+      "https://www.realtor.com/news/local/las-vegas-nv/real-estate-market-las-vegas-nv-november-2026/",
+      "https://www.homeispossiblenv.org/home-possible",
+      "https://www.homeispossiblenv.org/home-possible-program",
+      "https://www.homeispossiblenv.org/home-first-program",
+      "https://www.clarkcountynv.gov/government/elected_officials/county_recorder/how-to-record",
+      "https://tax.nv.gov/tax-types/real-property-transfer-tax/",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -244,10 +284,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, and Bend as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, and Henderson as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -265,6 +305,11 @@ describe("city hubs", () => {
     assert.equal(getCityHub("oregon", "eau-claire"), undefined);
     assert.equal(getCityHub("wisconsin", "bend"), undefined);
     assert.equal(getCityHub("wisconsin", "eauclaire"), undefined);
+    assert.ok(getCityHub("indiana", "fort-wayne"));
+    assert.ok(getCityHub("nevada", "henderson"));
+    assert.equal(getCityHub("nevada", "fort-wayne"), undefined);
+    assert.equal(getCityHub("indiana", "henderson"), undefined);
+    assert.equal(getCityHub("indiana", "fortwayne"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -288,6 +333,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("oregon").map((city) => city.slug),
       ["bend"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("indiana").map((city) => city.slug),
+      ["fort-wayne"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("nevada").map((city) => city.slug),
+      ["henderson"],
     );
     assert.deepEqual(getLiveCityHubsForState("texas"), []);
   });
@@ -412,6 +465,12 @@ describe("city hubs", () => {
           assert.equal(href.includes("bendoregon.gov"), false, href);
         }
       }
+      if (fixture.city === "fort-wayne" || fixture.city === "henderson") {
+        for (const href of hrefs) {
+          assert.equal(href.includes("cityoffortwayne.in.gov"), false, href);
+          assert.equal(href.includes("cityofhenderson.com"), false, href);
+        }
+      }
     }
   });
 
@@ -460,6 +519,8 @@ describe("city hubs", () => {
       { state: "south-dakota", city: "sioux-falls" },
       { state: "wisconsin", city: "eau-claire" },
       { state: "oregon", city: "bend" },
+      { state: "indiana", city: "fort-wayne" },
+      { state: "nevada", city: "henderson" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -528,6 +589,26 @@ describe("city hubs", () => {
     );
     assert.equal(oregonHtml.includes('href="/mortgage/oregon/bend"'), true);
     assert.equal(oregonHtml.includes("Cities in Oregon"), true);
+    const indiana = getStateHub("indiana");
+    const nevada = getStateHub("nevada");
+    assert.ok(indiana && nevada);
+    const indianaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: indiana,
+        cities: getLiveCityHubsForState("indiana"),
+      }),
+    );
+    assert.equal(indianaHtml.includes('href="/mortgage/indiana/fort-wayne"'), true);
+    assert.equal(indianaHtml.includes("Cities in Indiana"), true);
+    assert.equal(indianaHtml.includes('href="#cities"'), true);
+    const nevadaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: nevada,
+        cities: getLiveCityHubsForState("nevada"),
+      }),
+    );
+    assert.equal(nevadaHtml.includes('href="/mortgage/nevada/henderson"'), true);
+    assert.equal(nevadaHtml.includes("Cities in Nevada"), true);
     const texasHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: texas,
@@ -588,6 +669,8 @@ describe("city hubs", () => {
       ["south-dakota", "sioux-falls", "Illustrative Sioux Falls neighborhood. AI-generated image."],
       ["wisconsin", "eau-claire", "Illustrative Eau Claire neighborhood. AI-generated image."],
       ["oregon", "bend", "Illustrative Bend neighborhood. AI-generated image."],
+      ["indiana", "fort-wayne", "Illustrative Fort Wayne neighborhood. AI-generated image."],
+      ["nevada", "henderson", "Illustrative Henderson neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -600,10 +683,14 @@ describe("city hubs", () => {
     const siouxFalls = getCityHub("south-dakota", "sioux-falls");
     const eauClaire = getCityHub("wisconsin", "eau-claire");
     const bend = getCityHub("oregon", "bend");
+    const fortWayne = getCityHub("indiana", "fort-wayne");
+    const henderson = getCityHub("nevada", "henderson");
     assert.deepEqual(spokane?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(siouxFalls?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(eauClaire?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(bend?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(fortWayne?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(henderson?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
