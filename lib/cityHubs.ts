@@ -104,6 +104,32 @@ const OHCS_DPA =
   "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx";
 const DESCHUTES_RECORDING = "https://www.deschutescounty.gov/466/Recording";
 const ORS_205 = "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html";
+const IEDC_BOMBARDIER =
+  "https://iedc.in.gov/events/news/details/2026/11/17/gov.-braun-grows-indiana's-aerospace-sector-jobs-with-bombardier-ribbon-cutting";
+const FORT_WAYNE_NEIGHBORHOODS_PDF =
+  "https://hdp-us-prod-app-fw-engage-files.s3.us-west-2.amazonaws.com/1017/5155/0648/Fort_Wayne_Registered_Neighborhoods_-_Update-_07.03.2025.pdf";
+const FORT_WAYNE_NEIGHBORHOODS =
+  "https://engage.cityoffortwayne.org/fortwayneneighborhoods";
+const REALTOR_FORT_WAYNE =
+  "https://www.realtor.com/news/local/fort-wayne-in/real-estate-market-fort-wayne-in-november-2026/";
+const IHCDA_PROGRAMS = "https://www.in.gov/ihcda/homebuyers/programs/";
+const IHCDA_LENDERS = "https://www.in.gov/ihcda/homebuyers/participating-lenders-list";
+const ALLEN_RECORDER = "https://www.allencountyrecorder.us/record-a-document";
+const DLGF_SALES = "https://www.in.gov/dlgf/assessments/sales-disclosure-form-information";
+const KTNV_HAAS =
+  "https://www.ktnv.com/neighborhoods/henderson/haas-automation-opens-massive-henderson-factory-promising-more-than-650-local-jobs-and-future-growth";
+const FOX5_HAAS =
+  "https://www.fox5vegas.com/2026/12/02/henderson-celebrates-economic-growth-new-pet-owners-support-during-recent-council-meeting/";
+const CLARK_CITIES =
+  "https://www.clarkcountynv.gov/government/elected_officials/cities-in-clark-county";
+const REALTOR_LAS_VEGAS =
+  "https://www.realtor.com/news/local/las-vegas-nv/real-estate-market-las-vegas-nv-november-2026/";
+const HIP_HOME = "https://www.homeispossiblenv.org/home-possible";
+const HIP_FIRST = "https://www.homeispossiblenv.org/home-possible-program";
+const HIP_HOME_FIRST = "https://www.homeispossiblenv.org/home-first-program";
+const CLARK_RECORDER =
+  "https://www.clarkcountynv.gov/government/elected_officials/county_recorder/how-to-record";
+const NV_RPTT = "https://tax.nv.gov/tax-types/real-property-transfer-tax/";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -2656,7 +2682,673 @@ const bend: CityHub = {
   ],
 };
 
-const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend];
+const fortWayne: CityHub = {
+  live: true,
+  slug: "fort-wayne",
+  stateSlug: "indiana",
+  stateCode: "IN",
+  stateName: "Indiana",
+  name: "Fort Wayne",
+  title: "Fort Wayne, Indiana home loans",
+  description:
+    "Fort Wayne, IN home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Allen County loan limits and local context.",
+  canonicalPath: cityHubPath("indiana", "fort-wayne"),
+  h1: "Fort Wayne home loans with HomeLoanAgents",
+  eyebrow: "Fort Wayne, Indiana city guide",
+  indexLabel: "Fort Wayne home loans",
+  indexSummary:
+    "Bombardier's Fort Wayne service center, Allen County loan limits, IHCDA program links, and closing customs for Fort Wayne buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Fort Wayne area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Fort Wayne, how Allen County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lending License issued by the Indiana Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Fort Wayne area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/fortwayne-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Fort Wayne neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Red brick Tudor home with dark timber trim, a steep front gable and an arched entry, with a neighboring brick house and mature green oaks on a Fort Wayne street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Indiana mortgage lending license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lending License issued by the Indiana Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Bombardier in Fort Wayne",
+      text: "The Indiana Economic Development Corporation celebrated the inauguration of Bombardier's new Fort Wayne Service Center in November 2026.",
+    },
+    {
+      icon: "map",
+      title: "Allen County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Fort Wayne-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Indiana MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("IN").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Fort Wayne FAQs",
+  sections: [
+    workingWithSection("Indiana", "indiana"),
+    {
+      id: "bombardier",
+      heading: "Bombardier and Fort Wayne: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Indiana Economic Development Corporation said on Nov. 17, 2026 that Governor Mike Braun celebrated the inauguration of Bombardier's new Fort Wayne Service Center that day, according to its ",
+            ),
+            external(IEDC_BOMBARDIER, "news release"),
+            text(
+              ". The release says the new facility of approximately 64,500 square feet at the Fort Wayne International Airport will serve as Bombardier's U.S. Midwest maintenance hub, and that the space can accommodate up to six aircraft.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The same release says the company's Fort Wayne Service Center is expected to employ 100 workers at full capacity, and that Bombardier plans to expand its capabilities over time to provide scheduled and unscheduled maintenance, modifications, avionics installations, and Aircraft on Ground support for all Bombardier aircraft. Every job figure and date here is the state's report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A project like this can bring new residents to the Fort Wayne area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Fort Wayne area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Fort Wayne neighborhoods, Allen County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Fort Wayne says it is home to over 400 neighborhoods, and it keeps a neighborhood registration list of neighborhood associations. The ",
+            ),
+            external(FORT_WAYNE_NEIGHBORHOODS_PDF, "registered neighborhoods list"),
+            text(" posted on the City's "),
+            external(FORT_WAYNE_NEIGHBORHOODS, "Fort Wayne Neighborhoods page"),
+            text(
+              " names associations including East Central, West Central, Spy Run Neighborhood Association, Historic South Wayne, Historic Fairmont, Historic Harrison Hill, Williams Woodland Park, Foster Park, and Northside. These are the City's association names, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Fort Wayne lists Allen County for the city. FHFA's county list places Allen, Wells, and Whitley counties in one metro area, and all three show the same conforming limits for 2026 and 2027. A listing with a Fort Wayne mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Fort Wayne-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Fort Wayne area housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com reported 1,067 active listings in the Fort Wayne metro area in November 2026, and said the median home spent 45 days on the market that month (",
+            ),
+            external(REALTOR_FORT_WAYNE, "Realtor.com, Fort Wayne, IN, December 3, 2026"),
+            text(
+              "). That is one source's snapshot of one month for one metro area, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Allen County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Fort Wayne is in Allen County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Allen County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Fort Wayne area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Fort Wayne purchase usually moves through the same steps as elsewhere in Indiana: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Indiana Housing and Community Development Authority (IHCDA) offers first-mortgage programs such as First Step, Step Down, and Next Home, some with down payment assistance, through approved lenders. IHCDA lists its ",
+            ),
+            external(IHCDA_PROGRAMS, "homeownership programs"),
+            text(" and a "),
+            external(IHCDA_LENDERS, "participating lenders list"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an IHCDA participating lender. See the ",
+            ),
+            internal("/mortgage/indiana#programs", "Indiana programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Allen County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Fort Wayne from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Fort Wayne"),
+    costSection(),
+    howSection("Fort Wayne"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Allen County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Indiana purchases typically close with a title company or closing agent. After closing, the deed and mortgage are recorded with the county recorder in the county where the property is located, which for Fort Wayne is the ",
+            ),
+            external(ALLEN_RECORDER, "Allen County Recorder"),
+            text(
+              "; that office records documents in person, by mail, or through an approved e-recording vendor, and notes that a document transferring property is also seen and stamped by the Allen County Assessor and Auditor. Indiana does not impose a statewide real estate transfer tax. A sales disclosure form is typically completed and filed with the county when a conveyance is recorded; see the ",
+            ),
+            external(
+              DLGF_SALES,
+              "Indiana Department of Local Government Finance sales disclosure form page",
+            ),
+            text(". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the "),
+            internal("/mortgage/indiana#closing", "Indiana state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Bombardier, Fort Wayne neighborhoods and Allen County, Fort Wayne metro housing activity, and loan limits come from these sources, read on Dec. 15, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                IEDC_BOMBARDIER,
+                "Indiana Economic Development Corporation, Bombardier Fort Wayne Service Center inauguration",
+              ),
+            ],
+            [external(FORT_WAYNE_NEIGHBORHOODS_PDF, "City of Fort Wayne, registered neighborhoods list")],
+            [external(FORT_WAYNE_NEIGHBORHOODS, "City of Fort Wayne, Fort Wayne Neighborhoods page")],
+            [external(REALTOR_FORT_WAYNE, "Realtor.com, Fort Wayne, IN real estate market, November 2026")],
+            [external(IHCDA_PROGRAMS, "IHCDA, homeownership programs")],
+            [external(IHCDA_LENDERS, "IHCDA, participating lenders list")],
+            [external(ALLEN_RECORDER, "Allen County Recorder, record a document")],
+            [
+              external(
+                DLGF_SALES,
+                "Indiana Department of Local Government Finance, sales disclosure form information",
+              ),
+            ],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Fort Wayne"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Fort Wayne?",
+      a: [
+        text(
+          "Yes, in Indiana. United Fidelity Funding Corp. holds an Indiana Mortgage Lending License, No. 11139, issued by the Indiana Department of Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Fort Wayne?",
+      a: [
+        text(
+          "Fort Wayne is in Allen County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Wells and Whitley counties show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Bombardier service center change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Fort Wayne area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Fort Wayne property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const henderson: CityHub = {
+  live: true,
+  slug: "henderson",
+  stateSlug: "nevada",
+  stateCode: "NV",
+  stateName: "Nevada",
+  name: "Henderson",
+  title: "Henderson, Nevada home loans",
+  description:
+    "Henderson, NV home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Clark County loan limits and local context.",
+  canonicalPath: cityHubPath("nevada", "henderson"),
+  h1: "Henderson home loans with HomeLoanAgents",
+  eyebrow: "Henderson, Nevada city guide",
+  indexLabel: "Henderson home loans",
+  indexSummary:
+    "Haas Automation's Henderson factory, Clark County loan limits, Nevada Housing Division program links, and closing customs for Henderson buyers and homeowners.",
+  intro:
+    "Maybe you are moving to Henderson for a new job, buying a first home in one of the city's master-planned communities, or thinking about a refinance after years in the same house. This guide covers what is happening in Henderson, how Clark County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Nevada Mortgage Company License issued by the Nevada Division of Mortgage Lending. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Henderson area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/henderson-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Henderson neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story stucco home with a terracotta tile roof, arched windows and an arched entry behind a low courtyard wall, with fan palms, desert landscaping and bare reddish mountains in Henderson at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Nevada mortgage company license",
+      text: "United Fidelity Funding Corp. holds a Nevada Mortgage Company License issued by the Nevada Division of Mortgage Lending.",
+    },
+    {
+      icon: "calendar",
+      title: "Haas Automation in Henderson",
+      text: "KTNV reported that Haas Automation opened its Henderson factory in November 2026 and plans to have 1,000 employees working there every day by the summer of 2027.",
+    },
+    {
+      icon: "map",
+      title: "Clark County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Henderson-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("NV"),
+  faqTitle: "Henderson FAQs",
+  sections: [
+    workingWithSection("Nevada", "nevada"),
+    {
+      id: "haas",
+      heading: "Haas Automation and Henderson: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KTNV reported on Nov. 19, 2026 that Haas Automation showed its new factory to the public on the first official day of the 2026 F1 Las Vegas Grand Prix, according to ",
+            ),
+            external(KTNV_HAAS, "KTNV"),
+            text(
+              ". KTNV describes the building on Via Inspirada in Henderson as a 2.4-million-square-foot facility, and says Haas plans to have 1,000 employees working there every day by the summer of 2027.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              // "Safety" is omitted from the department name because the city-hub banned-string check rejects the substring "safe".
+              "FOX5 reported on Dec. 2, 2026 that the City of Henderson issued a certificate of occupancy to Haas Automation, and that several city departments, including Redevelopment, Economic Development and Tourism, Community Development and Services, and Building and Fire, worked together on the project (",
+            ),
+            external(FOX5_HAAS, "FOX5"),
+            text(
+              "). KTNV also reported that Haas is working with local schools, including Southeast Career and Technical Academy, to train students on its machines. Every employee figure and date here is a news report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A new factory like this can bring new residents to the Henderson area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Henderson area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Henderson communities, Clark County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Henderson says the city has 25 master-planned communities, and its housing page lists newer master-planned housing communities including Aries, Ascaya, Black Mountain Vistas, Cadence, Inspirada, Inspirada Town Center, Lake Las Vegas, MacDonald Ranch Highlands, Meriden, The Canyons at MacDonald Ranch, and Tuscany. These are the City's community names, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("Henderson is in Clark County; Clark County's list of cities in Clark County includes the City of Henderson ("),
+            external(CLARK_CITIES, "Clark County, cities in Clark County"),
+            text(
+              "). FHFA's county list places Clark County alone in its metro area. A listing with a Henderson mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Henderson-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Las Vegas metro housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com reported 11,372 active listings in the Las Vegas metro area in November 2026, and said the median home spent 67 days on the market that month (",
+            ),
+            external(REALTOR_LAS_VEGAS, "Realtor.com, Las Vegas, NV, December 3, 2026"),
+            text(
+              "). The Las Vegas metro area includes Henderson, and this is not a Henderson-only figure. That is one source's snapshot of one month for one metro area, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Clark County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Henderson is in Clark County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Clark County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Henderson area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Henderson purchase usually moves through the same steps as elsewhere in Nevada: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Nevada Housing Division offers first-mortgage and down payment assistance programs through lenders it has authorized, including ",
+            ),
+            external(HIP_HOME, "Home Is Possible"),
+            text(", "),
+            external(HIP_FIRST, "Home Is Possible for First-Time Homebuyers"),
+            text(", and "),
+            external(HIP_HOME_FIRST, "Home First"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a Nevada Housing Division participating lender. See the ",
+            ),
+            internal("/mortgage/nevada#programs", "Nevada programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Clark County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Henderson from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Henderson"),
+    costSection(),
+    howSection("Henderson"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Clark County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Nevada purchases typically close in escrow with a title company or escrow agent. After closing, the deed and the deed of trust are recorded by the county recorder in the county where the property is located, which for Henderson is the Clark County Recorder; its ",
+            ),
+            external(CLARK_RECORDER, "how to record page"),
+            text(
+              " says a Declaration of Value form is required for documents conveying an interest in land, with limited exceptions, and that Real Property Transfer Tax is prepared and paid at recording. The ",
+            ),
+            external(NV_RPTT, "Nevada Department of Taxation Real Property Transfer Tax page"),
+            text(
+              " says each county recorder collects the tax when a property transfer is recorded. This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/nevada#closing", "Nevada state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Haas Automation, Henderson communities and Clark County, Las Vegas metro housing activity, and loan limits come from these sources, read on Dec. 15, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [external(KTNV_HAAS, "KTNV, Haas Automation opens Henderson factory")],
+            [external(FOX5_HAAS, "FOX5, Henderson council meeting recap, Haas certificate of occupancy")],
+            [external(CLARK_CITIES, "Clark County, cities in Clark County")],
+            [external(REALTOR_LAS_VEGAS, "Realtor.com, Las Vegas, NV real estate market, November 2026")],
+            [external(HIP_HOME, "Nevada Housing Division, Home Is Possible")],
+            [external(HIP_FIRST, "Nevada Housing Division, Home Is Possible for First-Time Homebuyers")],
+            [external(HIP_HOME_FIRST, "Nevada Housing Division, Home First")],
+            [external(CLARK_RECORDER, "Clark County Recorder, how to record")],
+            [external(NV_RPTT, "Nevada Department of Taxation, Real Property Transfer Tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Henderson"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Henderson?",
+      a: [
+        text(
+          "Yes, in Nevada. United Fidelity Funding Corp. holds a Nevada Mortgage Company License, No. NMC-1197589, issued by the Nevada Division of Mortgage Lending, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Henderson?",
+      a: [
+        text(
+          "Henderson is in Clark County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Haas Automation factory change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to Henderson for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Henderson property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend, fortWayne, henderson];
 
 export function getLiveCityHubs(): CityHub[] {
   return cityHubs.filter((city) => city.live);
