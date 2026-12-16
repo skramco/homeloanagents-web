@@ -233,6 +233,41 @@ const FIXTURES: Fixture[] = [
       "https://tax.nv.gov/tax-types/real-property-transfer-tax/",
     ],
   },
+  {
+    state: "texas",
+    city: "mckinney",
+    stateName: "Texas",
+    county: "Collin",
+    licenseMarker: "Mortgage Banker Registration with the Texas Department of Savings and Mortgage Lending",
+    forbiddenLo: "Texas issues no separate MLO license number",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://gov.texas.gov/news/post/governor-abbott-announces-liteon-expansion-in-mckinney",
+      "https://communityimpact.com/grapevine-colleyville-southlake/development/deloitte-university-expansion-liteon-in-mckinney-check-out-5-of-the-latest-construction-projects-around-dfw/",
+      "https://www.realtor.com/realestateandhomes-search/McKinney_TX/overview",
+      "https://welcomehome.tdhca.texas.gov/programs",
+      "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/",
+      "https://www.collincountytx.gov/County-Clerk/land-recordings",
+    ],
+  },
+  {
+    state: "florida",
+    city: "lakeland",
+    stateName: "Florida",
+    county: "Polk",
+    licenseMarker: "Mortgage Lender License No. MLD506",
+    forbiddenLo: "MLO",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.globenewswire.com/news-release/2026/12/02/3414254/0/en/world-electric-opens-new-central-distribution-center-in-lakeland-florida-and-two-branches-in-homestead-and-st-augustine.html",
+      "https://lakelandedc.com/real-estate-data/development-activity/",
+      "https://www.lakelandgov.net/media/22850/nac-directory-contacts-as-of-3102026-website.pdf",
+      "https://www.realtor.com/realestateandhomes-search/Lakeland_FL/overview",
+      "https://www.floridahousing.org/programs/homebuyer-overview-page",
+      "https://www.floridahousing.org/live-local-act/hometown-heroes-program",
+      "https://www.polkclerkfl.gov/184",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -284,10 +319,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, and Henderson as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, and Lakeland as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -310,6 +345,11 @@ describe("city hubs", () => {
     assert.equal(getCityHub("nevada", "fort-wayne"), undefined);
     assert.equal(getCityHub("indiana", "henderson"), undefined);
     assert.equal(getCityHub("indiana", "fortwayne"), undefined);
+    assert.ok(getCityHub("texas", "mckinney"));
+    assert.ok(getCityHub("florida", "lakeland"));
+    assert.equal(getCityHub("florida", "mckinney"), undefined);
+    assert.equal(getCityHub("texas", "lakeland"), undefined);
+    assert.equal(getCityHub("texas", "mc-kinney"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -342,7 +382,14 @@ describe("city hubs", () => {
       getLiveCityHubsForState("nevada").map((city) => city.slug),
       ["henderson"],
     );
-    assert.deepEqual(getLiveCityHubsForState("texas"), []);
+    assert.deepEqual(
+      getLiveCityHubsForState("texas").map((city) => city.slug),
+      ["mckinney"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("florida").map((city) => city.slug),
+      ["lakeland"],
+    );
   });
 
   it("ties each city to a live state hub and a production path", () => {
@@ -380,6 +427,12 @@ describe("city hubs", () => {
       );
       assert.equal(json.includes(fixture.forbiddenLo), false, fixture.city);
     }
+    assert.equal(
+      JSON.stringify(getCityHub("texas", "mckinney")).includes(
+        "Texas issues no separate MLO license number",
+      ),
+      false,
+    );
   });
 
   it("keeps banned phrases, dashes, rates, and the 855 phone off city copy", () => {
@@ -471,6 +524,11 @@ describe("city hubs", () => {
           assert.equal(href.includes("cityofhenderson.com"), false, href);
         }
       }
+      if (fixture.city === "mckinney" || fixture.city === "lakeland") {
+        for (const href of hrefs) {
+          assert.equal(href.includes("mckinneytexas.org"), false, href);
+        }
+      }
     }
   });
 
@@ -521,6 +579,8 @@ describe("city hubs", () => {
       { state: "oregon", city: "bend" },
       { state: "indiana", city: "fort-wayne" },
       { state: "nevada", city: "henderson" },
+      { state: "texas", city: "mckinney" },
+      { state: "florida", city: "lakeland" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -615,7 +675,19 @@ describe("city hubs", () => {
         cities: getLiveCityHubsForState("texas"),
       }),
     );
-    assert.equal(texasHtml.includes("Cities in"), false);
+    assert.equal(texasHtml.includes('href="/mortgage/texas/mckinney"'), true);
+    assert.equal(texasHtml.includes("Cities in Texas"), true);
+    assert.equal(texasHtml.includes('href="#cities"'), true);
+    const florida = getStateHub("florida");
+    assert.ok(florida);
+    const floridaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: florida,
+        cities: getLiveCityHubsForState("florida"),
+      }),
+    );
+    assert.equal(floridaHtml.includes('href="/mortgage/florida/lakeland"'), true);
+    assert.equal(floridaHtml.includes("Cities in Florida"), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -671,6 +743,8 @@ describe("city hubs", () => {
       ["oregon", "bend", "Illustrative Bend neighborhood. AI-generated image."],
       ["indiana", "fort-wayne", "Illustrative Fort Wayne neighborhood. AI-generated image."],
       ["nevada", "henderson", "Illustrative Henderson neighborhood. AI-generated image."],
+      ["texas", "mckinney", "Illustrative McKinney neighborhood. AI-generated image."],
+      ["florida", "lakeland", "Illustrative Lakeland neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -691,6 +765,10 @@ describe("city hubs", () => {
     assert.deepEqual(bend?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(fortWayne?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(henderson?.hero.focal, { x: 58, y: 50 });
+    const mckinney = getCityHub("texas", "mckinney");
+    const lakeland = getCityHub("florida", "lakeland");
+    assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
