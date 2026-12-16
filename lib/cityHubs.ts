@@ -130,6 +130,25 @@ const HIP_HOME_FIRST = "https://www.homeispossiblenv.org/home-first-program";
 const CLARK_RECORDER =
   "https://www.clarkcountynv.gov/government/elected_officials/county_recorder/how-to-record";
 const NV_RPTT = "https://tax.nv.gov/tax-types/real-property-transfer-tax/";
+const TX_GOV_LITEON =
+  "https://gov.texas.gov/news/post/governor-abbott-announces-liteon-expansion-in-mckinney";
+const COMMUNITY_IMPACT_LITEON =
+  "https://communityimpact.com/grapevine-colleyville-southlake/development/deloitte-university-expansion-liteon-in-mckinney-check-out-5-of-the-latest-construction-projects-around-dfw/";
+const REALTOR_MCKINNEY =
+  "https://www.realtor.com/realestateandhomes-search/McKinney_TX/overview";
+const TDHCA_PROGRAMS = "https://welcomehome.tdhca.texas.gov/programs";
+const TSAHC_DPA = "https://www.tsahc.org/homebuyers-renters/loans-and-down-payment-assistance/";
+const COLLIN_CLERK = "https://www.collincountytx.gov/County-Clerk/land-recordings";
+const WORLD_ELECTRIC =
+  "https://www.globenewswire.com/news-release/2026/12/02/3414254/0/en/world-electric-opens-new-central-distribution-center-in-lakeland-florida-and-two-branches-in-homestead-and-st-augustine.html";
+const LAKELAND_EDC = "https://lakelandedc.com/real-estate-data/development-activity/";
+const LAKELAND_NAC =
+  "https://www.lakelandgov.net/media/22850/nac-directory-contacts-as-of-3102026-website.pdf";
+const REALTOR_LAKELAND =
+  "https://www.realtor.com/realestateandhomes-search/Lakeland_FL/overview";
+const FL_HOUSING_HOMEBUYER = "https://www.floridahousing.org/programs/homebuyer-overview-page";
+const FL_HOMETOWN_HEROES = "https://www.floridahousing.org/live-local-act/hometown-heroes-program";
+const POLK_CLERK = "https://www.polkclerkfl.gov/184";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -3348,7 +3367,642 @@ const henderson: CityHub = {
   ],
 };
 
-const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend, fortWayne, henderson];
+const mckinney: CityHub = {
+  live: true,
+  slug: "mckinney",
+  stateSlug: "texas",
+  stateCode: "TX",
+  stateName: "Texas",
+  name: "McKinney",
+  title: "McKinney, Texas home loans",
+  description:
+    "McKinney, TX home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Collin County loan limits and local context.",
+  canonicalPath: cityHubPath("texas", "mckinney"),
+  h1: "McKinney home loans with HomeLoanAgents",
+  eyebrow: "McKinney, Texas city guide",
+  indexLabel: "McKinney home loans",
+  indexSummary:
+    "LITEON's McKinney headquarters plans, Collin County loan limits, TDHCA and TSAHC program links, and closing customs for McKinney buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the McKinney area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in McKinney, how Collin County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Banker Registration with the Texas Department of Savings and Mortgage Lending. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the McKinney area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/mckinney-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative McKinney neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Two story red brick home with light stone trim, dark shutters and a columned covered porch, with pink crepe myrtles, a green lawn and a row of brick homes along a curving McKinney street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Texas mortgage banker registration",
+      text: "United Fidelity Funding Corp. holds a Mortgage Banker Registration with the Texas Department of Savings and Mortgage Lending.",
+    },
+    {
+      icon: "calendar",
+      title: "LITEON in McKinney",
+      text: "The Office of the Texas Governor announced in July 2026 that LITEON will establish a new North American headquarters for its advanced manufacturing facility in McKinney.",
+    },
+    {
+      icon: "map",
+      title: "Collin County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help McKinney-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Texas note that there is no separate MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("TX").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "McKinney FAQs",
+  sections: [
+    workingWithSection("Texas", "texas"),
+    {
+      id: "liteon",
+      heading: "LITEON and McKinney: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Office of the Texas Governor said on July 13, 2026 that Lite-On, Inc. (LITEON) will establish a new North American headquarters for its advanced manufacturing facility in McKinney for the production of AI power and infrastructure-related solutions, and that the initial phase of the project will create 500 jobs, according to its ",
+            ),
+            external(TX_GOV_LITEON, "press release"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Community Impact reported on Dec. 1, 2026 that, according to a state construction filing with the Texas Department of Licensing and Regulation, an existing warehouse building along Cypress Hill Drive in McKinney is expected to hold administrative offices, assembly line areas and warehouse space for Lite-On, a Taiwan-based manufacturer, with work estimated from Jan. 15 to Dec. 31, 2027 (",
+            ),
+            external(COMMUNITY_IMPACT_LITEON, "Community Impact"),
+            text(
+              "). Every job figure and date here is the state's or a news report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A manufacturing campus planning hundreds of jobs can bring new residents to the McKinney area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the McKinney area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "McKinney neighborhoods, Collin County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "McKinney has a historic downtown area around its courthouse square, older residential streets nearby, and newer subdivisions farther out, along with neighborhood associations and homeowners associations. The City of McKinney's Neighborhood Services Department works with residents to form neighborhood associations where there is no existing HOA, and the City recognizes neighborhood groups that register with it. The City has also established historic districts to protect buildings and sites that helped shape the city's identity. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of McKinney says it is located in central Collin County, Texas. FHFA's county list places Collin County in a metro area with Dallas, Denton, Tarrant and other North Texas counties, and all of those counties show the same conforming limits for 2026 and 2027. A listing with a McKinney mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many McKinney-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "McKinney housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's McKinney market page, with key indicators as of December 2026, showed 2,316 active listings citywide in McKinney, and said homes in McKinney spend a median of 58 days on the market (",
+            ),
+            external(REALTOR_MCKINNEY, "Realtor.com, McKinney, TX"),
+            text(
+              "). These are citywide figures for McKinney, not Collin County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Collin County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "McKinney is in Collin County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Collin County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the McKinney area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A McKinney purchase usually moves through the same steps as elsewhere in Texas: a purchase contract, a title company that handles the closing, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Texas Department of Housing and Community Affairs (TDHCA) and the Texas State Affordable Housing Corporation (TSAHC) offer official homebuyer and down payment assistance programs, such as ",
+            ),
+            external(TDHCA_PROGRAMS, "TDHCA homebuyer programs"),
+            text(" and "),
+            external(TSAHC_DPA, "TSAHC loans and down payment assistance"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a participating lender for these programs. See the ",
+            ),
+            internal("/mortgage/texas#programs", "Texas programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Collin County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to McKinney from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("McKinney"),
+    costSection(),
+    howSection("McKinney"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Collin County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Texas purchases typically close with a title company. After closing, the deed and the deed of trust are recorded in the real property records kept by the county clerk in the county where the property is located, which for McKinney is the ",
+            ),
+            external(COLLIN_CLERK, "Collin County Clerk land recordings office"),
+            text(
+              ". Texas does not have a state real estate transfer tax on a transaction that conveys fee simple title to real property; see the ",
+            ),
+            internal("/mortgage/texas#closing", "Texas state guide"),
+            text(
+              " for that rule and for how Texas title insurance premiums are set. This page does not quote a fee, a premium, or a tax amount. Who pays which charge is set by the purchase contract and local custom. Your title company can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about LITEON, McKinney neighborhoods and Collin County, McKinney housing activity, and loan limits come from these sources, read on Dec. 16, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [external(TX_GOV_LITEON, "Office of the Texas Governor, LITEON expansion in McKinney")],
+            [external(COMMUNITY_IMPACT_LITEON, "Community Impact, Lite-On McKinney facility construction filing")],
+            [external(REALTOR_MCKINNEY, "Realtor.com, McKinney, TX housing market")],
+            [external(TDHCA_PROGRAMS, "TDHCA, homebuyer programs")],
+            [external(TSAHC_DPA, "TSAHC, loans and down payment assistance")],
+            [external(COLLIN_CLERK, "Collin County Clerk, land recordings")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("McKinney"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in McKinney?",
+      a: [
+        text(
+          "Yes, in Texas. United Fidelity Funding Corp. holds a Mortgage Banker Registration with the Texas Department of Savings and Mortgage Lending, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in McKinney?",
+      a: [
+        text(
+          "McKinney is in Collin County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other North Texas counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the LITEON project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the McKinney area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a McKinney property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const lakeland: CityHub = {
+  live: true,
+  slug: "lakeland",
+  stateSlug: "florida",
+  stateCode: "FL",
+  stateName: "Florida",
+  name: "Lakeland",
+  title: "Lakeland, Florida home loans",
+  description:
+    "Lakeland, FL home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Polk County loan limits and local context.",
+  canonicalPath: cityHubPath("florida", "lakeland"),
+  h1: "Lakeland home loans with HomeLoanAgents",
+  eyebrow: "Lakeland, Florida city guide",
+  indexLabel: "Lakeland home loans",
+  indexSummary:
+    "World Electric's Lakeland distribution center, Polk County loan limits, Florida Housing program links, and closing customs for Lakeland buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Lakeland area for a new job, buying a first home near one of the city's lakes, or thinking about a refinance after years in the same house. This guide covers what is happening in Lakeland, how Polk County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lender License issued by the Florida Office of Financial Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Lakeland area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/lakeland-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Lakeland neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Cream stucco Florida home with a terracotta tile roof, arched windows and an arched columned porch beside a calm lake, with palm trees, moss draped oaks and a green lawn in Lakeland at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Florida mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lender License issued by the Florida Office of Financial Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "World Electric in Lakeland",
+      text: "World Electric announced in December 2026 that it is opening a new central distribution center in Lakeland in early 2027.",
+    },
+    {
+      icon: "map",
+      title: "Polk County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Lakeland-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("FL"),
+  faqTitle: "Lakeland FAQs",
+  sections: [
+    workingWithSection("Florida", "florida"),
+    {
+      id: "world-electric",
+      heading: "World Electric and Lakeland: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "World Electric, a Sonepar company, said on Dec. 2, 2026 that it is opening a new central distribution center in Lakeland, Florida in early 2027, and that the center will give customers across the Tampa and Orlando markets improved product availability and faster deliveries, according to its ",
+            ),
+            external(WORLD_ELECTRIC, "announcement"),
+            text(
+              ". The release describes the Lakeland facility as 274,000 square feet and says it will restock the company's branches, handle cross-docking, and deliver directly to customers.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("The Lakeland Economic Development Council's "),
+            external(LAKELAND_EDC, "development activity list"),
+            text(
+              " lists the World Electric project in its New Company Investment table with 100 jobs. Every job figure and date here is a company or economic development report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? New jobs like these can bring new residents to the Lakeland area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Lakeland area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Lakeland neighborhoods, Polk County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Lakeland says much of the city's culture and its neighborhoods are built around the 38 named lakes found in the community. The City's Neighborhood Outreach Office works with registered neighborhood associations, and its Neighborhood Association Directory lists associations such as Camphor Heights, Crystal Lake, Historic Cumberland, Historic Lake Hunter, Lake Miriam, Lakeshore, and Shore Acres (",
+            ),
+            external(LAKELAND_NAC, "City of Lakeland Neighborhood Association Directory, March 2026"),
+            text("). These are the City's association names, and this is not a ranking or a description of any area."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Lakeland is in Polk County; Realtor.com's Lakeland market page describes Lakeland as being in Polk County. FHFA's county list places Polk County alone in its metro area. A listing with a Lakeland mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Lakeland-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Lakeland housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Lakeland market page, with key indicators as of December 2026, showed 2,429 active listings citywide in Lakeland, and said homes in Lakeland spend a median of 68 days on the market (",
+            ),
+            external(REALTOR_LAKELAND, "Realtor.com, Lakeland, FL"),
+            text(
+              "). These are citywide figures for Lakeland, not Lakeland metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Polk County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Lakeland is in Polk County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Polk County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Lakeland area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Lakeland purchase usually moves through the same steps as elsewhere in Florida: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Florida Housing Finance Corporation (Florida Housing) offers first-mortgage and down payment assistance programs through lenders it has authorized, including the ",
+            ),
+            external(FL_HOUSING_HOMEBUYER, "Florida Housing Homebuyer Program"),
+            text(" and "),
+            external(FL_HOMETOWN_HEROES, "Hometown Heroes"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a Florida Housing participating lender. See the ",
+            ),
+            internal("/mortgage/florida#programs", "Florida programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Polk County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Lakeland from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Lakeland"),
+    costSection(),
+    howSection("Lakeland"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Polk County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Florida purchases typically close with a title company or closing agent, rather than a required attorney closing. After closing, the deed and mortgage are recorded in the official records kept by the county clerk in the county where the property is located, which for Lakeland is the Polk County Clerk; its ",
+            ),
+            external(POLK_CLERK, "Official Records page"),
+            text(
+              " says that, as County Recorder, the Clerk maintains the official records of the county, including deeds and mortgages, and that official records can be recorded at its offices in Bartow, Lakeland, or Lake Alfred. Florida imposes a documentary stamp tax on documents that transfer an interest in Florida real property, and often on promissory notes and recorded mortgages; see the ",
+            ),
+            internal("/mortgage/florida#closing", "Florida state guide"),
+            text(
+              ". This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Your closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about World Electric, Lakeland neighborhoods and Polk County, Lakeland housing activity, and loan limits come from these sources, read on Dec. 16, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [external(WORLD_ELECTRIC, "World Electric, new central distribution center in Lakeland")],
+            [external(LAKELAND_EDC, "Lakeland Economic Development Council, development activity")],
+            [external(LAKELAND_NAC, "City of Lakeland, Neighborhood Association Directory, March 2026")],
+            [external(REALTOR_LAKELAND, "Realtor.com, Lakeland, FL housing market")],
+            [external(FL_HOUSING_HOMEBUYER, "Florida Housing, homebuyer overview")],
+            [external(FL_HOMETOWN_HEROES, "Florida Housing, Hometown Heroes")],
+            [external(POLK_CLERK, "Polk County Clerk, Official Records")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Lakeland"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Lakeland?",
+      a: [
+        text(
+          "Yes, in Florida. United Fidelity Funding Corp. holds a Florida Mortgage Lender License, No. MLD506, issued by the Florida Office of Financial Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Lakeland?",
+      a: [
+        text(
+          "Lakeland is in Polk County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the World Electric distribution center change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to Lakeland for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Lakeland property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+
+const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend, fortWayne, henderson, mckinney, lakeland];
 
 export function getLiveCityHubs(): CityHub[] {
   return cityHubs.filter((city) => city.live);
