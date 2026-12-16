@@ -16,6 +16,7 @@ import {
   type ResolveRecapEmailResult,
 } from "@/lib/webhooks/resolveRecapEmail";
 import { verifyXaiWebhookRequest } from "@/lib/webhooks/verifyXaiWebhook";
+import { loansForCaller, type LoanBorrowers } from "@/lib/webhooks/existingLoan";
 
 export const runtime = "nodejs";
 
@@ -98,6 +99,14 @@ export async function POST(request: Request) {
   if (upsertError || !saved) {
     console.error("call_leads upsert failed", upsertError);
     return Response.json({ error: "Database error" }, { status: 500 });
+  }
+
+  // A borrower who already has a loan is calling about it, not a new lead: the admin app shows
+  // the call on their loan and drafts a status email to the email on file. No new-lead recap.
+  const existingLoans = await existingLoansForCaller(supabase, phone, email);
+  if (existingLoans.length) {
+    console.info("call recap skipped: existing borrower", { call_id: callId, loans: existingLoans.length });
+    return Response.json({ status: "existing_borrower", call_id: callId }, { status: 200 });
   }
 
   if (generated.blockedTerm || sendPlan.action === "block") {
@@ -208,6 +217,33 @@ export async function POST(request: Request) {
     },
     { status: 200 },
   );
+}
+
+/** Loans whose borrower has this phone or email. Empty on any error, so the recap still goes. */
+async function existingLoansForCaller(
+  supabase: ReturnType<typeof getSupabaseAdmin>,
+  phone: string | null,
+  email: string | null,
+): Promise<string[]> {
+  if (!phoneLast10(phone) && !email) return [];
+  try {
+    const { data, error } = await supabase
+      .from("vesta_loan_cache")
+      .select("vesta_loan_id, borrowers:loan->borrowers")
+      .limit(5000);
+    if (error) {
+      console.warn("existing loan check skipped", error.message);
+      return [];
+    }
+    const loans: LoanBorrowers[] = (data ?? []).map((row: Record<string, unknown>) => ({
+      vestaLoanId: String(row.vesta_loan_id ?? ""),
+      borrowers: row.borrowers,
+    }));
+    return loansForCaller(phone, email, loans);
+  } catch (err) {
+    console.warn("existing loan check skipped", err instanceof Error ? err.message : err);
+    return [];
+  }
 }
 
 const PHONE_MATCH_PAGE_SIZE = 1000;

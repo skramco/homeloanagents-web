@@ -65,7 +65,7 @@ export function buildRecapEmailDocument(fields: RecapFields, recipientName: stri
                 <p style="margin:0 0 8px;"><strong>What you asked about:</strong> ${escapeHtml(fields.askedAbout)}</p>
                 <p style="margin:0 0 8px;"><strong>Property state:</strong> ${escapeHtml(fields.propertyState)}</p>
                 <p style="margin:0 0 16px;"><strong>How we will follow up:</strong> ${escapeHtml(fields.followUp)}</p>
-                <p style="margin:0 0 12px;">${escapeHtml(followUp)} You can reply to this email or call <a href="tel:+14175243687" style="color:#0f4c81;">${RECAP_PHONE}</a> at any time with questions or concerns.</p>
+                <p style="margin:0 0 12px;">${escapeHtml(followUp)} You can reply to this email, write to <a href="mailto:support@homeloanagents.com" style="color:#0f4c81;">support@homeloanagents.com</a>, or call <a href="tel:+14175243687" style="color:#0f4c81;">${RECAP_PHONE}</a> at any time with questions or concerns.</p>
                 <p style="margin:0 0 12px;">${escapeHtml(SSN_PARAGRAPH)}</p>
                 <p style="margin:0;">${escapeHtml(SUMMARY_CLOSE)}</p>
               </td>
@@ -97,7 +97,7 @@ Thank you for calling HomeLoanAgents. Here is a short summary of your call:
 - Property state: ${fields.propertyState}
 - How we will follow up: ${fields.followUp}
 
-${followUp} You can reply to this email or call ${RECAP_PHONE} at any time with questions or concerns.
+${followUp} You can reply to this email, write to support@homeloanagents.com, or call ${RECAP_PHONE} at any time with questions or concerns.
 
 ${SSN_PARAGRAPH}
 
