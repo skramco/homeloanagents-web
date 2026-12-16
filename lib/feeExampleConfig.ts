@@ -8,16 +8,16 @@ import { FLAT_ORIGINATION_FEE } from "./constants";
  * that zone is Saturday or Sunday and confirmedDate is the preceding Friday.
  * Weekday is taken from the Pacific date key, not the local clock. Edit this
  * file to update the day or the figures.
- * Figures confirmed 12/15/2026 from Vesta quotes at 7:50:50 to 7:51:14 AM PT
+ * Figures confirmed 12/16/2026 from Vesta quotes at 7:55:22 to 7:55:37 AM PT
  * (Vesta beta loan 1112344, production pricing; evidence
- * /workspace/compliance/evidence/hla-pricing-2026-12-15/summary.md), Root
+ * /workspace/compliance/evidence/hla-pricing-2026-12-16/summary.md), Root
  * Conv 30yr Fixed 6.750%, APRs per Sentinel's recompute, APR fees unchanged.
  */
 export const feeExampleConfig = {
-  confirmedDate: "2026-12-15",
+  confirmedDate: "2026-12-16",
 
-  asOfDate: "12/15/2026",
-  asOfDateTime: "12/15/2026, 7:50 a.m. PT",
+  asOfDate: "12/16/2026",
+  asOfDateTime: "12/16/2026, 7:55 a.m. PT",
 
   flatOriginationFee: FLAT_ORIGINATION_FEE,
   sliderMin: 100_000,
