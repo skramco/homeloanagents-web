@@ -268,6 +268,44 @@ const FIXTURES: Fixture[] = [
       "https://www.polkclerkfl.gov/184",
     ],
   },
+  {
+    state: "wisconsin",
+    city: "madison",
+    stateName: "Wisconsin",
+    county: "Dane",
+    licenseMarker: "Mortgage Banker License No. 34381BA",
+    forbiddenLo: "WI Mortgage Loan Originator License",
+    imageSlug: "madison",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://finance-commerce.com/2026/12/realta-fusion-wisconsin-fusion-milestone-wham/",
+      "https://www.cityofmadison.com/dpced/planning/neighborhoods/organizations",
+      "https://www.realtor.com/realestateandhomes-search/Madison_WI/overview",
+      "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
+      "https://www.wheda.com/home-buyers/find-a-wheda-lender/",
+      "https://rod.danecounty.gov/",
+      "https://docs.legis.wisconsin.gov/statutes/statutes/59/iv/43",
+      "https://www.revenue.wi.gov/Pages/RETr/Home.aspx",
+    ],
+  },
+  {
+    state: "oregon",
+    city: "medford",
+    stateName: "Oregon",
+    county: "Jackson",
+    licenseMarker: "Oregon Mortgage Lending License No. 34381",
+    forbiddenLo: "Oregon issues no separate MLO license number",
+    imageSlug: "medford",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.grantspasstribune.com/medford-airport-plans-january-start-for-terminal-expansion-after-record-passenger-year/",
+      "https://www.realtor.com/realestateandhomes-search/Medford_OR/overview",
+      "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx",
+      "https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx",
+      "https://jacksoncountyor.gov/departments/clerk/recording/services/recorded_document_research_and_copies.php",
+      "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -319,10 +357,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, and Lakeland as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, and Medford as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -350,6 +388,11 @@ describe("city hubs", () => {
     assert.equal(getCityHub("florida", "mckinney"), undefined);
     assert.equal(getCityHub("texas", "lakeland"), undefined);
     assert.equal(getCityHub("texas", "mc-kinney"), undefined);
+    assert.ok(getCityHub("wisconsin", "madison"));
+    assert.ok(getCityHub("oregon", "medford"));
+    assert.equal(getCityHub("oregon", "madison"), undefined);
+    assert.equal(getCityHub("wisconsin", "medford"), undefined);
+    assert.equal(getCityHub("wisconsin", "madison-wi"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -368,11 +411,11 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("wisconsin").map((city) => city.slug),
-      ["eau-claire"],
+      ["eau-claire", "madison"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("oregon").map((city) => city.slug),
-      ["bend"],
+      ["bend", "medford"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("indiana").map((city) => city.slug),
@@ -430,6 +473,18 @@ describe("city hubs", () => {
     assert.equal(
       JSON.stringify(getCityHub("texas", "mckinney")).includes(
         "Texas issues no separate MLO license number",
+      ),
+      false,
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("wisconsin", "madison")).includes(
+        "WI Mortgage Loan Originator License",
+      ),
+      false,
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("oregon", "medford")).includes(
+        "Oregon issues no separate MLO license number",
       ),
       false,
     );
@@ -529,6 +584,11 @@ describe("city hubs", () => {
           assert.equal(href.includes("mckinneytexas.org"), false, href);
         }
       }
+      if (fixture.city === "madison" || fixture.city === "medford") {
+        for (const href of hrefs) {
+          assert.equal(href.includes("medfordoregon.gov"), false, href);
+        }
+      }
     }
   });
 
@@ -581,6 +641,8 @@ describe("city hubs", () => {
       { state: "nevada", city: "henderson" },
       { state: "texas", city: "mckinney" },
       { state: "florida", city: "lakeland" },
+      { state: "wisconsin", city: "madison" },
+      { state: "oregon", city: "medford" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -639,6 +701,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(wisconsinHtml.includes('href="/mortgage/wisconsin/eau-claire"'), true);
+    assert.equal(wisconsinHtml.includes('href="/mortgage/wisconsin/madison"'), true);
     assert.equal(wisconsinHtml.includes("Cities in Wisconsin"), true);
     assert.equal(wisconsinHtml.includes('href="#cities"'), true);
     const oregonHtml = renderToStaticMarkup(
@@ -648,6 +711,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(oregonHtml.includes('href="/mortgage/oregon/bend"'), true);
+    assert.equal(oregonHtml.includes('href="/mortgage/oregon/medford"'), true);
     assert.equal(oregonHtml.includes("Cities in Oregon"), true);
     const indiana = getStateHub("indiana");
     const nevada = getStateHub("nevada");
@@ -745,6 +809,8 @@ describe("city hubs", () => {
       ["nevada", "henderson", "Illustrative Henderson neighborhood. AI-generated image."],
       ["texas", "mckinney", "Illustrative McKinney neighborhood. AI-generated image."],
       ["florida", "lakeland", "Illustrative Lakeland neighborhood. AI-generated image."],
+      ["wisconsin", "madison", "Illustrative Madison neighborhood. AI-generated image."],
+      ["oregon", "medford", "Illustrative Medford neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -767,8 +833,12 @@ describe("city hubs", () => {
     assert.deepEqual(henderson?.hero.focal, { x: 58, y: 50 });
     const mckinney = getCityHub("texas", "mckinney");
     const lakeland = getCityHub("florida", "lakeland");
+    const madison = getCityHub("wisconsin", "madison");
+    const medford = getCityHub("oregon", "medford");
     assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(madison?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(medford?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {

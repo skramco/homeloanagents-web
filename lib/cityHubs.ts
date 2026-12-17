@@ -149,6 +149,16 @@ const REALTOR_LAKELAND =
 const FL_HOUSING_HOMEBUYER = "https://www.floridahousing.org/programs/homebuyer-overview-page";
 const FL_HOMETOWN_HEROES = "https://www.floridahousing.org/live-local-act/hometown-heroes-program";
 const POLK_CLERK = "https://www.polkclerkfl.gov/184";
+const FINANCE_COMMERCE_REALTA =
+  "https://finance-commerce.com/2026/12/realta-fusion-wisconsin-fusion-milestone-wham/";
+const MADISON_ORGS = "https://www.cityofmadison.com/dpced/planning/neighborhoods/organizations";
+const REALTOR_MADISON = "https://www.realtor.com/realestateandhomes-search/Madison_WI/overview";
+const DANE_DEEDS = "https://rod.danecounty.gov/";
+const GRANTS_PASS_AIRPORT =
+  "https://www.grantspasstribune.com/medford-airport-plans-january-start-for-terminal-expansion-after-record-passenger-year/";
+const REALTOR_MEDFORD = "https://www.realtor.com/realestateandhomes-search/Medford_OR/overview";
+const JACKSON_CLERK =
+  "https://jacksoncountyor.gov/departments/clerk/recording/services/recorded_document_research_and_copies.php";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -4002,7 +4012,675 @@ const lakeland: CityHub = {
 };
 
 
-const cityHubs: CityHub[] = [phoenix, tucson, boise, spokane, siouxFalls, eauClaire, bend, fortWayne, henderson, mckinney, lakeland];
+const madison: CityHub = {
+  live: true,
+  slug: "madison",
+  stateSlug: "wisconsin",
+  stateCode: "WI",
+  stateName: "Wisconsin",
+  name: "Madison",
+  title: "Madison, Wisconsin home loans",
+  description:
+    "Madison, WI home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Dane County loan limits and local context.",
+  canonicalPath: cityHubPath("wisconsin", "madison"),
+  h1: "Madison home loans with HomeLoanAgents",
+  eyebrow: "Madison, Wisconsin city guide",
+  indexLabel: "Madison home loans",
+  indexSummary:
+    "Realta Fusion's Madison facility plans, Dane County loan limits, WHEDA program links, and closing customs for Madison buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Madison area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Madison, how Dane County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Banker License issued by the Wisconsin Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Madison area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/madison-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Madison neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Two story cream sided home with a stone porch and tapered columns beside a brick foursquare home with a columned porch, with autumn trees, a red leafed tree and green lawns along a curving Madison street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Wisconsin mortgage banker license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Banker License issued by the Wisconsin Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Realta Fusion in Madison",
+      text: "Finance & Commerce reported in December 2026 that Realta Fusion is building a research and development facility at Madison's former Oscar Mayer plant.",
+    },
+    {
+      icon: "map",
+      title: "Dane County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Madison-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Wisconsin MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("WI").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Madison FAQs",
+  sections: [
+    workingWithSection("Wisconsin", "wisconsin"),
+    {
+      id: "realta-fusion",
+      heading: "Realta Fusion and Madison: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Finance & Commerce reported on Dec. 9, 2026 that Realta Fusion, a Madison-based fusion company founded in 2022 by University of Wisconsin-Madison researchers, is building a research and development facility at Madison's former Oscar Mayer plant, where it will eventually house a new device five times larger than its current machine, and that the new machine is expected to be operational by 2030 (",
+            ),
+            external(FINANCE_COMMERCE_REALTA, "Finance & Commerce"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The same report said the company employs about 65 people and that the facility at Oscar Mayer is expected to create an additional 500 jobs. Every job figure and date here is a news report of the company's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A research facility planning hundreds of jobs can bring new residents to the Madison area, and steady work nearby may lead some people who already live here to think about a first purchase, a move-up, or a refinance. It does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Madison area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Madison neighborhoods, Dane County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Madison says Madison is made up of many different neighborhoods, and the City supports neighborhood associations, homeowners associations, neighborhood centers, community centers, planning councils and other neighborhood-serving groups. Its ",
+            ),
+            external(MADISON_ORGS, "neighborhood organizations page"),
+            text(
+              " lists contact details for neighborhood organizations recognized by the City, including Allied Dunn's Marsh, Arboretum, Bay Creek, Capitol Neighborhoods, Dudgeon-Monroe, Greenbush, and Lake Edge. These are the City's organization names, and this is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Madison is in Dane County; Realtor.com's Madison market page describes Madison as being in Dane County. FHFA's county list places Dane County in a metro area with Columbia, Green and Iowa counties, and all four counties show the same conforming limits for 2026 and 2027. A listing with a Madison mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Madison-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Madison housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Madison market page, with key indicators as of December 2026, showed 822 active listings citywide in Madison, and said homes in Madison spend a median of 56 days on the market (",
+            ),
+            external(REALTOR_MADISON, "Realtor.com, Madison, WI"),
+            text(
+              "). These are citywide figures for Madison, not Dane County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Dane County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Madison is in Dane County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Dane County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Madison area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Madison purchase usually moves through the same steps as elsewhere in Wisconsin: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Wisconsin Housing and Economic Development Authority (WHEDA) offers first-mortgage programs such as WHEDA Advantage Conventional and WHEDA Advantage FHA, and down payment assistance, through approved WHEDA lenders. WHEDA lists its ",
+            ),
+            external(WHEDA_PROGRAMS, "available programs"),
+            text(" and a "),
+            external(WHEDA_LENDERS, "master lender list"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an approved WHEDA lender. See the ",
+            ),
+            internal("/mortgage/wisconsin#programs", "Wisconsin programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Dane County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Madison from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Madison"),
+    costSection(),
+    howSection("Madison"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Dane County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Wisconsin purchases typically close with a title company or closing agent. After closing, the deed and mortgage are recorded with the register of deeds in the county where the property is located, which for Madison is the ",
+            ),
+            external(DANE_DEEDS, "Dane County Register of Deeds"),
+            text(
+              "; that office says its Real Estate Section maintains land records for property located in Dane County and records other documents. The register of deeds' duties are set out in ",
+            ),
+            external(WIS_STAT_5943, "Wis. Stat. 59.43"),
+            text(
+              ", which includes recording documents and indicating the real estate transfer fee paid on conveyances, and the Wisconsin Department of Revenue describes the ",
+            ),
+            external(WI_RETR, "Real Estate Transfer Return"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/wisconsin#closing", "Wisconsin state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Realta Fusion, Madison neighborhoods and Dane County, Madison housing activity, and loan limits come from these sources, read on Dec. 17, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                FINANCE_COMMERCE_REALTA,
+                "Finance & Commerce, Realta Fusion reaches key fusion milestone in Wisconsin",
+              ),
+            ],
+            [external(MADISON_ORGS, "City of Madison, neighborhood organizations")],
+            [external(REALTOR_MADISON, "Realtor.com, Madison, WI housing market")],
+            [external(WHEDA_PROGRAMS, "WHEDA, available programs")],
+            [external(WHEDA_LENDERS, "WHEDA, master lender list")],
+            [external(DANE_DEEDS, "Dane County Register of Deeds")],
+            [external(WIS_STAT_5943, "Wisconsin Statutes 59.43, register of deeds")],
+            [external(WI_RETR, "Wisconsin Department of Revenue, Real Estate Transfer Return")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Madison"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Madison?",
+      a: [
+        text(
+          "Yes, in Wisconsin. United Fidelity Funding Corp. holds a Wisconsin Mortgage Banker License, No. 34381BA, issued by the Wisconsin Department of Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Madison?",
+      a: [
+        text(
+          "Madison is in Dane County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Realta Fusion project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an employer or a construction project does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Madison area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Madison property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const medford: CityHub = {
+  live: true,
+  slug: "medford",
+  stateSlug: "oregon",
+  stateCode: "OR",
+  stateName: "Oregon",
+  name: "Medford",
+  title: "Medford, Oregon home loans",
+  description:
+    "Medford, OR home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Jackson County loan limits and local context.",
+  canonicalPath: cityHubPath("oregon", "medford"),
+  h1: "Medford home loans with HomeLoanAgents",
+  eyebrow: "Medford, Oregon city guide",
+  indexLabel: "Medford home loans",
+  indexSummary:
+    "The Medford airport terminal expansion plans, Jackson County loan limits, Oregon Housing and Community Services program links, and closing customs for Medford buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Medford area for a new job, buying a first home in the Rogue Valley, or thinking about a refinance after years in the same house. This guide covers what is happening in Medford, how Jackson County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds an Oregon Mortgage Lending License issued by the Oregon Division of Financial Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Medford area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/medford-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Medford neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story craftsman ranch home with a covered porch on stone piers and tan siding beneath a large oak tree, with a row of ranch homes, oak trees and oak covered hills along a curving Medford street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Oregon mortgage lending license",
+      text: "United Fidelity Funding Corp. holds an Oregon Mortgage Lending License issued by the Oregon Division of Financial Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "Medford airport expansion",
+      text: "The Grants Pass Tribune reported in November 2026 that Rogue Valley International-Medford Airport plans to begin utility and site work in January 2027 for a terminal expansion.",
+    },
+    {
+      icon: "map",
+      title: "Jackson County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Medford-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub notes that Oregon issues no separate MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("OR").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Medford FAQs",
+  sections: [
+    workingWithSection("Oregon", "oregon"),
+    {
+      id: "airport",
+      heading: "The Medford airport and Medford: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Grants Pass Tribune reported on Nov. 9, 2026 that Rogue Valley International-Medford Airport plans to begin utility and site work in January 2027 for a terminal expansion that would add a two-story concourse and nearly double the building's floor area, with construction expected to begin that fall and the first phase targeted for completion by the end of 2029 (",
+            ),
+            external(GRANTS_PASS_AIRPORT, "Grants Pass Tribune"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The same report said the airport handled a record 1.1 million passengers in 2025, that Medford serves an eight-county area across southwestern Oregon and Northern California, and that Jackson County owns the airport. The report also said the airport has yet to announce an opening date for the new gates. Every date here is a news report of the airport's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A larger terminal can change how people travel to and from the Medford area, but it does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of the airport or any employer.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Medford area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Medford neighborhoods, Jackson County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Medford is in the Rogue Valley of southwestern Oregon, with residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Medford is in Jackson County; Realtor.com's Medford market page describes Medford as being in Jackson County. FHFA's county list places Jackson County alone in its metro area. A listing with a Medford mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Medford-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Medford housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Medford market page, with key indicators as of December 2026, showed 583 active listings citywide in Medford, and said homes in Medford spend a median of 74 days on the market (",
+            ),
+            external(REALTOR_MEDFORD, "Realtor.com, Medford, OR"),
+            text(
+              "). These are citywide figures for Medford, not Jackson County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Jackson County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Medford is in Jackson County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Jackson County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Medford area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Medford purchase usually moves through the same steps as elsewhere in Oregon: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("Oregon Housing and Community Services (OHCS) offers "),
+            external(OHCS_FLEX, "Flex Lending"),
+            text(
+              ", which consists of two first-mortgage products, FirstHome and NextStep, and can be paired with ",
+            ),
+            external(OHCS_DPA, "down payment assistance"),
+            text(
+              ", through approved mortgage lenders. HomeLoanAgents does not claim on this page to be an OHCS approved lender. See the ",
+            ),
+            internal("/mortgage/oregon#programs", "Oregon programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Jackson County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Medford from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Medford"),
+    costSection(),
+    howSection("Medford"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Jackson County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Oregon purchases typically close in escrow with a title company or escrow agent. After closing, documents such as the deed and the deed of trust are recorded by the county clerk in the county where the property is located, which for Medford is the Jackson County Clerk's Office; its ",
+            ),
+            external(JACKSON_CLERK, "Recorded Document Research and Copies page"),
+            text(
+              " says property deeds, mortgages, reconveyances, liens, and many other document types are recorded and maintained by the Clerk's Office in Medford. The county clerk's recording duties are described in ",
+            ),
+            external(ORS_205, "ORS 205.130"),
+            text(
+              ". Oregon does not impose a statewide real estate transfer tax; Washington County imposes one on many transfers in that county, which is not Jackson County. This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/oregon#closing", "Oregon state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Medford airport expansion, Medford and Jackson County, Medford housing activity, and loan limits come from these sources, read on Dec. 17, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                GRANTS_PASS_AIRPORT,
+                "Grants Pass Tribune, Medford airport plans January start for terminal expansion",
+              ),
+            ],
+            [external(REALTOR_MEDFORD, "Realtor.com, Medford, OR housing market")],
+            [external(OHCS_FLEX, "OHCS, Flex Lending")],
+            [external(OHCS_DPA, "OHCS, down payment assistance")],
+            [external(JACKSON_CLERK, "Jackson County Clerk, recorded document research and copies")],
+            [external(ORS_205, "Oregon Revised Statutes chapter 205, county clerks")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Medford"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Medford?",
+      a: [
+        text(
+          "Yes, in Oregon. United Fidelity Funding Corp. holds an Oregon Mortgage Lending License, No. 34381, issued by the Oregon Division of Financial Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Medford?",
+      a: [
+        text(
+          "Medford is in Jackson County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the airport expansion change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a construction project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Medford area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Medford property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const cityHubs: CityHub[] = [
+  phoenix,
+  tucson,
+  boise,
+  spokane,
+  siouxFalls,
+  eauClaire,
+  bend,
+  fortWayne,
+  henderson,
+  mckinney,
+  lakeland,
+  madison,
+  medford,
+];
 
 export function getLiveCityHubs(): CityHub[] {
   return cityHubs.filter((city) => city.live);
