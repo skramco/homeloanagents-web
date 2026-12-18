@@ -159,6 +159,22 @@ const GRANTS_PASS_AIRPORT =
 const REALTOR_MEDFORD = "https://www.realtor.com/realestateandhomes-search/Medford_OR/overview";
 const JACKSON_CLERK =
   "https://jacksoncountyor.gov/departments/clerk/recording/services/recorded_document_research_and_copies.php";
+const CHAMPAIGN_HOUSING_STUDY = "https://engagechampaign.org/housing-study";
+const CU_CITIZENACCESS_CHAMPAIGN =
+  "https://cu-citizenaccess.org/2026/12/champaign-housing-study-finds-7000-new-housing-units-needed-by-2035/";
+const REALTOR_CHAMPAIGN =
+  "https://www.realtor.com/realestateandhomes-search/Champaign_IL/overview";
+const IHDA_PROGRAMS = "https://www.ihda.org/lenders-realtors/lending-programs/";
+const IHDA_LENDERS = "https://www.ihda.org/my-home/find-an-ihda-lender/";
+const CHAMPAIGN_RECORDER = "https://champaigncountyclerkil.gov/recorder-deeds";
+const IL_TRANSFER_TAX = "https://tax.illinois.gov/research/taxinformation/property/realestate.html";
+const IL_MYDEC =
+  "https://tax.illinois.gov/localgovernments/property/property-transfer-tax-declarations-and-mydec.html";
+const BSQUARE_BLOOMINGTON =
+  "https://bsquarebulletin.com/bloomington-plan-commission-oks-1-237-bedroom-student-housing-project-near-iu-stadium/";
+const REALTOR_BLOOMINGTON =
+  "https://www.realtor.com/realestateandhomes-search/Bloomington_IN/overview";
+const MONROE_RECORDER = "https://www.in.gov/counties/monroe/departments/recorder";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -4666,6 +4682,676 @@ const medford: CityHub = {
   ],
 };
 
+const champaign: CityHub = {
+  live: true,
+  slug: "champaign",
+  stateSlug: "illinois",
+  stateCode: "IL",
+  stateName: "Illinois",
+  name: "Champaign",
+  title: "Champaign, Illinois home loans",
+  description:
+    "Champaign, IL home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Champaign County loan limits and local context.",
+  canonicalPath: cityHubPath("illinois", "champaign"),
+  h1: "Champaign home loans with HomeLoanAgents",
+  eyebrow: "Champaign, Illinois city guide",
+  indexLabel: "Champaign home loans",
+  indexSummary:
+    "Champaign's adopted housing needs strategy, Champaign County loan limits, IHDA program links, and closing customs for Champaign buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Champaign area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Champaign, how Champaign County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds an Illinois Residential Mortgage License issued by the Illinois Department of Financial and Professional Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Champaign area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/champaign-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Champaign neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Two story brick and light gray sided American Foursquare home with a covered front porch on brick columns, with a row of brick homes, autumn trees and green lawns along a curving Champaign street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Illinois residential mortgage license",
+      text: "United Fidelity Funding Corp. holds an Illinois Residential Mortgage License issued by the Illinois Department of Financial and Professional Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "Champaign housing strategy",
+      text: "The City of Champaign says its City Council adopted a Housing Needs Analysis and Strategy on Aug. 18, 2026.",
+    },
+    {
+      icon: "map",
+      title: "Champaign County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Champaign-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Illinois MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("IL").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Champaign FAQs",
+  sections: [
+    workingWithSection("Illinois", "illinois"),
+    {
+      id: "housing-study",
+      heading: "Champaign's housing strategy: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Champaign says its City Council adopted a Housing Needs Analysis and Strategy on Aug. 18, 2026. The City conducted the study with RDG Planning and Design from March 2025 to August 2026 (",
+            ),
+            external(CHAMPAIGN_HOUSING_STUDY, "City of Champaign, Housing Needs Analysis and Strategy"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City says the study found that about 7,000 additional housing units need to be built in Champaign from 2025 to 2035 to keep up with population growth and increase the supply of available for-sale and rental homes. CU-CitizenAccess reported on Dec. 17, 2026 that the study's recommendations include updating residential zoning codes to allow a larger range of housing types (",
+            ),
+            external(CU_CITIZENACCESS_CHAMPAIGN, "CU-CitizenAccess"),
+            text(
+              "). These are the City's findings and plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A city planning for more housing may see new homes and apartments over time, and people who live or work in the Champaign area may think about a first purchase, a move, or a refinance. A housing study does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any city plan.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Champaign area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Champaign neighborhoods, Champaign County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Champaign, Illinois has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Champaign is in Champaign County; Realtor.com's Champaign market page describes Champaign as being in Champaign County. FHFA's county list places Champaign County in a metro area with Ford and Piatt counties, and all three counties show the same conforming limits for 2026 and 2027. A listing with a Champaign mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Champaign-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Champaign housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Champaign market page, with key indicators as of December 2026, showed 251 active listings citywide in Champaign, and said homes in Champaign spend a median of 65 days on the market (",
+            ),
+            external(REALTOR_CHAMPAIGN, "Realtor.com, Champaign, IL"),
+            text(
+              "). These are citywide figures for Champaign, not Champaign County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Champaign County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Champaign is in Champaign County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Champaign County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Champaign area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Champaign purchase usually moves through the same steps as elsewhere in Illinois: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Illinois Housing Development Authority (IHDA) offers first-mortgage and down payment and closing cost assistance programs through lenders it has authorized. IHDA lists its ",
+            ),
+            external(IHDA_PROGRAMS, "lending programs"),
+            text(" and a way to "),
+            external(IHDA_LENDERS, "find an IHDA lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an IHDA participating lender. See the ",
+            ),
+            internal("/mortgage/illinois#programs", "Illinois programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Champaign County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Champaign from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Champaign"),
+    costSection(),
+    howSection("Champaign"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Champaign County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Illinois purchases typically close with a title company or closing agent, and attorneys are commonly involved. Local custom varies by county. After closing, the deed is recorded with the county recorder in the county where the property is located, which for Champaign is the Champaign County Recorder of Deeds; the ",
+            ),
+            external(CHAMPAIGN_RECORDER, "Champaign County Recorder of Deeds"),
+            text(
+              " page, part of the Champaign County Clerk's site, describes filing and searching records with the Recorder's Office. Illinois imposes a state real estate transfer tax, and counties may add their own. An Illinois Real Estate Transfer Declaration (PTAX-203) is typically filed with the deed at the county recorder, and many counties use the state's MyDec system; see the ",
+            ),
+            external(IL_TRANSFER_TAX, "Illinois Department of Revenue real estate transfer tax page"),
+            text(" and the "),
+            external(IL_MYDEC, "Illinois transfer declarations and MyDec page"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/illinois#closing", "Illinois state guide"),
+            text(
+              ". Your attorney, title company, or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Champaign's housing strategy, Champaign and Champaign County, Champaign housing activity, and loan limits come from these sources, read on Dec. 18, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                CHAMPAIGN_HOUSING_STUDY,
+                "City of Champaign, Housing Needs Analysis and Strategy",
+              ),
+            ],
+            [
+              external(
+                CU_CITIZENACCESS_CHAMPAIGN,
+                "CU-CitizenAccess, Champaign housing study finds 7,000 new housing units needed by 2035",
+              ),
+            ],
+            [external(REALTOR_CHAMPAIGN, "Realtor.com, Champaign, IL housing market")],
+            [external(IHDA_PROGRAMS, "IHDA, lending programs")],
+            [external(IHDA_LENDERS, "IHDA, find an IHDA lender")],
+            [external(CHAMPAIGN_RECORDER, "Champaign County Recorder of Deeds")],
+            [external(IL_TRANSFER_TAX, "Illinois Department of Revenue, real estate transfer tax")],
+            [
+              external(
+                IL_MYDEC,
+                "Illinois Department of Revenue, transfer declarations and MyDec",
+              ),
+            ],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Champaign"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Champaign?",
+      a: [
+        text(
+          "Yes, in Illinois. United Fidelity Funding Corp. holds an Illinois Residential Mortgage License, No. MB.6760568, issued by the Illinois Department of Financial and Professional Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Champaign?",
+      a: [
+        text(
+          "Champaign is in Champaign County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the City of Champaign housing strategy change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. A city plan or study does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Champaign area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Champaign property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const bloomington: CityHub = {
+  live: true,
+  slug: "bloomington",
+  stateSlug: "indiana",
+  stateCode: "IN",
+  stateName: "Indiana",
+  name: "Bloomington",
+  title: "Bloomington, Indiana home loans",
+  description:
+    "Bloomington, IN home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Monroe County loan limits and local context.",
+  canonicalPath: cityHubPath("indiana", "bloomington"),
+  h1: "Bloomington home loans with HomeLoanAgents",
+  eyebrow: "Bloomington, Indiana city guide",
+  indexLabel: "Bloomington home loans",
+  indexSummary:
+    "A student housing site plan approved in Bloomington, Monroe County loan limits, IHCDA program links, and closing customs for Bloomington buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Bloomington area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Bloomington, how Monroe County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lending License issued by the Indiana Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Bloomington area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/bloomington-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Bloomington neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story craftsman home with cream siding and a covered porch on stone piers beneath a large oak tree, with a row of ranch homes, mature trees and wooded hills along a curving Bloomington street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Indiana mortgage lending license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lending License issued by the Indiana Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Student housing plan in Bloomington",
+      text: "The B Square reported that Bloomington's plan commission approved a student housing site plan near Indiana University's Memorial Stadium on Dec. 14, 2026.",
+    },
+    {
+      icon: "map",
+      title: "Monroe County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Bloomington-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Indiana MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("IN").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Bloomington FAQs",
+  sections: [
+    workingWithSection("Indiana", "indiana"),
+    {
+      id: "student-housing",
+      heading: "Student housing in Bloomington: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The B Square reported that on Monday, Dec. 14, 2026, Bloomington's plan commission voted 8 to 0 to approve the site plan for a student housing redevelopment across Dunn Street from Indiana University's Memorial Stadium (",
+            ),
+            external(BSQUARE_BLOOMINGTON, "The B Square"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the project would include four buildings ranging from six to seven stories, with 472 apartments and 1,237 bedrooms, replacing 120 apartments in a portion of the Stadium Crossing complex, and that student housing is already a permitted use under the property's zoning, so the redevelopment does not require city council approval. A site plan approval is not a construction schedule, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? New student housing can change the mix of rentals near campus, but it does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any developer or project.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Bloomington area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Bloomington neighborhoods, Monroe County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bloomington, Indiana has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bloomington is in Monroe County; Realtor.com's Bloomington market page describes Bloomington as being in Monroe County. FHFA's county list places Monroe County in a metro area with Owen County, and both counties show the same conforming limits for 2026 and 2027. A listing with a Bloomington mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Bloomington-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Bloomington housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Bloomington market page, with key indicators as of December 2026, showed 715 active listings citywide in Bloomington, and said homes in Bloomington spend a median of 68 days on the market (",
+            ),
+            external(REALTOR_BLOOMINGTON, "Realtor.com, Bloomington, IN"),
+            text(
+              "). These are citywide figures for Bloomington, not Monroe County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Monroe County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Bloomington is in Monroe County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Monroe County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Bloomington area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Bloomington purchase usually moves through the same steps as elsewhere in Indiana: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Indiana Housing and Community Development Authority (IHCDA) offers first-mortgage programs such as First Step, Step Down, and Next Home, some with down payment assistance, through approved lenders. IHCDA lists its ",
+            ),
+            external(IHCDA_PROGRAMS, "homeownership programs"),
+            text(" and a "),
+            external(IHCDA_LENDERS, "participating lenders list"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an IHCDA participating lender. See the ",
+            ),
+            internal("/mortgage/indiana#programs", "Indiana programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Monroe County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Bloomington from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Bloomington"),
+    costSection(),
+    howSection("Bloomington"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Monroe County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Indiana purchases typically close with a title company or closing agent. After closing, the deed and mortgage are recorded with the county recorder in the county where the property is located, which for Bloomington is the Monroe County Recorder; the ",
+            ),
+            external(MONROE_RECORDER, "Monroe County Recorder"),
+            text(
+              " page says a County Recorder processes and stores a range of documents, most related to property records, that are submitted for recording, and lists the office at the Monroe County Court House in Bloomington. Indiana does not impose a statewide real estate transfer tax. A sales disclosure form is typically completed and filed with the county when a conveyance is recorded; see the ",
+            ),
+            external(
+              DLGF_SALES,
+              "Indiana Department of Local Government Finance sales disclosure form page",
+            ),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/indiana#closing", "Indiana state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Bloomington student housing site plan, Bloomington and Monroe County, Bloomington housing activity, and loan limits come from these sources, read on Dec. 18, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                BSQUARE_BLOOMINGTON,
+                "The B Square, Bloomington plan commission OKs student housing project near IU stadium",
+              ),
+            ],
+            [external(REALTOR_BLOOMINGTON, "Realtor.com, Bloomington, IN housing market")],
+            [external(IHCDA_PROGRAMS, "IHCDA, homeownership programs")],
+            [external(IHCDA_LENDERS, "IHCDA, participating lenders list")],
+            [external(MONROE_RECORDER, "Monroe County Recorder")],
+            [
+              external(
+                DLGF_SALES,
+                "Indiana Department of Local Government Finance, sales disclosure form information",
+              ),
+            ],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Bloomington"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Bloomington?",
+      a: [
+        text(
+          "Yes, in Indiana. United Fidelity Funding Corp. holds an Indiana Mortgage Lending License, No. 11139, issued by the Indiana Department of Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Bloomington?",
+      a: [
+        text(
+          "Bloomington is in Monroe County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Owen County shows the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the student housing project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a construction project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Bloomington area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Bloomington property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -4680,6 +5366,8 @@ const cityHubs: CityHub[] = [
   lakeland,
   madison,
   medford,
+  champaign,
+  bloomington,
 ];
 
 export function getLiveCityHubs(): CityHub[] {

@@ -306,6 +306,44 @@ const FIXTURES: Fixture[] = [
       "https://www.oregonlegislature.gov/bills_laws/ors/ors205.html",
     ],
   },
+  {
+    state: "illinois",
+    city: "champaign",
+    stateName: "Illinois",
+    county: "Champaign",
+    licenseMarker: "Illinois Residential Mortgage License No. MB.6760568",
+    forbiddenLo: "IL Mortgage Loan Originator License",
+    imageSlug: "champaign",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://engagechampaign.org/housing-study",
+      "https://cu-citizenaccess.org/2026/12/champaign-housing-study-finds-7000-new-housing-units-needed-by-2035/",
+      "https://www.realtor.com/realestateandhomes-search/Champaign_IL/overview",
+      "https://www.ihda.org/lenders-realtors/lending-programs/",
+      "https://www.ihda.org/my-home/find-an-ihda-lender/",
+      "https://champaigncountyclerkil.gov/recorder-deeds",
+      "https://tax.illinois.gov/research/taxinformation/property/realestate.html",
+      "https://tax.illinois.gov/localgovernments/property/property-transfer-tax-declarations-and-mydec.html",
+    ],
+  },
+  {
+    state: "indiana",
+    city: "bloomington",
+    stateName: "Indiana",
+    county: "Monroe",
+    licenseMarker: "Mortgage Lending License No. 11139",
+    forbiddenLo: "IN Mortgage Loan Originator License",
+    imageSlug: "bloomington",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://bsquarebulletin.com/bloomington-plan-commission-oks-1-237-bedroom-student-housing-project-near-iu-stadium/",
+      "https://www.realtor.com/realestateandhomes-search/Bloomington_IN/overview",
+      "https://www.in.gov/ihcda/homebuyers/programs/",
+      "https://www.in.gov/ihcda/homebuyers/participating-lenders-list",
+      "https://www.in.gov/counties/monroe/departments/recorder",
+      "https://www.in.gov/dlgf/assessments/sales-disclosure-form-information",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -357,10 +395,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, and Medford as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, and Bloomington as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -393,6 +431,11 @@ describe("city hubs", () => {
     assert.equal(getCityHub("oregon", "madison"), undefined);
     assert.equal(getCityHub("wisconsin", "medford"), undefined);
     assert.equal(getCityHub("wisconsin", "madison-wi"), undefined);
+    assert.ok(getCityHub("illinois", "champaign"));
+    assert.ok(getCityHub("indiana", "bloomington"));
+    assert.equal(getCityHub("indiana", "champaign"), undefined);
+    assert.equal(getCityHub("illinois", "bloomington"), undefined);
+    assert.equal(getCityHub("illinois", "champaign-il"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -419,7 +462,11 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("indiana").map((city) => city.slug),
-      ["fort-wayne"],
+      ["fort-wayne", "bloomington"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("illinois").map((city) => city.slug),
+      ["champaign"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("nevada").map((city) => city.slug),
@@ -485,6 +532,18 @@ describe("city hubs", () => {
     assert.equal(
       JSON.stringify(getCityHub("oregon", "medford")).includes(
         "Oregon issues no separate MLO license number",
+      ),
+      false,
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("illinois", "champaign")).includes(
+        "IL Mortgage Loan Originator License",
+      ),
+      false,
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("indiana", "bloomington")).includes(
+        "IN Mortgage Loan Originator License",
       ),
       false,
     );
@@ -643,6 +702,8 @@ describe("city hubs", () => {
       { state: "florida", city: "lakeland" },
       { state: "wisconsin", city: "madison" },
       { state: "oregon", city: "medford" },
+      { state: "illinois", city: "champaign" },
+      { state: "indiana", city: "bloomington" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -723,8 +784,20 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(indianaHtml.includes('href="/mortgage/indiana/fort-wayne"'), true);
+    assert.equal(indianaHtml.includes('href="/mortgage/indiana/bloomington"'), true);
     assert.equal(indianaHtml.includes("Cities in Indiana"), true);
     assert.equal(indianaHtml.includes('href="#cities"'), true);
+    const illinois = getStateHub("illinois");
+    assert.ok(illinois);
+    const illinoisHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: illinois,
+        cities: getLiveCityHubsForState("illinois"),
+      }),
+    );
+    assert.equal(illinoisHtml.includes('href="/mortgage/illinois/champaign"'), true);
+    assert.equal(illinoisHtml.includes("Cities in Illinois"), true);
+    assert.equal(illinoisHtml.includes('href="#cities"'), true);
     const nevadaHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
         hub: nevada,
@@ -811,6 +884,8 @@ describe("city hubs", () => {
       ["florida", "lakeland", "Illustrative Lakeland neighborhood. AI-generated image."],
       ["wisconsin", "madison", "Illustrative Madison neighborhood. AI-generated image."],
       ["oregon", "medford", "Illustrative Medford neighborhood. AI-generated image."],
+      ["illinois", "champaign", "Illustrative Champaign neighborhood. AI-generated image."],
+      ["indiana", "bloomington", "Illustrative Bloomington neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -835,10 +910,14 @@ describe("city hubs", () => {
     const lakeland = getCityHub("florida", "lakeland");
     const madison = getCityHub("wisconsin", "madison");
     const medford = getCityHub("oregon", "medford");
+    const champaign = getCityHub("illinois", "champaign");
+    const bloomington = getCityHub("indiana", "bloomington");
     assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(madison?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(medford?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(champaign?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(bloomington?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
