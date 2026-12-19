@@ -344,6 +344,44 @@ const FIXTURES: Fixture[] = [
       "https://www.in.gov/dlgf/assessments/sales-disclosure-form-information",
     ],
   },
+  {
+    state: "california",
+    city: "fresno",
+    stateName: "California",
+    county: "Fresno",
+    licenseMarker: "California Financing Law License No. 603J733",
+    forbiddenLo: "CA Mortgage Loan Originator License",
+    imageSlug: "fresno",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://thebusinessjournal.com/fresno-airport-air-traffic-control-tower-design/",
+      "https://www.realtor.com/realestateandhomes-search/Fresno_CA/overview",
+      "https://www.calhfa.ca.gov/homebuyer/programs/index.htm",
+      "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm",
+      "https://www.calhfa.ca.gov/dream/",
+      "https://www.calhfa.ca.gov/homebuyer/borrower.htm",
+      "https://www.fresnocountyca.gov/Departments/Recorder",
+      "https://www.dre.ca.gov/files/pdf/re23.pdf",
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911",
+    ],
+  },
+  {
+    state: "florida",
+    city: "gainesville",
+    stateName: "Florida",
+    county: "Alachua",
+    licenseMarker: "Mortgage Lender License No. MLD506",
+    forbiddenLo: "MLO",
+    imageSlug: "gainesville",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.gainesvillefl.gov/News-articles/CLT-10th-affordable-home",
+      "https://www.realtor.com/realestateandhomes-search/Gainesville_FL/overview",
+      "https://www.floridahousing.org/programs/homebuyer-overview-page",
+      "https://www.floridahousing.org/live-local-act/hometown-heroes-program",
+      "https://alachuacounty.us/Depts/Clerk/Pages/Recording.aspx",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -395,10 +433,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, and Bloomington as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, and Gainesville as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -436,6 +474,11 @@ describe("city hubs", () => {
     assert.equal(getCityHub("indiana", "champaign"), undefined);
     assert.equal(getCityHub("illinois", "bloomington"), undefined);
     assert.equal(getCityHub("illinois", "champaign-il"), undefined);
+    assert.ok(getCityHub("california", "fresno"));
+    assert.ok(getCityHub("florida", "gainesville"));
+    assert.equal(getCityHub("florida", "fresno"), undefined);
+    assert.equal(getCityHub("california", "gainesville"), undefined);
+    assert.equal(getCityHub("california", "fresno-ca"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson"],
@@ -478,7 +521,11 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("florida").map((city) => city.slug),
-      ["lakeland"],
+      ["lakeland", "gainesville"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("california").map((city) => city.slug),
+      ["fresno"],
     );
   });
 
@@ -546,6 +593,17 @@ describe("city hubs", () => {
         "IN Mortgage Loan Originator License",
       ),
       false,
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("california", "fresno")).includes(
+        "CA Mortgage Loan Originator License",
+      ),
+      false,
+    );
+    assert.equal(
+      getCityHub("florida", "gainesville")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
     );
   });
 
@@ -704,6 +762,8 @@ describe("city hubs", () => {
       { state: "oregon", city: "medford" },
       { state: "illinois", city: "champaign" },
       { state: "indiana", city: "bloomington" },
+      { state: "california", city: "fresno" },
+      { state: "florida", city: "gainesville" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -824,7 +884,19 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(floridaHtml.includes('href="/mortgage/florida/lakeland"'), true);
+    assert.equal(floridaHtml.includes('href="/mortgage/florida/gainesville"'), true);
     assert.equal(floridaHtml.includes("Cities in Florida"), true);
+    const california = getStateHub("california");
+    assert.ok(california);
+    const californiaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: california,
+        cities: getLiveCityHubsForState("california"),
+      }),
+    );
+    assert.equal(californiaHtml.includes('href="/mortgage/california/fresno"'), true);
+    assert.equal(californiaHtml.includes("Cities in California"), true);
+    assert.equal(californiaHtml.includes('href="#cities"'), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -886,6 +958,8 @@ describe("city hubs", () => {
       ["oregon", "medford", "Illustrative Medford neighborhood. AI-generated image."],
       ["illinois", "champaign", "Illustrative Champaign neighborhood. AI-generated image."],
       ["indiana", "bloomington", "Illustrative Bloomington neighborhood. AI-generated image."],
+      ["california", "fresno", "Illustrative Fresno neighborhood. AI-generated image."],
+      ["florida", "gainesville", "Illustrative Gainesville neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -912,12 +986,16 @@ describe("city hubs", () => {
     const medford = getCityHub("oregon", "medford");
     const champaign = getCityHub("illinois", "champaign");
     const bloomington = getCityHub("indiana", "bloomington");
+    const fresno = getCityHub("california", "fresno");
+    const gainesville = getCityHub("florida", "gainesville");
     assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(madison?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(medford?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(champaign?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(bloomington?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(fresno?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(gainesville?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
