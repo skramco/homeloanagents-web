@@ -175,6 +175,21 @@ const BSQUARE_BLOOMINGTON =
 const REALTOR_BLOOMINGTON =
   "https://www.realtor.com/realestateandhomes-search/Bloomington_IN/overview";
 const MONROE_RECORDER = "https://www.in.gov/counties/monroe/departments/recorder";
+const FRESNO_TOWER =
+  "https://thebusinessjournal.com/fresno-airport-air-traffic-control-tower-design/";
+const REALTOR_FRESNO = "https://www.realtor.com/realestateandhomes-search/Fresno_CA/overview";
+const CALHFA_PROGRAMS = "https://www.calhfa.ca.gov/homebuyer/programs/index.htm";
+const CALHFA_MYHOME = "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm";
+const CALHFA_DREAM = "https://www.calhfa.ca.gov/dream/";
+const CALHFA_BORROWER = "https://www.calhfa.ca.gov/homebuyer/borrower.htm";
+const FRESNO_RECORDER = "https://www.fresnocountyca.gov/Departments/Recorder";
+const DRE_RE23 = "https://www.dre.ca.gov/files/pdf/re23.pdf";
+const RTC_11911 =
+  "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911";
+const GAINESVILLE_CLT = "https://www.gainesvillefl.gov/News-articles/CLT-10th-affordable-home";
+const REALTOR_GAINESVILLE =
+  "https://www.realtor.com/realestateandhomes-search/Gainesville_FL/overview";
+const ALACHUA_RECORDING = "https://alachuacounty.us/Depts/Clerk/Pages/Recording.aspx";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -5352,6 +5367,652 @@ const bloomington: CityHub = {
   ],
 };
 
+const fresno: CityHub = {
+  live: true,
+  slug: "fresno",
+  stateSlug: "california",
+  stateCode: "CA",
+  stateName: "California",
+  name: "Fresno",
+  title: "Fresno, California home loans",
+  description:
+    "Fresno, CA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Fresno County loan limits and local context.",
+  canonicalPath: cityHubPath("california", "fresno"),
+  h1: "Fresno home loans with HomeLoanAgents",
+  eyebrow: "Fresno, California city guide",
+  indexLabel: "Fresno home loans",
+  indexSummary:
+    "The Fresno airport air traffic control tower replacement plans, Fresno County loan limits, CalHFA program links, and closing customs for Fresno buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Fresno area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Fresno, how Fresno County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law. Loans made or arranged pursuant to a California Financing Law license. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Fresno area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/fresno-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Fresno neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story Craftsman bungalow with cream stucco walls, dark wood trim and a covered front porch on brick piers, with a row of homes, autumn shade trees and green lawns along a curving Fresno street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "California Financing Law license",
+      text: "United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law.",
+    },
+    {
+      icon: "calendar",
+      title: "Fresno airport tower plans",
+      text: "The Business Journal reported on Dec. 18, 2026 that Fresno Yosemite International Airport is moving forward with plans to replace its air traffic control tower, which was commissioned in 1961.",
+    },
+    {
+      icon: "map",
+      title: "Fresno County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Fresno-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the California MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("CA").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Fresno FAQs",
+  sections: [
+    workingWithSection("California", "california"),
+    {
+      id: "airport-tower",
+      heading: "Fresno Yosemite International Airport: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Business Journal reported on Dec. 18, 2026 that Fresno Yosemite International Airport is moving forward with plans to replace its more than 60-year-old air traffic control tower, after the Fresno City Council approved design, engineering and bidding services for the project (",
+            ),
+            external(FRESNO_TOWER, "The Business Journal"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the existing tower was commissioned in 1961, that design work is expected to begin in January, and that a construction contract could potentially be awarded in late 2028 or early 2029, with no construction completion date set. It also said the existing tower would remain operational until the replacement facility is commissioned. Every date here is a news report of the airport's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Infrastructure projects like this can matter to people who live or work in the Fresno area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Fresno area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow holder will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Fresno neighborhoods, Fresno County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Fresno, California has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Fresno is in Fresno County; Realtor.com's Fresno market page describes Fresno as being in Fresno County. FHFA's county list places Fresno County in a metro area with Madera County, and both counties show the same conforming limits for 2026 and 2027. A listing with a Fresno mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Fresno-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Fresno housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Fresno market page, with key indicators as of December 2026, showed 1,602 active listings citywide in Fresno, and said homes in Fresno spend a median of 57 days on the market (",
+            ),
+            external(REALTOR_FRESNO, "Realtor.com, Fresno, CA"),
+            text(
+              "). These are citywide figures for Fresno, not Fresno County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Fresno County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Fresno is in Fresno County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Fresno County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Fresno area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Fresno purchase usually moves through the same steps as elsewhere in California: a purchase contract, an escrow holder, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The California Housing Finance Agency (CalHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized, including the ",
+            ),
+            external(CALHFA_MYHOME, "MyHome Assistance Program"),
+            text(" and "),
+            external(CALHFA_DREAM, "California Dream For All"),
+            text(". CalHFA lists its "),
+            external(CALHFA_PROGRAMS, "homebuyer loan programs"),
+            text(" and explains borrower eligibility, including its "),
+            external(CALHFA_BORROWER, "first-time homebuyer definition"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a CalHFA-authorized lender. See the ",
+            ),
+            internal("/mortgage/california#programs", "California programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Fresno County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Fresno from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Fresno"),
+    costSection(),
+    howSection("Fresno"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Fresno County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "California purchases typically close through an escrow holder, often a licensed escrow company or a title company offering escrow services, rather than a required attorney closing; the California Department of Real Estate publishes a ",
+            ),
+            external(DRE_RE23, "consumer pamphlet on the escrow process (RE 23)"),
+            text(
+              ". After closing, the deed is recorded with the county recorder in the county where the property is located, which for Fresno is the Fresno County Recorder; the ",
+            ),
+            external(FRESNO_RECORDER, "Fresno County Recorder"),
+            text(
+              " page says the office maintains and preserves public records, including property documents, and that its duties include accepting and recording legal documents required by law. California counties may impose a documentary transfer tax when a deed is recorded, and some cities add their own transfer tax; the statutory framework is in ",
+            ),
+            external(RTC_11911, "Revenue and Taxation Code section 11911"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom, and it can vary by county; see the ",
+            ),
+            internal("/mortgage/california#closing", "California state guide"),
+            text(
+              ". Your escrow officer or the county recorder can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Fresno airport tower plans, Fresno and Fresno County, Fresno housing activity, and loan limits come from these sources, read on Dec. 19, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                FRESNO_TOWER,
+                "The Business Journal, what's next for Fresno airport's air traffic control tower",
+              ),
+            ],
+            [external(REALTOR_FRESNO, "Realtor.com, Fresno, CA housing market")],
+            [external(CALHFA_PROGRAMS, "CalHFA, homebuyer loan programs")],
+            [external(CALHFA_MYHOME, "CalHFA, MyHome Assistance Program")],
+            [external(CALHFA_DREAM, "CalHFA, California Dream For All")],
+            [external(FRESNO_RECORDER, "Fresno County Recorder")],
+            [external(DRE_RE23, "California Department of Real Estate, escrow process pamphlet (RE 23)")],
+            [external(RTC_11911, "California Revenue and Taxation Code section 11911")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Fresno"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Fresno?",
+      a: [
+        text(
+          "Yes, in California. United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law, License No. 603J733, NMLS #34381. Loans made or arranged pursuant to a California Financing Law license. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Fresno?",
+      a: [
+        text(
+          "Fresno is in Fresno County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Madera County shows the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Fresno airport tower project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a construction project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Fresno area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Fresno property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const gainesville: CityHub = {
+  live: true,
+  slug: "gainesville",
+  stateSlug: "florida",
+  stateCode: "FL",
+  stateName: "Florida",
+  name: "Gainesville",
+  title: "Gainesville, Florida home loans",
+  description:
+    "Gainesville, FL home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Alachua County loan limits and local context.",
+  canonicalPath: cityHubPath("florida", "gainesville"),
+  h1: "Gainesville home loans with HomeLoanAgents",
+  eyebrow: "Gainesville, Florida city guide",
+  indexLabel: "Gainesville home loans",
+  indexSummary:
+    "The City of Gainesville community land trust homes, Alachua County loan limits, Florida Housing program links, and closing customs for Gainesville buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Gainesville area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Gainesville, how Alachua County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lender License issued by the Florida Office of Financial Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Gainesville area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/gainesville-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Gainesville neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story sage green Craftsman style home with white trim and a covered front porch on tapered columns, beneath moss draped live oak trees beside a palm, with a row of porch homes and green lawns along a curving Gainesville street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Florida mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lender License issued by the Florida Office of Financial Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "Community land trust homes in Gainesville",
+      text: "The City of Gainesville said on Dec. 18, 2026 that leaders celebrated the completion of the 10th home built through its community land trust program with Bright Community Trust.",
+    },
+    {
+      icon: "map",
+      title: "Alachua County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Gainesville-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("FL"),
+  faqTitle: "Gainesville FAQs",
+  sections: [
+    workingWithSection("Florida", "florida"),
+    {
+      id: "land-trust",
+      heading: "Community land trust homes in Gainesville: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Gainesville said on Dec. 18, 2026 that, four years after the City and Bright Community Trust partnered to develop affordable homes on the city's surplus lots, leaders celebrated the completion of the 10th home, with two more expected to be completed this month (",
+            ),
+            external(GAINESVILLE_CLT, "City of Gainesville"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City said that under the community land trust model, Bright retains ownership of the land while income-qualified homeowners purchase the homes and lease the lots long term, and that an affordability requirement restricts current and future sales to income-qualified buyers. The City also said it is expanding the program to the Heartwood community, and that Bright is the partner selected to develop the new homes. These are the City's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? A community land trust home has its own ownership and resale rules, which can affect financing, so a buyer considering one should ask the program and a lender how those rules work. City program news does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any city program. HomeLoanAgents is not connected to the City of Gainesville or Bright Community Trust.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Gainesville area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Gainesville neighborhoods, Alachua County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Gainesville, Florida has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Gainesville is in Alachua County; Realtor.com's Gainesville market page describes Gainesville as being in Alachua County. FHFA's county list places Alachua County in a metro area with Gilchrist and Levy counties, and all three counties show the same conforming limits for 2026 and 2027. A listing with a Gainesville mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Gainesville-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Gainesville housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Gainesville market page, with key indicators as of December 2026, showed 1,085 active listings citywide in Gainesville, and said homes in Gainesville spend a median of 93 days on the market (",
+            ),
+            external(REALTOR_GAINESVILLE, "Realtor.com, Gainesville, FL"),
+            text(
+              "). These are citywide figures for Gainesville, not Alachua County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Alachua County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Gainesville is in Alachua County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Alachua County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Gainesville area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Gainesville purchase usually moves through the same steps as elsewhere in Florida: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Florida Housing Finance Corporation (Florida Housing) offers first-mortgage and down payment assistance programs through lenders it has authorized, including the ",
+            ),
+            external(FL_HOUSING_HOMEBUYER, "Florida Housing Homebuyer Program"),
+            text(" and "),
+            external(FL_HOMETOWN_HEROES, "Hometown Heroes"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a Florida Housing participating lender. See the ",
+            ),
+            internal("/mortgage/florida#programs", "Florida programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Alachua County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Gainesville from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Gainesville"),
+    costSection(),
+    howSection("Gainesville"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Alachua County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Florida purchases typically close with a title company or closing agent, rather than a required attorney closing. After closing, deeds and mortgages are recorded in the Official Record kept by the county clerk in the county where the property is located, which for Gainesville is the Alachua County Clerk of the Court; its ",
+            ),
+            external(ALACHUA_RECORDING, "Recording Information page"),
+            text(
+              " says the Clerk of the Court is the County Recorder of all instruments required or authorized to be recorded into the Official Record, and lists deeds and mortgages among common examples. Florida imposes a documentary stamp tax on documents that transfer an interest in Florida real property, and often on promissory notes and recorded mortgages; see the ",
+            ),
+            internal("/mortgage/florida#closing", "Florida state guide"),
+            text(
+              ". This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom, and it can vary by county. Your closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Gainesville community land trust homes, Gainesville and Alachua County, Gainesville housing activity, and loan limits come from these sources, read on Dec. 19, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                GAINESVILLE_CLT,
+                "City of Gainesville, city leaders celebrate 10th home built through land trust program",
+              ),
+            ],
+            [external(REALTOR_GAINESVILLE, "Realtor.com, Gainesville, FL housing market")],
+            [external(FL_HOUSING_HOMEBUYER, "Florida Housing, homebuyer overview")],
+            [external(FL_HOMETOWN_HEROES, "Florida Housing, Hometown Heroes")],
+            [external(ALACHUA_RECORDING, "Alachua County Clerk of the Court, recording information")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Gainesville"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Gainesville?",
+      a: [
+        text(
+          "Yes, in Florida. United Fidelity Funding Corp. holds a Florida Mortgage Lender License, No. MLD506, issued by the Florida Office of Financial Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Gainesville?",
+      a: [
+        text(
+          "Gainesville is in Alachua County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Gilchrist and Levy counties show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the community land trust program change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, the program's rules if the home is in a community land trust, and underwriting. News about a city program does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Gainesville area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Gainesville property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -5368,6 +6029,8 @@ const cityHubs: CityHub[] = [
   medford,
   champaign,
   bloomington,
+  fresno,
+  gainesville,
 ];
 
 export function getLiveCityHubs(): CityHub[] {
