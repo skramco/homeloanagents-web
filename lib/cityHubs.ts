@@ -190,6 +190,15 @@ const GAINESVILLE_CLT = "https://www.gainesvillefl.gov/News-articles/CLT-10th-af
 const REALTOR_GAINESVILLE =
   "https://www.realtor.com/realestateandhomes-search/Gainesville_FL/overview";
 const ALACHUA_RECORDING = "https://alachuacounty.us/Depts/Clerk/Pages/Recording.aspx";
+const CDA_PRESS_RIVER_PARK =
+  "https://cdapress.com/news/2026/dec/16/more-parking-expected-at-johnson-mill-river-park/";
+const REALTOR_COEUR_DALENE =
+  "https://www.realtor.com/local/market/idaho/kootenai-county/coeur-dalene";
+const KOOTENAI_RECORDER = "https://www.kcgov.us/343/Recorder";
+const FLAGSTAFF_AIRPORT =
+  "https://flyflagstaffaz.com/united-resuming-nonstop-service-from-flagstaff-to-denver/";
+const REALTOR_FLAGSTAFF = "https://www.realtor.com/realestateandhomes-search/Flagstaff_AZ/overview";
+const COCONINO_RECORDER = "https://www.coconino.az.gov/319/Recorder";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -6013,6 +6022,631 @@ const gainesville: CityHub = {
   ],
 };
 
+const coeurDalene: CityHub = {
+  live: true,
+  slug: "coeur-dalene",
+  stateSlug: "idaho",
+  stateCode: "ID",
+  stateName: "Idaho",
+  name: "Coeur d'Alene",
+  title: "Coeur d'Alene, Idaho home loans",
+  description:
+    "Coeur d'Alene, ID home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Kootenai County loan limits and local context.",
+  canonicalPath: cityHubPath("idaho", "coeur-dalene"),
+  h1: "Coeur d'Alene home loans with HomeLoanAgents",
+  eyebrow: "Coeur d'Alene, Idaho city guide",
+  indexLabel: "Coeur d'Alene home loans",
+  indexSummary:
+    "The Johnson Mill River Park expansion plans, Kootenai County loan limits, Idaho Housing program links, and closing customs for Coeur d'Alene buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Coeur d'Alene area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Coeur d'Alene, how Kootenai County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Broker/Lender License issued by the Idaho Department of Finance. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Coeur d'Alene area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/coeurdalene-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Coeur d'Alene neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story cedar shake craftsman bungalow with a covered front porch on stone piers, tall ponderosa pines and autumn trees, green lawns and a curving Coeur d'Alene street with forested hills behind at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Idaho mortgage broker/lender license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Broker/Lender License issued by the Idaho Department of Finance.",
+    },
+    {
+      icon: "calendar",
+      title: "Johnson Mill River Park plans",
+      text: "The Coeur d'Alene Press reported on Dec. 16, 2026 that the City Council gave ignite cda a thumbs up to further pursue a project to expand and improve Johnson Mill River Park along the Spokane River.",
+    },
+    {
+      icon: "map",
+      title: "Kootenai County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Coeur d'Alene-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("ID"),
+  faqTitle: "Coeur d'Alene FAQs",
+  sections: [
+    workingWithSection("Idaho", "idaho"),
+    {
+      id: "river-park",
+      heading: "Johnson Mill River Park in Coeur d'Alene: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Coeur d'Alene Press reported on Dec. 16, 2026 that a proposed project to prevent riverbank erosion and upgrade public waterfront amenities along the Spokane River in Coeur d'Alene is gaining momentum (",
+            ),
+            external(CDA_PRESS_RIVER_PARK, "Coeur d'Alene Press"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said ignite cda, an independent public urban renewal agency serving Coeur d'Alene, looks to relocate Shoreview Lane and expand Johnson Mill River Park, and expects construction to begin in 2028. It said the project includes shoreline stabilization, a playground, an enclosed swimming area, an updated gazebo with restrooms, updated parking, and shoreline and shared use paths. It also said the City Council gave ignite cda a thumbs up the day before to further pursue the project, and that ignite expects to return to the City Council with further updates. Every date here is a news report of the agency's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Park projects like this can matter to people who live in or visit the Coeur d'Alene area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project or agency.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Coeur d'Alene area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle escrow. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Coeur d'Alene neighborhoods, Kootenai County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Coeur d'Alene, Idaho has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Coeur d'Alene is in Kootenai County; Realtor.com's Coeur d'Alene market page describes Coeur d'Alene as being in Kootenai County. FHFA's county list places Kootenai County in its own metro area, with no other county. A listing with a Coeur d'Alene mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Coeur d'Alene-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Coeur d'Alene housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Coeur d'Alene market page, with key indicators as of December 2026, showed 539 active listings citywide in Coeur d'Alene, and said homes in Coeur d'Alene spend a median of 64 days on the market (",
+            ),
+            external(REALTOR_COEUR_DALENE, "Realtor.com, Coeur d'Alene, ID"),
+            text(
+              "). These are citywide figures for Coeur d'Alene, not Kootenai County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Kootenai County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Coeur d'Alene is in Kootenai County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Kootenai County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Coeur d'Alene area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Coeur d'Alene purchase usually moves through the same steps as elsewhere in Idaho: a purchase contract, an escrow opened with a title company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Idaho Housing and Finance Association offers mortgage loans and down payment and closing cost assistance through its lending partners. HomeLoanAgents does not claim on this page to be an Idaho Housing participating lender. See the ",
+            ),
+            internal("/mortgage/idaho#programs", "Idaho programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Kootenai County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Coeur d'Alene from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Coeur d'Alene"),
+    costSection(),
+    howSection("Coeur d'Alene"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Kootenai County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A title company commonly handles an Idaho purchase, including escrow, title insurance, and recording. After closing, the deed and deed of trust are recorded with the Kootenai County Recorder; its ",
+            ),
+            external(KOOTENAI_RECORDER, "Recorder page"),
+            text(
+              " says the Recorder's Office maintains records of all documents recorded in Kootenai County since 1881, specifically those pertaining to ownership of real property. The county recorder's fees are set by ",
+            ),
+            external(IDAHO_3205, "Idaho Code 31-3205"),
+            text(
+              ", and this page does not quote a fee. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/idaho#closing", "Idaho state guide"),
+            text(
+              ". Your title company or the county recorder can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Johnson Mill River Park plans, Coeur d'Alene and Kootenai County, Coeur d'Alene housing activity, and loan limits come from these sources, read on Dec. 20, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                CDA_PRESS_RIVER_PARK,
+                "Coeur d'Alene Press, more parking expected at Johnson Mill River Park",
+              ),
+            ],
+            [external(REALTOR_COEUR_DALENE, "Realtor.com, Coeur d'Alene, ID housing market")],
+            [external(KOOTENAI_RECORDER, "Kootenai County Recorder")],
+            [external(IDAHO_3205, "Idaho Code 31-3205")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Coeur d'Alene"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Coeur d'Alene?",
+      a: [
+        text(
+          "Yes, in Idaho. United Fidelity Funding Corp. holds an Idaho Mortgage Broker/Lender License, No. MBL-2080034381, issued by the Idaho Department of Finance, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Coeur d'Alene?",
+      a: [
+        text(
+          "Coeur d'Alene is in Kootenai County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Johnson Mill River Park project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a park project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Coeur d'Alene area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Coeur d'Alene property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const flagstaff: CityHub = {
+  live: true,
+  slug: "flagstaff",
+  stateSlug: "arizona",
+  stateCode: "AZ",
+  stateName: "Arizona",
+  name: "Flagstaff",
+  title: "Flagstaff, Arizona home loans",
+  description:
+    "Flagstaff, AZ home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Coconino County loan limits and local context.",
+  canonicalPath: cityHubPath("arizona", "flagstaff"),
+  h1: "Flagstaff home loans with HomeLoanAgents",
+  eyebrow: "Flagstaff, Arizona city guide",
+  indexLabel: "Flagstaff home loans",
+  indexSummary:
+    "United's planned return of nonstop Flagstaff to Denver flights, Coconino County loan limits, Arizona down payment assistance links, and closing customs for Flagstaff buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Flagstaff area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Flagstaff, how Coconino County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Arizona mortgage loan originator. If you are buying a home in the Flagstaff area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/flagstaff-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Flagstaff neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Stone and wood shingle mountain craftsman home with a steep gable roof and a covered front porch on timber posts, tall ponderosa pines, light snow on the ground and snowy mountains behind a curving Flagstaff street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Licensed in Arizona",
+      text: "Mortgage banker license No. BK-2015110 from Arizona DIFI.",
+    },
+    {
+      icon: "calendar",
+      title: "Flagstaff to Denver flights",
+      text: "Flagstaff Pulliam Airport announced on Dec. 18, 2026 that United Airlines will resume nonstop service to Denver International Airport beginning August 10, 2027.",
+    },
+    {
+      icon: "map",
+      title: "Coconino County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Flagstaff-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("AZ"),
+  faqTitle: "Flagstaff FAQs",
+  sections: [
+    workingWithSection("Arizona", "arizona"),
+    {
+      id: "denver-flights",
+      heading: "Flagstaff Pulliam Airport and Denver flights: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Flagstaff Pulliam Airport announced on Dec. 18, 2026 that United Airlines will resume nonstop service to Denver International Airport beginning August 10, 2027 (",
+            ),
+            external(FLAGSTAFF_AIRPORT, "Flagstaff Pulliam Airport"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The airport said the route will operate twice daily on the CRJ550 aircraft, and that United previously served the airport from March 2019 to October 2022. These are the airport's and the airline's plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Air service news like this can matter to people who live or work in the Flagstaff area, but it does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any airline or airport.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Flagstaff area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and who will hold escrow. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Flagstaff neighborhoods, Coconino County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Flagstaff, Arizona has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Flagstaff is in Coconino County; Realtor.com's Flagstaff market page describes Flagstaff as being in Coconino County. FHFA's county list places Coconino County in its own metro area, with no other county. A listing with a Flagstaff mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Flagstaff-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Flagstaff housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Flagstaff market page, with key indicators as of December 2026, showed 692 active listings citywide in Flagstaff, and said homes in Flagstaff spend a median of 86 days on the market (",
+            ),
+            external(REALTOR_FLAGSTAFF, "Realtor.com, Flagstaff, AZ"),
+            text(
+              "). These are citywide figures for Flagstaff, not Coconino County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Coconino County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Flagstaff is in Coconino County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Coconino County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Flagstaff area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Flagstaff purchase usually moves through the same steps as elsewhere in Arizona: a purchase contract, an escrow opened with a title company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Arizona has official down payment assistance programs, including HOME+Plus from the Arizona IDA, offered through participating lenders. HomeLoanAgents does not claim on this page to be a participating lender. See the ",
+            ),
+            internal("/mortgage/arizona#programs", "Arizona programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Coconino County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Flagstaff from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Flagstaff"),
+    costSection(),
+    howSection("Flagstaff"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Coconino County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Arizona purchases typically close through a licensed escrow agent, often a title company. After closing, the deed is recorded with the Coconino County Recorder, whose ",
+            ),
+            external(COCONINO_RECORDER, "Recorder page"),
+            text(
+              " says the Recording Division maintains a public record consisting of statutorily required documents accepted for recording. Arizona law requires an affidavit of legal value to be appended to a deed that evidences a transfer of title at the time of recording, unless an exemption applies (",
+            ),
+            external(ARS_1133, "A.R.S. 11-1133"),
+            text("). Recording fees are set by statute ("),
+            external(ARS_475, "A.R.S. 11-475"),
+            text(
+              "), and this page does not quote a fee. Arizona does not impose a state real estate transfer tax; see the ",
+            ),
+            internal("/mortgage/arizona#closing", "Arizona state guide"),
+            text(
+              ". Your escrow officer or the county recorder can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the planned Flagstaff to Denver flights, Flagstaff and Coconino County, Flagstaff housing activity, and loan limits come from these sources, read on Dec. 20, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                FLAGSTAFF_AIRPORT,
+                "Flagstaff Pulliam Airport, United resuming nonstop service from Flagstaff to Denver",
+              ),
+            ],
+            [external(REALTOR_FLAGSTAFF, "Realtor.com, Flagstaff, AZ housing market")],
+            [external(COCONINO_RECORDER, "Coconino County Recorder")],
+            [external(ARS_1133, "A.R.S. 11-1133")],
+            [external(ARS_475, "A.R.S. 11-475")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Flagstaff"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Flagstaff?",
+      a: [
+        text(
+          "Yes, in Arizona. United Fidelity Funding Corp. holds an Arizona Mortgage Banker License, No. BK-2015110, issued by the Arizona Department of Insurance and Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Flagstaff?",
+      a: [
+        text(
+          "Flagstaff is in Coconino County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the planned return of Denver flights change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an airline route or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Flagstaff area for a job or school. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Flagstaff property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -6031,6 +6665,8 @@ const cityHubs: CityHub[] = [
   bloomington,
   fresno,
   gainesville,
+  coeurDalene,
+  flagstaff,
 ];
 
 export function getLiveCityHubs(): CityHub[] {
