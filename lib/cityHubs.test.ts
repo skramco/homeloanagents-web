@@ -382,6 +382,39 @@ const FIXTURES: Fixture[] = [
       "https://alachuacounty.us/Depts/Clerk/Pages/Recording.aspx",
     ],
   },
+  {
+    state: "idaho",
+    city: "coeur-dalene",
+    stateName: "Idaho",
+    county: "Kootenai",
+    licenseMarker: "Mortgage Broker/Lender License No. MBL-2080034381",
+    forbiddenLo: "MLO-2081192984",
+    imageSlug: "coeurdalene",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://cdapress.com/news/2026/dec/16/more-parking-expected-at-johnson-mill-river-park/",
+      "https://www.realtor.com/local/market/idaho/kootenai-county/coeur-dalene",
+      "https://www.kcgov.us/343/Recorder",
+      "https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH32/SECT31-3205/",
+    ],
+  },
+  {
+    state: "arizona",
+    city: "flagstaff",
+    stateName: "Arizona",
+    county: "Coconino",
+    licenseMarker: "Arizona Mortgage Banker License No. BK-2015110",
+    forbiddenLo: "LO-1034683",
+    imageSlug: "flagstaff",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://flyflagstaffaz.com/united-resuming-nonstop-service-from-flagstaff-to-denver/",
+      "https://www.realtor.com/realestateandhomes-search/Flagstaff_AZ/overview",
+      "https://www.coconino.az.gov/319/Recorder",
+      "https://www.azleg.gov/ars/11/01133.htm",
+      "https://www.azleg.gov/ars/11/00475.htm",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -433,10 +466,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, and Gainesville as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, and Flagstaff as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -479,13 +512,19 @@ describe("city hubs", () => {
     assert.equal(getCityHub("florida", "fresno"), undefined);
     assert.equal(getCityHub("california", "gainesville"), undefined);
     assert.equal(getCityHub("california", "fresno-ca"), undefined);
+    assert.ok(getCityHub("idaho", "coeur-dalene"));
+    assert.ok(getCityHub("arizona", "flagstaff"));
+    assert.equal(getCityHub("arizona", "coeur-dalene"), undefined);
+    assert.equal(getCityHub("idaho", "flagstaff"), undefined);
+    assert.equal(getCityHub("idaho", "coeur-d-alene"), undefined);
+    assert.equal(getCityHub("idaho", "coeurdalene"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
-      ["phoenix", "tucson"],
+      ["phoenix", "tucson", "flagstaff"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("idaho").map((city) => city.slug),
-      ["boise"],
+      ["boise", "coeur-dalene"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("washington").map((city) => city.slug),
@@ -602,6 +641,16 @@ describe("city hubs", () => {
     );
     assert.equal(
       getCityHub("florida", "gainesville")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("idaho", "coeur-dalene")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("arizona", "flagstaff")?.license.find((row) => row.label === "Loan officer")
         ?.value,
       "Mark Ramirez, NMLS #1192984.",
     );
@@ -764,6 +813,8 @@ describe("city hubs", () => {
       { state: "indiana", city: "bloomington" },
       { state: "california", city: "fresno" },
       { state: "florida", city: "gainesville" },
+      { state: "idaho", city: "coeur-dalene" },
+      { state: "arizona", city: "flagstaff" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -782,6 +833,7 @@ describe("city hubs", () => {
     );
     assert.equal(arizonaHtml.includes('href="/mortgage/arizona/phoenix"'), true);
     assert.equal(arizonaHtml.includes('href="/mortgage/arizona/tucson"'), true);
+    assert.equal(arizonaHtml.includes('href="/mortgage/arizona/flagstaff"'), true);
     assert.equal(arizonaHtml.includes("Cities in Arizona"), true);
     assert.equal(arizonaHtml.includes('href="#cities"'), true);
     const idahoHtml = renderToStaticMarkup(
@@ -791,7 +843,9 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(idahoHtml.includes('href="/mortgage/idaho/boise"'), true);
+    assert.equal(idahoHtml.includes('href="/mortgage/idaho/coeur-dalene"'), true);
     assert.equal(idahoHtml.includes("Cities in Idaho"), true);
+    assert.equal(idahoHtml.includes('href="#cities"'), true);
     const washington = getStateHub("washington");
     const southDakota = getStateHub("south-dakota");
     assert.ok(washington && southDakota);
@@ -916,7 +970,8 @@ describe("city hubs", () => {
       const homeAt = html.indexOf(">Home<");
       const mortgageAt = html.indexOf(">Mortgage<");
       const stateAt = html.indexOf(`href="/mortgage/${fixture.state}"`);
-      const cityAt = html.indexOf(`aria-current="page">${city.name}<`);
+      const cityLabel = city.name.replaceAll("'", "&#x27;");
+      const cityAt = html.indexOf(`aria-current="page">${cityLabel}<`);
       assert.ok(homeAt >= 0 && mortgageAt > homeAt && stateAt > mortgageAt && cityAt > stateAt, fixture.city);
       const jsonHtml = renderToStaticMarkup(
         createElement(StateHubJsonLd, {
@@ -960,6 +1015,8 @@ describe("city hubs", () => {
       ["indiana", "bloomington", "Illustrative Bloomington neighborhood. AI-generated image."],
       ["california", "fresno", "Illustrative Fresno neighborhood. AI-generated image."],
       ["florida", "gainesville", "Illustrative Gainesville neighborhood. AI-generated image."],
+      ["idaho", "coeur-dalene", "Illustrative Coeur d'Alene neighborhood. AI-generated image."],
+      ["arizona", "flagstaff", "Illustrative Flagstaff neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -988,6 +1045,8 @@ describe("city hubs", () => {
     const bloomington = getCityHub("indiana", "bloomington");
     const fresno = getCityHub("california", "fresno");
     const gainesville = getCityHub("florida", "gainesville");
+    const coeurDalene = getCityHub("idaho", "coeur-dalene");
+    const flagstaff = getCityHub("arizona", "flagstaff");
     assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(madison?.hero.focal, { x: 58, y: 50 });
@@ -996,6 +1055,8 @@ describe("city hubs", () => {
     assert.deepEqual(bloomington?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(fresno?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(gainesville?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(coeurDalene?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(flagstaff?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
