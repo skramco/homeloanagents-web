@@ -7,23 +7,23 @@ function atPacific(dateTime: string): Date {
 }
 
 describe("isFeeCopyConfirmed", () => {
-  it("returns true on the confirmed Friday", () => {
-    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-18T12:00:00-08:00")), true);
+  it("returns true on the confirmed Monday", () => {
+    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-21T12:00:00-08:00")), true);
   });
 
-  it("returns false on the Thursday before the confirmed Friday", () => {
-    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-17T12:00:00-08:00")), false);
+  it("returns false on the Sunday before the confirmed Monday", () => {
+    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-20T12:00:00-08:00")), false);
   });
 
-  it("returns true on the Saturday after the confirmed Friday", () => {
-    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-19T12:00:00-08:00")), true);
+  it("returns false on the Tuesday after the confirmed Monday", () => {
+    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-22T12:00:00-08:00")), false);
   });
 
-  it("returns true on the Sunday after the confirmed Friday", () => {
-    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-20T12:00:00-08:00")), true);
+  it("returns false on the Saturday after the confirmed Monday", () => {
+    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-26T12:00:00-08:00")), false);
   });
 
-  it("returns false on the Monday after the confirmed Friday", () => {
-    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-21T12:00:00-08:00")), false);
+  it("returns false on the Sunday after the confirmed Monday", () => {
+    assert.equal(isFeeCopyConfirmed(atPacific("2026-12-27T12:00:00-08:00")), false);
   });
 });
