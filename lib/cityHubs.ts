@@ -199,6 +199,16 @@ const FLAGSTAFF_AIRPORT =
   "https://flyflagstaffaz.com/united-resuming-nonstop-service-from-flagstaff-to-denver/";
 const REALTOR_FLAGSTAFF = "https://www.realtor.com/realestateandhomes-search/Flagstaff_AZ/overview";
 const COCONINO_RECORDER = "https://www.coconino.az.gov/319/Recorder";
+const BELLINGHAM_UNITY =
+  "https://cob.org/news/2026/64-affordable-housing-units-coming-to-downtown";
+const REALTOR_BELLINGHAM =
+  "https://www.realtor.com/local/market/washington/whatcom-county/bellingham";
+const WHATCOM_RECORDING = "https://www.whatcomcounty.us/1352/Recording-Office";
+const KOTA_AIRPORT =
+  "https://www.kotatv.com/2026/12/16/rapid-city-airport-sees-passenger-growth-could-set-new-annual-record/";
+const REALTOR_RAPID_CITY =
+  "https://www.realtor.com/local/market/south-dakota/pennington-county/rapid-city";
+const PENNINGTON_DEEDS = "https://www.pennco.org/services/register_of_deeds/";
 
 const phone: RichPart = { kind: "phone" };
 
@@ -6647,6 +6657,657 @@ const flagstaff: CityHub = {
   ],
 };
 
+const bellingham: CityHub = {
+  live: true,
+  slug: "bellingham",
+  stateSlug: "washington",
+  stateCode: "WA",
+  stateName: "Washington",
+  name: "Bellingham",
+  title: "Bellingham, Washington home loans",
+  description:
+    "Bellingham, WA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Whatcom County loan limits and local context.",
+  canonicalPath: cityHubPath("washington", "bellingham"),
+  h1: "Bellingham home loans with HomeLoanAgents",
+  eyebrow: "Bellingham, Washington city guide",
+  indexLabel: "Bellingham home loans",
+  indexSummary:
+    "The Unity Street affordable housing groundbreaking in downtown Bellingham, Whatcom County loan limits, Washington program links, and closing customs for Bellingham buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Bellingham area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Bellingham, how Whatcom County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Mark Ramirez, NMLS #1192984, is the Washington mortgage loan originator. If you are buying a home in the Bellingham area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/bellingham-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Bellingham neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Cedar sided Pacific Northwest craftsman home with a low pitched gable roof, exposed rafter tails and a covered front porch on stone piers, tall evergreen trees and misty forested foothills behind a Bellingham street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Washington consumer loan company license",
+      text: "United Fidelity Funding Corp. holds a Consumer Loan Company License issued by the Washington Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "Unity Street affordable housing",
+      text: "The City of Bellingham reported on Nov. 24, 2026 that Bellingham and Whatcom County Housing Authorities celebrated the groundbreaking for their 64 unit affordable housing project in downtown Bellingham on Nov. 3, 2026.",
+    },
+    {
+      icon: "map",
+      title: "Whatcom County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Bellingham-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Washington MLO number via HUB_LO_OVERRIDE. City pages stay NMLS-only.
+  license: hubLicenseCard("WA").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Bellingham FAQs",
+  sections: [
+    workingWithSection("Washington", "washington"),
+    {
+      id: "unity-street",
+      heading: "Unity Street affordable housing in downtown Bellingham: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Bellingham reported on Nov. 24, 2026 that Bellingham and Whatcom County Housing Authorities celebrated the groundbreaking for their new 64 unit affordable housing project in downtown Bellingham on Nov. 3, 2026 (",
+            ),
+            external(BELLINGHAM_UNITY, "City of Bellingham"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City said the Unity Street Redevelopment will provide 64 affordable apartments for community members in the heart of Bellingham, and that funding came from the voter approved Bellingham Housing Levy. It said leasing is expected to begin in early 2028. That date is the City's expectation, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Housing projects like this can matter to people who live or work in the Bellingham area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project, housing authority or city program.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Bellingham area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Bellingham neighborhoods, Whatcom County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bellingham, Washington has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bellingham is in Whatcom County; Realtor.com's Bellingham market page describes Bellingham as being in Whatcom County. FHFA's county list places Whatcom County in its own metro area, with no other county. A listing with a Bellingham mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Bellingham-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Bellingham housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Bellingham market page, with key indicators as of December 2026, showed 533 active listings citywide in Bellingham, and said homes in Bellingham spend a median of 54 days on the market (",
+            ),
+            external(REALTOR_BELLINGHAM, "Realtor.com, Bellingham, WA"),
+            text(
+              "). These are citywide figures for Bellingham, not Whatcom County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Whatcom County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Bellingham is in Whatcom County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Whatcom County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Bellingham area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Bellingham purchase usually moves through the same steps as elsewhere in Washington: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Washington State Housing Finance Commission offers first-mortgage programs such as ",
+            ),
+            external(WA_HOME_ADVANTAGE, "Home Advantage"),
+            text(" and House Key Opportunity, and "),
+            external(WA_DPA, "down payment assistance"),
+            text(
+              " options, through lenders it has authorized. HomeLoanAgents does not claim on this page to be a Commission participating lender. See the ",
+            ),
+            internal("/mortgage/washington#programs", "Washington programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Whatcom County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Bellingham from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Bellingham"),
+    costSection(),
+    howSection("Bellingham"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Whatcom County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Washington purchases typically close in escrow with a title company or escrow agent. After closing, the deed and deed of trust are recorded with the county auditor, the county recording officer, who for Whatcom County is the Whatcom County Auditor; its ",
+            ),
+            external(WHATCOM_RECORDING, "Recording page"),
+            text(" describes how recorded documents are indexed and searched. County auditor fees are set by "),
+            external(RCW_3618010, "RCW 36.18.010"),
+            text(", and the real estate excise tax is imposed under "),
+            external(RCW_8245, "chapter 82.45 RCW"),
+            text(" and described on the "),
+            external(WA_REET, "Washington Department of Revenue real estate excise tax page"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/washington#closing", "Washington state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Unity Street affordable housing groundbreaking, Bellingham and Whatcom County, Bellingham housing activity, and loan limits come from these sources, read on Dec. 21, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                BELLINGHAM_UNITY,
+                "City of Bellingham, 64 affordable housing units coming to downtown",
+              ),
+            ],
+            [external(REALTOR_BELLINGHAM, "Realtor.com, Bellingham, WA housing market")],
+            [external(WHATCOM_RECORDING, "Whatcom County Auditor, Recording")],
+            [external(WA_HOME_ADVANTAGE, "Washington State Housing Finance Commission, Home Advantage")],
+            [
+              external(
+                WA_DPA,
+                "Washington State Housing Finance Commission, down payment assistance",
+              ),
+            ],
+            [external(RCW_3618010, "RCW 36.18.010")],
+            [external(RCW_8245, "Chapter 82.45 RCW")],
+            [external(WA_REET, "Washington Department of Revenue, real estate excise tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Bellingham"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Bellingham?",
+      a: [
+        text(
+          "Yes, in Washington. United Fidelity Funding Corp. d/b/a UFF West Funding Corp., powered by United Fidelity Funding Corp., NMLS #34381, holds a Consumer Loan Company License, No. CL-34381, issued by the Washington Department of Financial Institutions. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Bellingham?",
+      a: [
+        text(
+          "Bellingham is in Whatcom County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Unity Street affordable housing project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a housing project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Bellingham area for a job or school. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Bellingham property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const rapidCity: CityHub = {
+  live: true,
+  slug: "rapid-city",
+  stateSlug: "south-dakota",
+  stateCode: "SD",
+  stateName: "South Dakota",
+  name: "Rapid City",
+  title: "Rapid City, South Dakota home loans",
+  description:
+    "Rapid City, SD home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Pennington County loan limits and local context.",
+  canonicalPath: cityHubPath("south-dakota", "rapid-city"),
+  h1: "Rapid City home loans with HomeLoanAgents",
+  eyebrow: "Rapid City, South Dakota city guide",
+  indexLabel: "Rapid City home loans",
+  indexSummary:
+    "Rapid City Regional Airport passenger growth, Pennington County loan limits, South Dakota Housing program links, and closing customs for Rapid City buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Rapid City area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Rapid City, how Pennington County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Rapid City area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/rapidcity-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Rapid City neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Stone and wood sided Black Hills craftsman home with a steep timber framed gable porch, tall ponderosa pines, native grasses and pine covered foothills behind a Rapid City street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "South Dakota mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Lender License issued by the South Dakota Division of Banking.",
+    },
+    {
+      icon: "calendar",
+      title: "Rapid City Regional Airport",
+      text: "KOTA Territory TV reported on Dec. 15, 2026 that Rapid City Regional Airport is on track for a record breaking year as more travelers continue to fly in and out of the Black Hills.",
+    },
+    {
+      icon: "map",
+      title: "Pennington County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Rapid City-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("SD"),
+  faqTitle: "Rapid City FAQs",
+  sections: [
+    workingWithSection("South Dakota", "south-dakota"),
+    {
+      id: "airport-passengers",
+      heading: "Rapid City Regional Airport: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KOTA Territory TV reported on Dec. 15, 2026 that Rapid City Regional Airport is on track for a record breaking year as more travelers continue to fly in and out of the Black Hills (",
+            ),
+            external(KOTA_AIRPORT, "KOTA Territory TV"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the airport recorded 31,077 departing passengers in November 2026, that through the first 11 months of 2026 it reported 439,622 departing passengers, and that airport officials said this is the highest number of enplanements recorded during the past five years. It said the airport's executive director said the latest numbers suggest Rapid City Regional Airport could set a new annual record once December results are available. These are reported figures and the airport's expectations, and they can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Travel and airport news like this can matter to people who live, work or visit in the Rapid City area, but it does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any airport or airline.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Rapid City area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Rapid City neighborhoods, Pennington County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Rapid City, South Dakota has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Rapid City is in Pennington County; Realtor.com's Rapid City market page describes Rapid City as being in Pennington County. FHFA's county list places Pennington County in a metro area with Custer County and Meade County, South Dakota. A listing with a Rapid City mailing address can fall outside the city limits, in a nearby county, or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Rapid City-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Rapid City housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Rapid City market page, with key indicators as of December 2026, showed 676 active listings citywide in Rapid City, and said homes in Rapid City spend a median of 54 days on the market (",
+            ),
+            external(REALTOR_RAPID_CITY, "Realtor.com, Rapid City, SD"),
+            text(
+              "). These are citywide figures for Rapid City, not Pennington County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Pennington County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Rapid City is in Pennington County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Pennington County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Rapid City area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Rapid City purchase usually moves through the same steps as elsewhere in South Dakota: a purchase contract, a title company handling the closing, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("The South Dakota Housing Development Authority (South Dakota Housing) offers a "),
+            external(SD_FIRST_TIME, "First-Time Homebuyer Program"),
+            text(" and "),
+            external(SD_DPA, "downpayment assistance"),
+            text(
+              " through participating lenders. HomeLoanAgents does not claim on this page to be a South Dakota Housing participating lender. See the ",
+            ),
+            internal("/mortgage/south-dakota#programs", "South Dakota programs section"),
+            text(" and South Dakota Housing's "),
+            external(SD_FIND_LENDER, "find a lender page"),
+            text(", and check each program's rules yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Pennington County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Rapid City from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Rapid City"),
+    costSection(),
+    howSection("Rapid City"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Pennington County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A title company commonly handles a South Dakota purchase, including title insurance and recording. After closing, the deed and mortgage are recorded with the register of deeds in the county where the property is located, which for Pennington County is the Pennington County Register of Deeds; its ",
+            ),
+            external(PENNINGTON_DEEDS, "Register of Deeds page"),
+            text(
+              " says the office keeps full and true computerized, filmed and scanned records of deeds, mortgages and other instruments authorized by law to be recorded. South Dakota imposes a real estate transfer fee, paid by the grantor, under ",
+            ),
+            external(SD_43_4_21, "South Dakota Codified Law 43-4-21"),
+            text(
+              ", and this page does not quote a fee. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/south-dakota#closing", "South Dakota state guide"),
+            text(
+              ". Your title company or the county register of deeds can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about Rapid City Regional Airport, Rapid City and Pennington County, Rapid City housing activity, and loan limits come from these sources, read on Dec. 21, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                KOTA_AIRPORT,
+                "KOTA Territory TV, Rapid City airport sees passenger growth, could set new annual record",
+              ),
+            ],
+            [external(REALTOR_RAPID_CITY, "Realtor.com, Rapid City, SD housing market")],
+            [external(PENNINGTON_DEEDS, "Pennington County Register of Deeds")],
+            [external(SD_FIRST_TIME, "South Dakota Housing, First-Time Homebuyer Program")],
+            [external(SD_DPA, "South Dakota Housing, downpayment assistance")],
+            [external(SD_FIND_LENDER, "South Dakota Housing, find a lender")],
+            [external(SD_43_4_21, "South Dakota Codified Law 43-4-21")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Rapid City"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Rapid City?",
+      a: [
+        text(
+          "Yes, in South Dakota. United Fidelity Funding Corp. holds a South Dakota Mortgage Lender License, No. 34381.ML, issued by the South Dakota Division of Banking, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Rapid City?",
+      a: [
+        text(
+          "Rapid City is in Pennington County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does airport passenger growth change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about an airport or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Rapid City area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Rapid City property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -6667,6 +7328,8 @@ const cityHubs: CityHub[] = [
   gainesville,
   coeurDalene,
   flagstaff,
+  bellingham,
+  rapidCity,
 ];
 
 export function getLiveCityHubs(): CityHub[] {

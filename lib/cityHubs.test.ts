@@ -415,6 +415,45 @@ const FIXTURES: Fixture[] = [
       "https://www.azleg.gov/ars/11/00475.htm",
     ],
   },
+  {
+    state: "washington",
+    city: "bellingham",
+    stateName: "Washington",
+    county: "Whatcom",
+    licenseMarker: "CL-34381",
+    forbiddenLo: "MLO-1192984",
+    imageSlug: "bellingham",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://cob.org/news/2026/64-affordable-housing-units-coming-to-downtown",
+      "https://www.realtor.com/local/market/washington/whatcom-county/bellingham",
+      "https://www.whatcomcounty.us/1352/Recording-Office",
+      "https://heretohome.org/loans/home-advantage/",
+      "https://heretohome.org/downpayment-assistance/",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=36.18.010",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=82.45",
+      "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax",
+    ],
+  },
+  {
+    state: "south-dakota",
+    city: "rapid-city",
+    stateName: "South Dakota",
+    county: "Pennington",
+    licenseMarker: "34381.ML",
+    forbiddenLo: "1192984.MLO",
+    imageSlug: "rapidcity",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.kotatv.com/2026/12/16/rapid-city-airport-sees-passenger-growth-could-set-new-annual-record/",
+      "https://www.realtor.com/local/market/south-dakota/pennington-county/rapid-city",
+      "https://www.pennco.org/services/register_of_deeds/",
+      "https://www.sdhousing.org/ready-to-buy/first-time-homebuyer",
+      "https://www.sdhousing.org/ready-to-buy/available-programs/downpayment-assistance",
+      "https://www.sdhousing.org/ready-to-buy/find-a-lender",
+      "https://sdlegislature.gov/Statutes/43-4-21",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -466,10 +505,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, and Flagstaff as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, and Rapid City as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -518,6 +557,12 @@ describe("city hubs", () => {
     assert.equal(getCityHub("idaho", "flagstaff"), undefined);
     assert.equal(getCityHub("idaho", "coeur-d-alene"), undefined);
     assert.equal(getCityHub("idaho", "coeurdalene"), undefined);
+    assert.ok(getCityHub("washington", "bellingham"));
+    assert.ok(getCityHub("south-dakota", "rapid-city"));
+    assert.equal(getCityHub("south-dakota", "bellingham"), undefined);
+    assert.equal(getCityHub("washington", "rapid-city"), undefined);
+    assert.equal(getCityHub("south-dakota", "rapidcity"), undefined);
+    assert.equal(getCityHub("south-dakota", "rapid-city-sd"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -528,11 +573,11 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("washington").map((city) => city.slug),
-      ["spokane"],
+      ["spokane", "bellingham"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("south-dakota").map((city) => city.slug),
-      ["sioux-falls"],
+      ["sioux-falls", "rapid-city"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("wisconsin").map((city) => city.slug),
@@ -653,6 +698,20 @@ describe("city hubs", () => {
       getCityHub("arizona", "flagstaff")?.license.find((row) => row.label === "Loan officer")
         ?.value,
       "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("washington", "bellingham")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("south-dakota", "rapid-city")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("washington", "bellingham")).includes("MLO-1192984"),
+      false,
     );
   });
 
@@ -815,6 +874,8 @@ describe("city hubs", () => {
       { state: "florida", city: "gainesville" },
       { state: "idaho", city: "coeur-dalene" },
       { state: "arizona", city: "flagstaff" },
+      { state: "washington", city: "bellingham" },
+      { state: "south-dakota", city: "rapid-city" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -856,6 +917,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(washingtonHtml.includes('href="/mortgage/washington/spokane"'), true);
+    assert.equal(washingtonHtml.includes('href="/mortgage/washington/bellingham"'), true);
     assert.equal(washingtonHtml.includes("Cities in Washington"), true);
     assert.equal(washingtonHtml.includes('href="#cities"'), true);
     const southDakotaHtml = renderToStaticMarkup(
@@ -865,6 +927,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(southDakotaHtml.includes('href="/mortgage/south-dakota/sioux-falls"'), true);
+    assert.equal(southDakotaHtml.includes('href="/mortgage/south-dakota/rapid-city"'), true);
     assert.equal(southDakotaHtml.includes("Cities in South Dakota"), true);
     const wisconsin = getStateHub("wisconsin");
     const oregon = getStateHub("oregon");
@@ -1017,6 +1080,8 @@ describe("city hubs", () => {
       ["florida", "gainesville", "Illustrative Gainesville neighborhood. AI-generated image."],
       ["idaho", "coeur-dalene", "Illustrative Coeur d'Alene neighborhood. AI-generated image."],
       ["arizona", "flagstaff", "Illustrative Flagstaff neighborhood. AI-generated image."],
+      ["washington", "bellingham", "Illustrative Bellingham neighborhood. AI-generated image."],
+      ["south-dakota", "rapid-city", "Illustrative Rapid City neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1047,6 +1112,8 @@ describe("city hubs", () => {
     const gainesville = getCityHub("florida", "gainesville");
     const coeurDalene = getCityHub("idaho", "coeur-dalene");
     const flagstaff = getCityHub("arizona", "flagstaff");
+    const bellingham = getCityHub("washington", "bellingham");
+    const rapidCity = getCityHub("south-dakota", "rapid-city");
     assert.deepEqual(mckinney?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(lakeland?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(madison?.hero.focal, { x: 58, y: 50 });
@@ -1057,6 +1124,8 @@ describe("city hubs", () => {
     assert.deepEqual(gainesville?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(coeurDalene?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(flagstaff?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(bellingham?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(rapidCity?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
