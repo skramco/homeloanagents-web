@@ -454,6 +454,48 @@ const FIXTURES: Fixture[] = [
       "https://sdlegislature.gov/Statutes/43-4-21",
     ],
   },
+  {
+    state: "illinois",
+    city: "naperville",
+    stateName: "Illinois",
+    county: "DuPage",
+    licenseMarker: "Illinois Residential Mortgage License No. MB.6760568",
+    forbiddenLo: "IL Mortgage Loan Originator License",
+    imageSlug: "naperville",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.nctv17.org/news/update-provided-on-community-activity-center-at-frontier-sports-complex/",
+      "https://www.naperville.il.us/543/Local-Government-Partners",
+      "https://www.realtor.com/local/market/illinois/dupage-county/naperville",
+      "https://www.ihda.org/lenders-realtors/lending-programs/",
+      "https://www.ihda.org/my-home/find-an-ihda-lender/",
+      "https://www.dupagecounty.gov/elected_officials/recorder/",
+      "https://willcountyrecorder.com/",
+      "https://www.naperville.il.us/608/Real-Estate-Transfer-Tax-Stamps",
+      "https://tax.illinois.gov/research/taxinformation/property/realestate.html",
+      "https://tax.illinois.gov/localgovernments/property/property-transfer-tax-declarations-and-mydec.html",
+    ],
+  },
+  {
+    state: "nevada",
+    city: "reno",
+    stateName: "Nevada",
+    county: "Washoe",
+    licenseMarker: "Nevada Mortgage Company License No. NMC-1197589",
+    forbiddenLo: "NMLO-101021",
+    imageSlug: "reno",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.kolotv.com/2026/12/03/reno-city-council-approves-midtown-housing-project/",
+      "https://www.realtor.com/local/market/nevada/washoe-county/reno",
+      "https://www.homeispossiblenv.org/home-possible",
+      "https://www.homeispossiblenv.org/home-possible-program",
+      "https://www.homeispossiblenv.org/home-first-program",
+      "https://www.washoecounty.gov/recorder/",
+      "https://www.washoecounty.gov/recorder/real_property_transfer_tax.php",
+      "https://tax.nv.gov/tax-types/real-property-transfer-tax/",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -505,10 +547,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, and Rapid City as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, and Reno as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -563,6 +605,12 @@ describe("city hubs", () => {
     assert.equal(getCityHub("washington", "rapid-city"), undefined);
     assert.equal(getCityHub("south-dakota", "rapidcity"), undefined);
     assert.equal(getCityHub("south-dakota", "rapid-city-sd"), undefined);
+    assert.ok(getCityHub("illinois", "naperville"));
+    assert.ok(getCityHub("nevada", "reno"));
+    assert.equal(getCityHub("nevada", "naperville"), undefined);
+    assert.equal(getCityHub("illinois", "reno"), undefined);
+    assert.equal(getCityHub("illinois", "naperville-il"), undefined);
+    assert.equal(getCityHub("nevada", "reno-nv"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -593,11 +641,11 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("illinois").map((city) => city.slug),
-      ["champaign"],
+      ["champaign", "naperville"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("nevada").map((city) => city.slug),
-      ["henderson"],
+      ["henderson", "reno"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("texas").map((city) => city.slug),
@@ -711,6 +759,21 @@ describe("city hubs", () => {
     );
     assert.equal(
       JSON.stringify(getCityHub("washington", "bellingham")).includes("MLO-1192984"),
+      false,
+    );
+    assert.equal(
+      getCityHub("illinois", "naperville")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("nevada", "reno")?.license.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      JSON.stringify(getCityHub("illinois", "naperville")).includes(
+        "IL Mortgage Loan Originator License",
+      ),
       false,
     );
   });
@@ -876,6 +939,8 @@ describe("city hubs", () => {
       { state: "arizona", city: "flagstaff" },
       { state: "washington", city: "bellingham" },
       { state: "south-dakota", city: "rapid-city" },
+      { state: "illinois", city: "naperville" },
+      { state: "nevada", city: "reno" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -973,6 +1038,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(illinoisHtml.includes('href="/mortgage/illinois/champaign"'), true);
+    assert.equal(illinoisHtml.includes('href="/mortgage/illinois/naperville"'), true);
     assert.equal(illinoisHtml.includes("Cities in Illinois"), true);
     assert.equal(illinoisHtml.includes('href="#cities"'), true);
     const nevadaHtml = renderToStaticMarkup(
@@ -982,6 +1048,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(nevadaHtml.includes('href="/mortgage/nevada/henderson"'), true);
+    assert.equal(nevadaHtml.includes('href="/mortgage/nevada/reno"'), true);
     assert.equal(nevadaHtml.includes("Cities in Nevada"), true);
     const texasHtml = renderToStaticMarkup(
       createElement(StateHubArticle, {
@@ -1082,6 +1149,8 @@ describe("city hubs", () => {
       ["arizona", "flagstaff", "Illustrative Flagstaff neighborhood. AI-generated image."],
       ["washington", "bellingham", "Illustrative Bellingham neighborhood. AI-generated image."],
       ["south-dakota", "rapid-city", "Illustrative Rapid City neighborhood. AI-generated image."],
+      ["illinois", "naperville", "Illustrative Naperville neighborhood. AI-generated image."],
+      ["nevada", "reno", "Illustrative Reno neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1126,6 +1195,10 @@ describe("city hubs", () => {
     assert.deepEqual(flagstaff?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(bellingham?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(rapidCity?.hero.focal, { x: 58, y: 50 });
+    const naperville = getCityHub("illinois", "naperville");
+    const reno = getCityHub("nevada", "reno");
+    assert.deepEqual(naperville?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(reno?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
