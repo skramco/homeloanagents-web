@@ -210,6 +210,20 @@ const REALTOR_RAPID_CITY =
   "https://www.realtor.com/local/market/south-dakota/pennington-county/rapid-city";
 const PENNINGTON_DEEDS = "https://www.pennco.org/services/register_of_deeds/";
 
+const NCTV17_ACTIVITY_CENTER =
+  "https://www.nctv17.org/news/update-provided-on-community-activity-center-at-frontier-sports-complex/";
+const NAPERVILLE_PARTNERS = "https://www.naperville.il.us/543/Local-Government-Partners";
+const REALTOR_NAPERVILLE =
+  "https://www.realtor.com/local/market/illinois/dupage-county/naperville";
+const DUPAGE_RECORDER = "https://www.dupagecounty.gov/elected_officials/recorder/";
+const WILL_RECORDER = "https://willcountyrecorder.com/";
+const NAPERVILLE_TRANSFER_STAMPS = "https://www.naperville.il.us/608/Real-Estate-Transfer-Tax-Stamps";
+const KOLO_RENO_HOUSING =
+  "https://www.kolotv.com/2026/12/03/reno-city-council-approves-midtown-housing-project/";
+const REALTOR_RENO = "https://www.realtor.com/local/market/nevada/washoe-county/reno";
+const WASHOE_RECORDER = "https://www.washoecounty.gov/recorder/";
+const WASHOE_RPTT = "https://www.washoecounty.gov/recorder/real_property_transfer_tax.php";
+
 const phone: RichPart = { kind: "phone" };
 
 export type CityHub = {
@@ -7308,6 +7322,669 @@ const rapidCity: CityHub = {
   ],
 };
 
+const naperville: CityHub = {
+  live: true,
+  slug: "naperville",
+  stateSlug: "illinois",
+  stateCode: "IL",
+  stateName: "Illinois",
+  name: "Naperville",
+  title: "Naperville, Illinois home loans",
+  description:
+    "Naperville, IL home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. DuPage and Will County loan limits and local context.",
+  canonicalPath: cityHubPath("illinois", "naperville"),
+  h1: "Naperville home loans with HomeLoanAgents",
+  eyebrow: "Naperville, Illinois city guide",
+  indexLabel: "Naperville home loans",
+  indexSummary:
+    "The Naperville Park District community activity center, DuPage and Will County loan limits, IHDA program links, and closing customs for Naperville buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Naperville area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Naperville, how DuPage and Will County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds an Illinois Residential Mortgage License issued by the Illinois Department of Financial and Professional Regulation. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Naperville area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/naperville-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Naperville neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Two story red brick home with black shutters and a covered front porch on white columns beside a brick riverwalk path along a river, with a wooden covered footbridge and tall trees in Naperville at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Illinois residential mortgage license",
+      text: "United Fidelity Funding Corp. holds an Illinois Residential Mortgage License issued by the Illinois Department of Financial and Professional Regulation.",
+    },
+    {
+      icon: "calendar",
+      title: "Frontier community activity center",
+      text: "NCTV17 reported on Dec. 17, 2026 that early stage work on the new community activity center at the Frontier Sports Complex is progressing, according to a Naperville Park District official.",
+    },
+    {
+      icon: "map",
+      title: "DuPage and Will County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Naperville-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the Illinois MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("IL").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Naperville FAQs",
+  sections: [
+    workingWithSection("Illinois", "illinois"),
+    {
+      id: "activity-center",
+      heading: "Naperville Park District community activity center: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "NCTV17 reported on Dec. 17, 2026 that early stage work on the new community activity center at the Frontier Sports Complex is progressing, a Naperville Park District official reported at the park board meeting on Dec. 10, 2026 (",
+            ),
+            external(NCTV17_ACTIVITY_CENTER, "NCTV17"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the district's director of planning told the board the project is on schedule, that five bid packages related to the activity center will go out to contractors as 2027 unfolds, and that the project is on track to break ground and begin construction next year, with an opening in 2029. It said the new center will feature fitness and exercise rooms, a walking and jogging track, gymnasiums, indoor swimming pools, and rooms for programs and community activities. These are the district's plans and expectations, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Community projects like this can matter to people who live or work in the Naperville area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any park district or project.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Naperville area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Naperville neighborhoods, DuPage and Will counties, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Naperville, Illinois has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Naperville says Naperville is situated in two counties: the portion north of 87th Street is in DuPage County, and the portion south of 87th Street is in Will County (",
+            ),
+            external(NAPERVILLE_PARTNERS, "City of Naperville, Local Government Partners"),
+            text(
+              "). FHFA's county list places both DuPage County and Will County in the same metro area, and both counties show the same conforming limits for 2026 and 2027. Realtor.com's Naperville market page describes Naperville as being in DuPage County. Because the property county can differ within the city, confirm the property county before you rely on a loan limit, a recorder's office, or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Naperville-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Naperville housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Naperville market page, with key indicators as of December 2026, showed 266 active listings citywide in Naperville, and said homes in Naperville spend a median of 35 days on the market (",
+            ),
+            external(REALTOR_NAPERVILLE, "Realtor.com, Naperville, IL"),
+            text(
+              "). These are citywide figures for Naperville, not DuPage County, Will County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "DuPage and Will County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Naperville is in DuPage County and Will County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for both DuPage County and Will County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Naperville area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Naperville purchase usually moves through the same steps as elsewhere in Illinois: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Illinois Housing Development Authority (IHDA) offers first-mortgage and down payment and closing cost assistance programs through lenders it has authorized. IHDA lists its ",
+            ),
+            external(IHDA_PROGRAMS, "lending programs"),
+            text(" and a way to "),
+            external(IHDA_LENDERS, "find an IHDA lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an IHDA participating lender. See the ",
+            ),
+            internal("/mortgage/illinois#programs", "Illinois programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in DuPage County and Will County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Naperville from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Naperville"),
+    costSection(),
+    howSection("Naperville"),
+    {
+      id: "closing",
+      heading: "Closing and recording in DuPage and Will counties",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Illinois purchases typically close with a title company or closing agent, and attorneys are commonly involved. Local custom varies by county. After closing, the deed is recorded with the county recorder in the county where the property is located. For a Naperville property north of 87th Street, that is the ",
+            ),
+            external(DUPAGE_RECORDER, "DuPage County Recorder"),
+            text("'s Office at 421 N. County Farm Road, Wheaton, Illinois 60187; for a Naperville property south of 87th Street, that is the "),
+            external(WILL_RECORDER, "Will County Recorder of Deeds"),
+            text(
+              " at 158 N. Scott Street, Joliet, Illinois 60432. Illinois imposes a state real estate transfer tax, and counties may add their own. The City of Naperville also issues ",
+            ),
+            external(NAPERVILLE_TRANSFER_STAMPS, "real estate transfer tax stamps"),
+            text(
+              " for real estate purchases of incorporated properties within Naperville. An Illinois Real Estate Transfer Declaration (PTAX-203) is typically filed with the deed at the county recorder, and many counties use the state's MyDec system; see the ",
+            ),
+            external(IL_TRANSFER_TAX, "Illinois Department of Revenue real estate transfer tax page"),
+            text(" and the "),
+            external(IL_MYDEC, "Illinois transfer declarations and MyDec page"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/illinois#closing", "Illinois state guide"),
+            text(
+              ". Your attorney, title company, or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Naperville Park District community activity center, Naperville and its counties, Naperville housing activity, and loan limits come from these sources, read on Dec. 22, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                NCTV17_ACTIVITY_CENTER,
+                "NCTV17, Update provided on community activity center at Frontier Sports Complex",
+              ),
+            ],
+            [external(NAPERVILLE_PARTNERS, "City of Naperville, Local Government Partners")],
+            [external(REALTOR_NAPERVILLE, "Realtor.com, Naperville, IL housing market")],
+            [external(IHDA_PROGRAMS, "IHDA, lending programs")],
+            [external(IHDA_LENDERS, "IHDA, find an IHDA lender")],
+            [external(DUPAGE_RECORDER, "DuPage County Recorder")],
+            [external(WILL_RECORDER, "Will County Recorder of Deeds")],
+            [external(NAPERVILLE_TRANSFER_STAMPS, "City of Naperville, Real Estate Transfer Tax Stamps")],
+            [external(IL_TRANSFER_TAX, "Illinois Department of Revenue, real estate transfer tax")],
+            [
+              external(
+                IL_MYDEC,
+                "Illinois Department of Revenue, transfer declarations and MyDec",
+              ),
+            ],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Naperville"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Naperville?",
+      a: [
+        text(
+          "Yes, in Illinois. United Fidelity Funding Corp. holds an Illinois Residential Mortgage License, No. MB.6760568, issued by the Illinois Department of Financial and Professional Regulation, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Naperville?",
+      a: [
+        text(
+          "Naperville is in DuPage County and Will County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027 for both counties, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the community activity center project change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a community project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Naperville area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Naperville property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const reno: CityHub = {
+  live: true,
+  slug: "reno",
+  stateSlug: "nevada",
+  stateCode: "NV",
+  stateName: "Nevada",
+  name: "Reno",
+  title: "Reno, Nevada home loans",
+  description:
+    "Reno, NV home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Washoe County loan limits and local context.",
+  canonicalPath: cityHubPath("nevada", "reno"),
+  h1: "Reno home loans with HomeLoanAgents",
+  eyebrow: "Reno, Nevada city guide",
+  indexLabel: "Reno home loans",
+  indexSummary:
+    "The Reno City Council approval of a 42 unit housing development, Washoe County loan limits, Nevada Housing Division program links, and closing customs for Reno buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Reno area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Reno, how Washoe County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Nevada Mortgage Company License issued by the Nevada Division of Mortgage Lending. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Reno area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/reno-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Reno neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Single story stone and taupe sided craftsman home with a low pitched gable roof and a covered porch on stone columns, ornamental grasses and mature trees, with foothills and snow dusted Sierra Nevada peaks behind a Reno street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Nevada mortgage company license",
+      text: "United Fidelity Funding Corp. holds a Nevada Mortgage Company License issued by the Nevada Division of Mortgage Lending.",
+    },
+    {
+      icon: "calendar",
+      title: "Reno Avenue housing approval",
+      text: "KOLO reported on Dec. 3, 2026 that the Reno City Council approved 42 units of multi-family housing for construction at 440 Reno Avenue.",
+    },
+    {
+      icon: "map",
+      title: "Washoe County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Reno-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("NV"),
+  faqTitle: "Reno FAQs",
+  sections: [
+    workingWithSection("Nevada", "nevada"),
+    {
+      id: "housing-approval",
+      heading: "Reno Avenue housing approval: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KOLO reported on Dec. 3, 2026 that the Reno City Council approved a new housing development, with 42 units of multi-family housing approved for construction at 440 Reno Avenue during a Wednesday meeting of the Reno City Council (",
+            ),
+            external(KOLO_RENO_HOUSING, "KOLO"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KOLO said the proposed development will include one and two bedroom units across three residential buildings, along with a community clubhouse and office space. An approval does not set a construction or completion date. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Housing projects like this can matter to people who live or work in the Reno area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project, housing authority or city decision.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Reno area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow or title company will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Reno neighborhoods, Washoe County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Reno, Nevada has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Reno is in Washoe County; Realtor.com's Reno market page describes Reno as being in Washoe County. FHFA's county list places Washoe County in a metro area with Lyon County and Storey County, Nevada, and all three counties show the same conforming limits for 2026 and 2027. A listing with a Reno mailing address can fall outside the city limits, in a nearby county, or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Reno-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Reno housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Reno market page, with key indicators as of December 2026, showed 1,479 active listings citywide in Reno, and said homes in Reno spend a median of 58 days on the market (",
+            ),
+            external(REALTOR_RENO, "Realtor.com, Reno, NV"),
+            text(
+              "). These are citywide figures for Reno, not Washoe County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Washoe County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Reno is in Washoe County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Washoe County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Reno area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Reno purchase usually moves through the same steps as elsewhere in Nevada: a purchase contract, an escrow opened with a title or escrow company, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Nevada Housing Division offers first-mortgage and down payment assistance programs through lenders it has authorized, including ",
+            ),
+            external(HIP_HOME, "Home Is Possible"),
+            text(", "),
+            external(HIP_FIRST, "Home Is Possible for First-Time Homebuyers"),
+            text(", and "),
+            external(HIP_HOME_FIRST, "Home First"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a Nevada Housing Division participating lender. See the ",
+            ),
+            internal("/mortgage/nevada#programs", "Nevada programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Washoe County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Reno from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Reno"),
+    costSection(),
+    howSection("Reno"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Washoe County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Nevada purchases typically close in escrow with a title company or escrow agent. After closing, the deed and the deed of trust are recorded by the county recorder in the county where the property is located, which for Reno is the ",
+            ),
+            external(WASHOE_RECORDER, "Washoe County Recorder"),
+            text("'s Office at 1001 E. Ninth St., Bldg. A, Reno, NV 89512. The "),
+            external(WASHOE_RPTT, "Washoe County Recorder Real Property Transfer Tax page"),
+            text(
+              " says that, under NRS 375, real property transfer tax is collected when an interest in real property is transferred, and that the tax is collected by the County Recorder at the time of recording. It also says all documents transferring title must be accompanied by a Declaration of Value form so the tax can be calculated. The ",
+            ),
+            external(NV_RPTT, "Nevada Department of Taxation Real Property Transfer Tax page"),
+            text(
+              " says each county recorder collects the tax when a property transfer is recorded. This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/nevada#closing", "Nevada state guide"),
+            text(
+              ". Your escrow or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Reno Avenue housing approval, Reno and Washoe County, Reno housing activity, and loan limits come from these sources, read on Dec. 22, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [external(KOLO_RENO_HOUSING, "KOLO, Reno City Council approves midtown housing project")],
+            [external(REALTOR_RENO, "Realtor.com, Reno, NV housing market")],
+            [external(HIP_HOME, "Nevada Housing Division, Home Is Possible")],
+            [external(HIP_FIRST, "Nevada Housing Division, Home Is Possible for First-Time Homebuyers")],
+            [external(HIP_HOME_FIRST, "Nevada Housing Division, Home First")],
+            [external(WASHOE_RECORDER, "Washoe County Recorder")],
+            [external(WASHOE_RPTT, "Washoe County Recorder, Real Property Transfer Tax")],
+            [external(NV_RPTT, "Nevada Department of Taxation, Real Property Transfer Tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Reno"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Reno?",
+      a: [
+        text(
+          "Yes, in Nevada. United Fidelity Funding Corp. holds a Nevada Mortgage Company License, No. NMC-1197589, issued by the Nevada Division of Mortgage Lending, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Reno?",
+      a: [
+        text(
+          "Reno is in Washoe County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Reno Avenue housing approval change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a housing project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Reno area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Reno property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -7330,6 +8007,8 @@ const cityHubs: CityHub[] = [
   flagstaff,
   bellingham,
   rapidCity,
+  naperville,
+  reno,
 ];
 
 export function getLiveCityHubs(): CityHub[] {
