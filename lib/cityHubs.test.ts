@@ -496,6 +496,46 @@ const FIXTURES: Fixture[] = [
       "https://tax.nv.gov/tax-types/real-property-transfer-tax/",
     ],
   },
+  {
+    state: "alabama",
+    city: "mobile",
+    stateName: "Alabama",
+    county: "Mobile",
+    licenseMarker: "Consumer Credit License No. 23184",
+    forbiddenLo: "AL Mortgage Loan Originator License",
+    imageSlug: "mobile",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.fox10tv.com/2026/12/20/step-forward-mobile-naval-yard-development-what-does-future-hold/",
+      "https://www.realtor.com/local/market/alabama/mobile-county/mobile",
+      "https://www.ahfa.com/programs/homeownership/available-programs/first-step-mortgage-revenue-bonds",
+      "https://www.ahfa.com/programs/homeownership/available-programs/step-up",
+      "https://www.ahfa.com/programs/homeownership/available-programs",
+      "https://www.ahfa.com/programs/homeownership/how-do-i-apply",
+      "https://probate.mobilecountyal.gov/public-records/document-recording/",
+      "https://www.revenue.alabama.gov/tax-types/recordation-tax/",
+    ],
+  },
+  {
+    state: "kentucky",
+    city: "bowling-green",
+    stateName: "Kentucky",
+    county: "Warren",
+    licenseMarker: "Mortgage Company License No. MC23287",
+    forbiddenLo: "KY Mortgage Loan Originator License",
+    imageSlug: "bowlinggreen",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://bgdailynews.com/2026/12/22/opening-of-bgs-first-publix-drawing-closer/",
+      "https://www.realtor.com/local/market/kentucky/warren-county/bowling-green",
+      "https://www.kyhousing.org/page/loan-programs",
+      "https://www.kyhousing.org/page/down-payment-assistance",
+      "https://www.kyhousing.org/page/homebuyers",
+      "https://www.kyhousing.org/lender-directory",
+      "https://warrencountyclerk.ky.gov/locations-contacts/",
+      "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=43160",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -547,10 +587,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, and Reno as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, and Bowling Green as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -611,6 +651,13 @@ describe("city hubs", () => {
     assert.equal(getCityHub("illinois", "reno"), undefined);
     assert.equal(getCityHub("illinois", "naperville-il"), undefined);
     assert.equal(getCityHub("nevada", "reno-nv"), undefined);
+    assert.ok(getCityHub("alabama", "mobile"));
+    assert.ok(getCityHub("kentucky", "bowling-green"));
+    assert.equal(getCityHub("kentucky", "mobile"), undefined);
+    assert.equal(getCityHub("alabama", "bowling-green"), undefined);
+    assert.equal(getCityHub("alabama", "mobile-al"), undefined);
+    assert.equal(getCityHub("kentucky", "bowlinggreen"), undefined);
+    assert.equal(getCityHub("kentucky", "bowling-green-ky"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -658,6 +705,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("california").map((city) => city.slug),
       ["fresno"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("alabama").map((city) => city.slug),
+      ["mobile"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("kentucky").map((city) => city.slug),
+      ["bowling-green"],
     );
   });
 
@@ -776,6 +831,26 @@ describe("city hubs", () => {
       ),
       false,
     );
+    assert.equal(
+      getCityHub("alabama", "mobile")?.license.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("kentucky", "bowling-green")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    for (const [state, city] of [
+      ["alabama", "mobile"],
+      ["kentucky", "bowling-green"],
+    ] as const) {
+      const hub = getCityHub(state, city);
+      assert.ok(hub);
+      const json = JSON.stringify(hub).toLowerCase();
+      for (const phrase of ["licensed in", "licensed to", "is licensed", "are licensed"]) {
+        assert.equal(json.includes(phrase), false, `${city} ${phrase}`);
+      }
+    }
   });
 
   it("keeps banned phrases, dashes, rates, and the 855 phone off city copy", () => {
@@ -941,6 +1016,8 @@ describe("city hubs", () => {
       { state: "south-dakota", city: "rapid-city" },
       { state: "illinois", city: "naperville" },
       { state: "nevada", city: "reno" },
+      { state: "alabama", city: "mobile" },
+      { state: "kentucky", city: "bowling-green" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -1081,6 +1158,26 @@ describe("city hubs", () => {
     assert.equal(californiaHtml.includes('href="/mortgage/california/fresno"'), true);
     assert.equal(californiaHtml.includes("Cities in California"), true);
     assert.equal(californiaHtml.includes('href="#cities"'), true);
+    const alabama = getStateHub("alabama");
+    assert.ok(alabama);
+    const alabamaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: alabama,
+        cities: getLiveCityHubsForState("alabama"),
+      }),
+    );
+    assert.equal(alabamaHtml.includes('href="/mortgage/alabama/mobile"'), true);
+    assert.equal(alabamaHtml.includes("Cities in Alabama"), true);
+    const kentucky = getStateHub("kentucky");
+    assert.ok(kentucky);
+    const kentuckyHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: kentucky,
+        cities: getLiveCityHubsForState("kentucky"),
+      }),
+    );
+    assert.equal(kentuckyHtml.includes('href="/mortgage/kentucky/bowling-green"'), true);
+    assert.equal(kentuckyHtml.includes("Cities in Kentucky"), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -1151,6 +1248,12 @@ describe("city hubs", () => {
       ["south-dakota", "rapid-city", "Illustrative Rapid City neighborhood. AI-generated image."],
       ["illinois", "naperville", "Illustrative Naperville neighborhood. AI-generated image."],
       ["nevada", "reno", "Illustrative Reno neighborhood. AI-generated image."],
+      ["alabama", "mobile", "Illustrative Mobile neighborhood. AI-generated image."],
+      [
+        "kentucky",
+        "bowling-green",
+        "Illustrative Bowling Green neighborhood. AI-generated image.",
+      ],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1199,6 +1302,10 @@ describe("city hubs", () => {
     const reno = getCityHub("nevada", "reno");
     assert.deepEqual(naperville?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(reno?.hero.focal, { x: 58, y: 50 });
+    const mobile = getCityHub("alabama", "mobile");
+    const bowlingGreen = getCityHub("kentucky", "bowling-green");
+    assert.deepEqual(mobile?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(bowlingGreen?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
