@@ -224,6 +224,26 @@ const REALTOR_RENO = "https://www.realtor.com/local/market/nevada/washoe-county/
 const WASHOE_RECORDER = "https://www.washoecounty.gov/recorder/";
 const WASHOE_RPTT = "https://www.washoecounty.gov/recorder/real_property_transfer_tax.php";
 
+const FOX10_NAVAL_YARD =
+  "https://www.fox10tv.com/2026/12/20/step-forward-mobile-naval-yard-development-what-does-future-hold/";
+const REALTOR_MOBILE = "https://www.realtor.com/local/market/alabama/mobile-county/mobile";
+const AHFA_FIRST_STEP =
+  "https://www.ahfa.com/programs/homeownership/available-programs/first-step-mortgage-revenue-bonds";
+const AHFA_STEP_UP = "https://www.ahfa.com/programs/homeownership/available-programs/step-up";
+const AHFA_PROGRAMS = "https://www.ahfa.com/programs/homeownership/available-programs";
+const AHFA_APPLY = "https://www.ahfa.com/programs/homeownership/how-do-i-apply";
+const MOBILE_PROBATE = "https://probate.mobilecountyal.gov/public-records/document-recording/";
+const AL_RECORDATION_TAX = "https://www.revenue.alabama.gov/tax-types/recordation-tax/";
+const BGDN_PUBLIX = "https://bgdailynews.com/2026/12/22/opening-of-bgs-first-publix-drawing-closer/";
+const REALTOR_BOWLING_GREEN =
+  "https://www.realtor.com/local/market/kentucky/warren-county/bowling-green";
+const KHC_LOAN_PROGRAMS = "https://www.kyhousing.org/page/loan-programs";
+const KHC_DPA = "https://www.kyhousing.org/page/down-payment-assistance";
+const KHC_HOMEBUYERS = "https://www.kyhousing.org/page/homebuyers";
+const KHC_LENDERS = "https://www.kyhousing.org/lender-directory";
+const WARREN_CLERK = "https://warrencountyclerk.ky.gov/locations-contacts/";
+const KRS_142_050 = "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=43160";
+
 const phone: RichPart = { kind: "phone" };
 
 export type CityHub = {
@@ -7985,6 +8005,654 @@ const reno: CityHub = {
   ],
 };
 
+const mobile: CityHub = {
+  live: true,
+  slug: "mobile",
+  stateSlug: "alabama",
+  stateCode: "AL",
+  stateName: "Alabama",
+  name: "Mobile",
+  title: "Mobile, Alabama home loans",
+  description:
+    "Mobile, AL home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Mobile County loan limits and local context.",
+  canonicalPath: cityHubPath("alabama", "mobile"),
+  h1: "Mobile home loans with HomeLoanAgents",
+  eyebrow: "Mobile, Alabama city guide",
+  indexLabel: "Mobile home loans",
+  indexSummary:
+    "The Mobile Naval Yard planning recommendation, Mobile County loan limits, AHFA program links, and closing and recording customs for Mobile buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Mobile area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Mobile, how Mobile County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Consumer Credit License issued by the Alabama State Banking Department. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Mobile area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/mobile-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Mobile neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "White raised cottage with a deep front porch on columns, dark shutters and a white picket fence, pink azaleas, and a row of cottages under moss draped live oaks along a Mobile street at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Alabama consumer credit license",
+      text: "United Fidelity Funding Corp. holds a Consumer Credit License issued by the Alabama State Banking Department.",
+    },
+    {
+      icon: "calendar",
+      title: "Mobile Naval Yard planning step",
+      text: "FOX10 reported on Dec. 20, 2026 that the Mobile Planning Commission voted to recommend approval of a major modification to a previously approved planned unit development for the Mobile Naval Yard proposal.",
+    },
+    {
+      icon: "map",
+      title: "Mobile County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Mobile-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("AL"),
+  faqTitle: "Mobile FAQs",
+  sections: [
+    workingWithSection("Alabama", "alabama"),
+    {
+      id: "naval-yard",
+      heading: "Mobile Naval Yard planning step: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "FOX10 reported on Dec. 20, 2026 on a step forward for the development the Mobile Naval Yard is planning, while noting that there are few details at this point. The Mobile Planning Commission approved a major modification of a previously approved planned unit development (",
+            ),
+            external(FOX10_NAVAL_YARD, "FOX10"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the Planning Commission voted to recommend approval of the modification to the City Council, subject to some conditions, including keeping the label that identifies Dunlap Drive as a private road and revising the site plan to show a building setback line along Dunlap Drive. It said there was no word on when the Mobile City Council might discuss the issue. A planning recommendation is not a final approval, and it does not set a construction or completion date. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Projects like this can matter to people who live or work in the Mobile area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project, company or city decision.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Mobile area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which closing professional will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Mobile neighborhoods, Mobile County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Mobile, Alabama has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Mobile is in Mobile County; Realtor.com's Mobile market page describes Mobile as being in Mobile County. FHFA's county list places Mobile County alone in its metro area, and Mobile County shows the baseline conforming limits for 2026 and 2027. A listing with a Mobile mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Mobile-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Mobile housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Mobile market page, with key indicators as of December 2026, showed 1,697 active listings citywide in Mobile, and said homes in Mobile spend a median of 73 days on the market (",
+            ),
+            external(REALTOR_MOBILE, "Realtor.com, Mobile, AL"),
+            text(
+              "). These are citywide figures for Mobile, not Mobile County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Mobile County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Mobile is in Mobile County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Mobile County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Mobile area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Mobile purchase usually moves through the same steps as elsewhere in Alabama: a purchase contract, a closing professional who handles title work and settlement, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Alabama Housing Finance Authority (AHFA) offers homebuyer programs through participating lenders, including ",
+            ),
+            external(AHFA_FIRST_STEP, "First Step"),
+            text(" and "),
+            external(AHFA_STEP_UP, "Step Up"),
+            text(". AHFA lists its "),
+            external(AHFA_PROGRAMS, "available programs"),
+            text(" and a way to "),
+            external(AHFA_APPLY, "find a participating lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an AHFA participating lender. See the ",
+            ),
+            internal("/mortgage/alabama#programs", "Alabama programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Mobile County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Mobile from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Mobile"),
+    costSection(),
+    howSection("Mobile"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Mobile County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "In Alabama, title work, settlement, and recording are handled by the closing professional named for your transaction. After closing, the deed and the mortgage are recorded in the probate office of the county where the property is located, which for Mobile is the ",
+            ),
+            external(MOBILE_PROBATE, "Recording Office of the Mobile County Probate Court"),
+            text(", on the first floor of the Mobile County Government Center Annex at 151 Government Street, Mobile, AL 36602. Alabama imposes a privilege or license tax, often called a recordation tax, on many deeds and on mortgages offered for record, unless an exception applies; see the "),
+            external(AL_RECORDATION_TAX, "Alabama Department of Revenue recordation tax page"),
+            text(
+              ". This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/alabama#closing", "Alabama state guide"),
+            text(
+              ". Your closing professional can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Mobile Naval Yard planning step, Mobile and Mobile County, Mobile housing activity, and loan limits come from these sources, read on Dec. 23, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                FOX10_NAVAL_YARD,
+                "FOX10, Step forward for Mobile Naval Yard development, but what does the future hold?",
+              ),
+            ],
+            [external(REALTOR_MOBILE, "Realtor.com, Mobile, AL housing market")],
+            [external(AHFA_FIRST_STEP, "Alabama Housing Finance Authority, First Step")],
+            [external(AHFA_STEP_UP, "Alabama Housing Finance Authority, Step Up")],
+            [external(AHFA_PROGRAMS, "Alabama Housing Finance Authority, available programs")],
+            [external(AHFA_APPLY, "Alabama Housing Finance Authority, how do I apply")],
+            [external(MOBILE_PROBATE, "Probate Court of Mobile County, Document Recording")],
+            [external(AL_RECORDATION_TAX, "Alabama Department of Revenue, Recordation Tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Mobile"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold an Alabama consumer credit license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds Consumer Credit License No. 23184, issued by the Alabama State Banking Department, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Mobile?",
+      a: [
+        text(
+          "Mobile is in Mobile County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Mobile Naval Yard planning step change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a development project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Mobile area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Mobile property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const bowlingGreen: CityHub = {
+  live: true,
+  slug: "bowling-green",
+  stateSlug: "kentucky",
+  stateCode: "KY",
+  stateName: "Kentucky",
+  name: "Bowling Green",
+  title: "Bowling Green, Kentucky home loans",
+  description:
+    "Bowling Green, KY home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Warren County loan limits and local context.",
+  canonicalPath: cityHubPath("kentucky", "bowling-green"),
+  h1: "Bowling Green home loans with HomeLoanAgents",
+  eyebrow: "Bowling Green, Kentucky city guide",
+  indexLabel: "Bowling Green home loans",
+  indexSummary:
+    "The planned opening of Bowling Green's first Publix store, Warren County loan limits, KHC program links, and closing and recording customs for Bowling Green buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Bowling Green area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Bowling Green, how Warren County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Mortgage Company License issued by the Kentucky Department of Financial Institutions. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Bowling Green area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/bowlinggreen-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Bowling Green neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Brick ranch and two story brick homes with covered porches, dark shutters and attached garages along a curving street with rolling green lawns and mature trees in Bowling Green at golden hour",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Kentucky mortgage company license",
+      text: "United Fidelity Funding Corp. holds a Mortgage Company License issued by the Kentucky Department of Financial Institutions.",
+    },
+    {
+      icon: "calendar",
+      title: "First Publix store opening",
+      text: "The Bowling Green Daily News reported on Dec. 22, 2026 that a Publix spokesman said an early first quarter opening is eyed for Bowling Green's first Publix store, on Nashville Road.",
+    },
+    {
+      icon: "map",
+      title: "Warren County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Bowling Green-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("KY"),
+  faqTitle: "Bowling Green FAQs",
+  sections: [
+    workingWithSection("Kentucky", "kentucky"),
+    {
+      id: "publix-opening",
+      heading: "Bowling Green's first Publix store: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Bowling Green Daily News reported on Dec. 22, 2026 that Bowling Green's first Publix is expected to open its doors along Nashville Road sometime early next year, as the company continues to hold hiring events for staff at the store (",
+            ),
+            external(BGDN_PUBLIX, "Bowling Green Daily News"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said a Publix spokesman said an early first quarter opening is eyed for the Bowling Green location, which marks the company's first store in Warren County. It said the store is going up south of town at the corner of Nashville and Dillard Roads, and that a second location is planned between Campbell Lane and Smallhouse Road, with no details yet on a construction start date or an opening. An expected opening is not a set date. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? New stores and employers like this can matter to people who live or work in the Bowling Green area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any company or project.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Bowling Green area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or attorney will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Bowling Green neighborhoods, Warren County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bowling Green, Kentucky has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Bowling Green is in Warren County; Realtor.com's Bowling Green market page describes Bowling Green as being in Warren County. FHFA's county list places Warren County in a metro area with Allen County, Butler County and Edmonson County, Kentucky, and all four counties show the same conforming limits for 2026 and 2027. A listing with a Bowling Green mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Bowling Green-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Bowling Green housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Bowling Green market page, with key indicators as of December 2026, showed 881 active listings citywide in Bowling Green, and said homes in Bowling Green spend a median of 80 days on the market (",
+            ),
+            external(REALTOR_BOWLING_GREEN, "Realtor.com, Bowling Green, KY"),
+            text(
+              "). These are citywide figures for Bowling Green, not Warren County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Warren County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Bowling Green is in Warren County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Warren County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Bowling Green area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Bowling Green purchase usually moves through the same steps as elsewhere in Kentucky: a purchase contract, a title company or an attorney depending on local custom, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Kentucky Housing Corporation (KHC) offers mortgage options for eligible homebuyers through its lending partners, including ",
+            ),
+            external(KHC_LOAN_PROGRAMS, "KHC loan programs"),
+            text(" and "),
+            external(KHC_DPA, "down payment assistance"),
+            text(". KHC publishes its "),
+            external(KHC_HOMEBUYERS, "homebuyers overview"),
+            text(" and a "),
+            external(KHC_LENDERS, "lender directory"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a KHC participating lender. See the ",
+            ),
+            internal("/mortgage/kentucky#programs", "Kentucky programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Warren County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "If you are moving to Bowling Green from another state, you can start from anywhere. Call or use Get started, and a licensed loan officer can walk through what a purchase usually needs.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Bowling Green"),
+    costSection(),
+    howSection("Bowling Green"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Warren County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Kentucky purchase may close with a title company or an attorney, depending on local custom. After closing, the deed and the mortgage are recorded with the county clerk where the property is located, which for Bowling Green is the ",
+            ),
+            external(WARREN_CLERK, "Warren County Clerk's Office"),
+            text(
+              " at the Warren County Courthouse, 429 East 10th Street, Suite 100, Bowling Green, KY 42101. Kentucky imposes a real estate transfer tax on the grantor named in the deed when a deed is recorded, unless an exemption applies, and the county clerk collects it before accepting the deed for recording; see ",
+            ),
+            external(KRS_142_050, "Kentucky Revised Statutes 142.050"),
+            text(
+              ". This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/kentucky#closing", "Kentucky state guide"),
+            text(
+              ". Your title company or attorney can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the planned Publix opening, Bowling Green and Warren County, Bowling Green housing activity, and loan limits come from these sources, read on Dec. 23, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                BGDN_PUBLIX,
+                "Bowling Green Daily News, Opening of BG's first Publix drawing closer",
+              ),
+            ],
+            [external(REALTOR_BOWLING_GREEN, "Realtor.com, Bowling Green, KY housing market")],
+            [external(KHC_LOAN_PROGRAMS, "Kentucky Housing Corporation, loan programs")],
+            [external(KHC_DPA, "Kentucky Housing Corporation, down payment assistance")],
+            [external(KHC_HOMEBUYERS, "Kentucky Housing Corporation, homebuyers")],
+            [external(KHC_LENDERS, "Kentucky Housing Corporation, lender directory")],
+            [external(WARREN_CLERK, "Warren County Clerk, Location and Contacts")],
+            [external(KRS_142_050, "Kentucky Revised Statutes 142.050, real estate transfer tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Bowling Green"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold a Kentucky mortgage company license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds Mortgage Company License No. MC23287, issued by the Kentucky Department of Financial Institutions, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Bowling Green?",
+      a: [
+        text(
+          "Bowling Green is in Warren County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the planned Publix opening change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a new store or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Bowling Green area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Bowling Green property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -8009,6 +8677,8 @@ const cityHubs: CityHub[] = [
   rapidCity,
   naperville,
   reno,
+  mobile,
+  bowlingGreen,
 ];
 
 export function getLiveCityHubs(): CityHub[] {
