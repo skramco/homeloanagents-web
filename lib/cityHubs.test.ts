@@ -23,13 +23,7 @@ const WIDE = [640, 960, 1280, 1600, 2240];
 const TALL = [480, 800, 1170];
 const CARD = [480, 720];
 
-const FHFA_HREFS = [
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx",
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx",
-  "https://www.fhfa.gov/data/conforming-loan-limit",
-];
+const FHFA_HREFS = ["https://www.fhfa.gov/data/conforming-loan-limit"];
 
 const ALLOWED_DOLLARS = new Set([
   "$832,750",

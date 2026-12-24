@@ -17,14 +17,6 @@ import {
   type RichPart,
 } from "./stateHubs";
 
-const FHFA_2026 =
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026";
-const FHFA_2027 =
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027";
-const FHFA_2026_XLSX =
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx";
-const FHFA_2027_XLSX =
-  "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx";
 const TSMC_RELEASE = "https://pr.tsmc.com/english/news/3358";
 const TSMC_ARIZONA = "https://www.tsmc.com/static/abouttsmcaz/index.htm";
 const PHOENIX_TSMC =
@@ -429,16 +421,6 @@ function countyLimitBlocks(intro: string): HubSection["blocks"] {
         text(
           "A loan limit is a cap, not a promise that a loan of that size is available to you. A loan above the applicable conforming limit may be a jumbo loan, which follows different guidelines. FHA limits are set by HUD and also vary by county. Check the property's county, not just its mailing address, and confirm the current figures with FHFA before you rely on them.",
         ),
-      ],
-    },
-    {
-      kind: "ul",
-      items: [
-        [external(FHFA_2026, "FHFA 2026 announcement")],
-        [external(FHFA_2026_XLSX, "2026 county list (Excel)")],
-        [external(FHFA_2027, "FHFA 2027 announcement")],
-        [external(FHFA_2027_XLSX, "2027 county list (Excel)")],
-        [external(FHFA_COUNTY, "County lists and map")],
       ],
     },
     { kind: "lookups" },
