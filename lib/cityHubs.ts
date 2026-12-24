@@ -236,6 +236,25 @@ const KHC_LENDERS = "https://www.kyhousing.org/lender-directory";
 const WARREN_CLERK = "https://warrencountyclerk.ky.gov/locations-contacts/";
 const KRS_142_050 = "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=43160";
 
+const KOMU_FLYOVER =
+  "https://www.komu.com/news/columbia/modot-opens-flyover-ramp-connecting-u-s-63-with-i-70-in-columbia/article_17f7023c-d2a2-45eb-9ec5-f726cb406a93.html";
+const REALTOR_COLUMBIA = "https://www.realtor.com/local/market/missouri/boone-county/columbia";
+const MHDC_FIRST_PLACE = "https://mhdc.com/services/homebuyer-programs/first-place";
+const MHDC_NEXT_STEP = "https://mhdc.com/services/homebuyer-programs/next-step";
+const MHDC_PROGRAMS = "https://mhdc.com/services/homebuyer-programs/";
+const MHDC_LENDERS = "https://lenders.mhdc.com/";
+const BOONE_RECORDER = "https://www.showmeboone.com/recorder/";
+const MO_CONST_X_25 = "https://revisor.mo.gov/main/OneSection.aspx?section=X+++25";
+const SPRINGFIELD_ULI_COURT_SQUARE =
+  "https://www.springfield-ma.gov/cos/news-story?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=18061&cHash=8ea1979c46d92c579523f59e35668467";
+const REALTOR_SPRINGFIELD_MA =
+  "https://www.realtor.com/local/market/massachusetts/hampden-county/springfield";
+const MASSHOUSING_PROGRAMS = "https://www.masshousing.com/buy-a-home/programs/";
+const MASSHOUSING_DPA = "https://www.masshousing.com/buy-a-home/programs/downpayment-assistance/";
+const MASSHOUSING_LENDERS = "https://www.masshousing.com/buy-a-home/masshousing-approved-lenders/";
+const HAMPDEN_REGISTRY = "https://massrods.com/hampden/contact/";
+const MGL_64D_1 = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1";
+
 const phone: RichPart = { kind: "phone" };
 
 export type CityHub = {
@@ -8635,6 +8654,635 @@ const bowlingGreen: CityHub = {
   ],
 };
 
+const columbia: CityHub = {
+  live: true,
+  slug: "columbia",
+  stateSlug: "missouri",
+  stateCode: "MO",
+  stateName: "Missouri",
+  name: "Columbia",
+  title: "Columbia, Missouri home loans",
+  description:
+    "Columbia, MO home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Boone County loan limits and local context.",
+  canonicalPath: cityHubPath("missouri", "columbia"),
+  h1: "Columbia home loans with HomeLoanAgents",
+  eyebrow: "Columbia, Missouri city guide",
+  indexLabel: "Columbia home loans",
+  indexSummary:
+    "The new U.S. 63 and I-70 flyover ramp, Boone County loan limits, MHDC program links, and closing and recording customs for Columbia buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Columbia area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Columbia, how Boone County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Missouri Mortgage Company License issued by the Missouri Division of Finance. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Columbia area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/columbia-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Columbia neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Red brick Craftsman home with a deep front porch on brick piers, a row of brick and gabled homes, and mature trees along a Columbia street in golden-hour light",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Missouri mortgage company license",
+      text: "United Fidelity Funding Corp. holds a Missouri Mortgage Company License issued by the Missouri Division of Finance.",
+    },
+    {
+      icon: "calendar",
+      title: "U.S. 63 and I-70 flyover ramp",
+      text: "KOMU 8 reported that the new flyover ramp connecting northbound U.S. 63 with westbound Interstate 70 in Columbia opened on Monday, Dec. 21, 2026.",
+    },
+    {
+      icon: "map",
+      title: "Boone County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Columbia-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("MO"),
+  faqTitle: "Columbia FAQs",
+  sections: [
+    workingWithSection("Missouri", "missouri"),
+    {
+      id: "flyover-ramp",
+      heading: "U.S. 63 and I-70 flyover ramp: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "KOMU 8 reported that the newly constructed flyover ramp connecting northbound U.S. 63 with westbound Interstate 70 in Columbia is now open. MoDOT held a ribbon-cutting early Tuesday afternoon, Dec. 22, 2026, and the ramp opened a few hours later, a day before it was scheduled to open (",
+            ),
+            external(KOMU_FLYOVER, "KOMU 8"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the flyover is part of the reconfigurations MoDOT is making to the connector between U.S. 63 and I-70, as part of larger projects to improve I-70 and interchanges along it, and that MoDOT called it the first flyover ramp in mid-Missouri. It said drivers heading northbound on U.S. 63 no longer have to stop at traffic lights, including a left turn, to reach westbound I-70. It also said a later Improve I-70 project from Rocheport to Columbia will bring three more direct connection ramps at the interchange. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Road projects like this can matter to people who live or work in the Columbia area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project or agency decision.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Columbia area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Columbia neighborhoods, Boone County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Columbia, Missouri has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Columbia is in Boone County; Realtor.com's Columbia market page describes Columbia as being in Boone County. FHFA's county list places Boone County in a metro area with Cooper County and Howard County, Missouri, and all three counties show the same conforming limits for 2026 and 2027. A listing with a Columbia mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Columbia-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Columbia housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Columbia market page, with key indicators as of December 2026, showed 664 active listings citywide in Columbia, and said homes in Columbia spend a median of 51 days on the market (",
+            ),
+            external(REALTOR_COLUMBIA, "Realtor.com, Columbia, MO"),
+            text(
+              "). These are citywide figures for Columbia, not Boone County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Boone County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Columbia is in Boone County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Boone County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Columbia area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Columbia purchase usually moves through the same steps as elsewhere in Missouri: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Missouri Housing Development Commission (MHDC) offers homebuyer programs through participating lenders, including ",
+            ),
+            external(MHDC_FIRST_PLACE, "First Place"),
+            text(" and "),
+            external(MHDC_NEXT_STEP, "Next Step"),
+            text(". MHDC lists its "),
+            external(MHDC_PROGRAMS, "homebuyer programs"),
+            text(" and a way to "),
+            external(MHDC_LENDERS, "find a participating lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an MHDC participating lender. See the ",
+            ),
+            internal("/mortgage/missouri#programs", "Missouri programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Boone County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Columbia"),
+    costSection(),
+    howSection("Columbia"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Boone County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Missouri purchase typically closes with a title company or closing agent. After closing, the deed and the mortgage are recorded with the recorder of deeds in the county where the property is located, which for Columbia is the ",
+            ),
+            external(BOONE_RECORDER, "Boone County Recorder of Deeds"),
+            text(
+              " at the Boone County Government Center, 801 East Walnut, Room 132, Columbia, MO 65201. The Missouri Constitution bars the state, counties, and other political subdivisions from imposing any new tax on the sale or transfer of homes or other real estate; see ",
+            ),
+            external(MO_CONST_X_25, "Missouri Constitution, Article X, Section 25"),
+            text(
+              ". Recording fees may still apply. This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/missouri#closing", "Missouri state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the U.S. 63 and I-70 flyover ramp, Columbia and Boone County, Columbia housing activity, and loan limits come from these sources, read on Dec. 24, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                KOMU_FLYOVER,
+                "KOMU 8, MoDOT opens flyover ramp connecting U.S. 63 with I-70 in Columbia",
+              ),
+            ],
+            [external(REALTOR_COLUMBIA, "Realtor.com, Columbia, MO housing market")],
+            [external(MHDC_FIRST_PLACE, "Missouri Housing Development Commission, First Place")],
+            [external(MHDC_NEXT_STEP, "Missouri Housing Development Commission, Next Step")],
+            [external(MHDC_PROGRAMS, "Missouri Housing Development Commission, homebuyer programs")],
+            [external(MHDC_LENDERS, "Missouri Housing Development Commission, participating lenders")],
+            [external(BOONE_RECORDER, "Boone County Recorder of Deeds")],
+            [external(MO_CONST_X_25, "Missouri Constitution, Article X, Section 25")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Columbia"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold a Missouri mortgage company license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds Mortgage Company License No. 34381, issued by the Missouri Division of Finance, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Columbia?",
+      a: [
+        text(
+          "Columbia is in Boone County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and the other counties in the same FHFA metro area show the same figures. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the new flyover ramp change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a road project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Columbia area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Columbia property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const springfieldMa: CityHub = {
+  live: true,
+  slug: "springfield",
+  stateSlug: "massachusetts",
+  stateCode: "MA",
+  stateName: "Massachusetts",
+  name: "Springfield",
+  title: "Springfield, Massachusetts home loans",
+  description:
+    "Springfield, MA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Hampden County loan limits and local context.",
+  canonicalPath: cityHubPath("massachusetts", "springfield"),
+  h1: "Springfield home loans with HomeLoanAgents",
+  eyebrow: "Springfield, Massachusetts city guide",
+  indexLabel: "Springfield, MA home loans",
+  indexSummary:
+    "The Urban Land Institute Court Square report, Hampden County loan limits, MassHousing program links, and closing and recording customs for Springfield buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Springfield area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Springfield, how Hampden County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License issued by the Massachusetts Division of Banks. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Springfield area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/springfieldma-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Springfield neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "White and gray clapboard New England homes with front porches, gables and dark shutters along a Springfield street lined with autumn trees in warm late-afternoon light",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Massachusetts mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Massachusetts Mortgage Lender License issued by the Massachusetts Division of Banks.",
+    },
+    {
+      icon: "calendar",
+      title: "Court Square report released",
+      text: "The City of Springfield announced on Dec. 17, 2026 that the Urban Land Institute had released its study and recommendations for Court Square.",
+    },
+    {
+      icon: "map",
+      title: "Hampden County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Springfield-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("MA"),
+  faqTitle: "Springfield FAQs",
+  sections: [
+    workingWithSection("Massachusetts", "massachusetts"),
+    {
+      id: "court-square-report",
+      heading: "Court Square report: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The City of Springfield announced on Dec. 17, 2026 that Mayor Domenic J. Sarno, Chief Development Officer Tim Sheehan, and the Springfield Redevelopment Authority announced the release of the Urban Land Institute's study and recommendations for Court Square, which came out of a technical assistance panel held earlier in the year (",
+            ),
+            external(SPRINGFIELD_ULI_COURT_SQUARE, "City of Springfield"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The announcement said the report includes recommendations such as an arts and culture reuse for Old First Church, a food hall in the H.H. Richardson designed Juvenile Courthouse once the courthouse properties are vacant, and new apartment style housing, potentially with retail, on the Roderick Ireland Courthouse site. It noted that the panel pointed to site preparation, environmental conditions, and demolition as challenges that can affect whether redevelopment is financially feasible. Recommendations are not approvals, and they do not set a construction or completion date. These are reported ideas, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Planning studies like this can matter to people who live or work in the Springfield area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project, organization, or city decision.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Springfield area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which closing attorney will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Springfield neighborhoods, Hampden County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Springfield, Massachusetts has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Springfield is in Hampden County; Realtor.com's Springfield market page describes Springfield as being in Hampden County. FHFA's county list places Hampden County alone in its metro area, and Hampden County shows the baseline conforming limits for 2026 and 2027. A listing with a Springfield mailing address can fall outside the city limits, which can change which services, taxes, and rules apply, so confirm the property city and county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Condominiums, and some townhomes and planned communities, have associations. Dues and rules, and the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the association documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Springfield housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Springfield market page, with key indicators as of December 2026, showed 470 active listings citywide in Springfield, and said homes in Springfield spend a median of 37 days on the market (",
+            ),
+            external(REALTOR_SPRINGFIELD_MA, "Realtor.com, Springfield, MA"),
+            text(
+              "). These are citywide figures for Springfield, not Hampden County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Hampden County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Springfield is in Hampden County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Hampden County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Springfield area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Springfield purchase usually moves through the same steps as elsewhere in Massachusetts: a purchase contract, a closing attorney who handles title work and recording, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text("MassHousing offers homebuyer programs through approved lenders, including "),
+            external(MASSHOUSING_DPA, "down payment assistance"),
+            text(". MassHousing lists its "),
+            external(MASSHOUSING_PROGRAMS, "homebuyer programs"),
+            text(" and its "),
+            external(MASSHOUSING_LENDERS, "approved lenders"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a MassHousing approved lender. See the ",
+            ),
+            internal("/mortgage/massachusetts#programs", "Massachusetts programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city and nonprofit programs may also exist in Springfield. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Springfield"),
+    costSection(),
+    howSection("Springfield"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Hampden County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A closing attorney is commonly involved in a Massachusetts residential purchase. After closing, the deed and the mortgage are recorded at the registry of deeds for the district where the property is located, which for Springfield is the ",
+            ),
+            external(HAMPDEN_REGISTRY, "Hampden County Registry of Deeds"),
+            text(
+              ", Springfield Office, 436 Dwight Street, Room B042, Springfield, MA 01103, in the Springfield State Office Building. Massachusetts imposes a deeds excise on many deeds and other instruments that convey real estate; see ",
+            ),
+            external(MGL_64D_1, "Massachusetts General Laws Chapter 64D, Section 1"),
+            text(
+              ". This page does not quote a fee, a tax rate, or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/massachusetts#closing", "Massachusetts state guide"),
+            text(
+              ". Your closing attorney can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Court Square report, Springfield and Hampden County, Springfield housing activity, and loan limits come from these sources, read on Dec. 24, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                SPRINGFIELD_ULI_COURT_SQUARE,
+                "City of Springfield, Mayor Sarno and SRA announce release of ULI Court Square report",
+              ),
+            ],
+            [external(REALTOR_SPRINGFIELD_MA, "Realtor.com, Springfield, MA housing market")],
+            [external(MASSHOUSING_PROGRAMS, "MassHousing, homebuyer programs")],
+            [external(MASSHOUSING_DPA, "MassHousing, down payment assistance")],
+            [external(MASSHOUSING_LENDERS, "MassHousing, approved lenders")],
+            [external(HAMPDEN_REGISTRY, "Hampden County Registry of Deeds, contact and hours")],
+            [external(MGL_64D_1, "Massachusetts General Laws Chapter 64D, Section 1, deeds excise")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Springfield"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold a Massachusetts mortgage lender license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds Massachusetts Mortgage Lender License No. ML34381, issued by the Massachusetts Division of Banks, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Springfield?",
+      a: [
+        text(
+          "Springfield is in Hampden County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Court Square report change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a planning study or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Springfield area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Springfield property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -8661,6 +9309,8 @@ const cityHubs: CityHub[] = [
   reno,
   mobile,
   bowlingGreen,
+  columbia,
+  springfieldMa,
 ];
 
 export function getLiveCityHubs(): CityHub[] {

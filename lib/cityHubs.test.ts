@@ -530,6 +530,45 @@ const FIXTURES: Fixture[] = [
       "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=43160",
     ],
   },
+  {
+    state: "missouri",
+    city: "columbia",
+    stateName: "Missouri",
+    county: "Boone",
+    licenseMarker: "Mortgage Company License No. 34381",
+    forbiddenLo: "MO Mortgage Loan Originator License",
+    imageSlug: "columbia",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.komu.com/news/columbia/modot-opens-flyover-ramp-connecting-u-s-63-with-i-70-in-columbia/article_17f7023c-d2a2-45eb-9ec5-f726cb406a93.html",
+      "https://www.realtor.com/local/market/missouri/boone-county/columbia",
+      "https://mhdc.com/services/homebuyer-programs/first-place",
+      "https://mhdc.com/services/homebuyer-programs/next-step",
+      "https://mhdc.com/services/homebuyer-programs/",
+      "https://lenders.mhdc.com/",
+      "https://www.showmeboone.com/recorder/",
+      "https://revisor.mo.gov/main/OneSection.aspx?section=X+++25",
+    ],
+  },
+  {
+    state: "massachusetts",
+    city: "springfield",
+    stateName: "Massachusetts",
+    county: "Hampden",
+    licenseMarker: "Massachusetts Mortgage Lender License No. ML34381",
+    forbiddenLo: "MA Mortgage Loan Originator License",
+    imageSlug: "springfieldma",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.springfield-ma.gov/cos/news-story?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=18061&cHash=8ea1979c46d92c579523f59e35668467",
+      "https://www.realtor.com/local/market/massachusetts/hampden-county/springfield",
+      "https://www.masshousing.com/buy-a-home/programs/",
+      "https://www.masshousing.com/buy-a-home/programs/downpayment-assistance/",
+      "https://www.masshousing.com/buy-a-home/masshousing-approved-lenders/",
+      "https://massrods.com/hampden/contact/",
+      "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -581,10 +620,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, and Bowling Green as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, Bowling Green, Columbia, and Springfield as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green", "columbia", "springfield"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -652,6 +691,13 @@ describe("city hubs", () => {
     assert.equal(getCityHub("alabama", "mobile-al"), undefined);
     assert.equal(getCityHub("kentucky", "bowlinggreen"), undefined);
     assert.equal(getCityHub("kentucky", "bowling-green-ky"), undefined);
+    assert.ok(getCityHub("missouri", "columbia"));
+    assert.ok(getCityHub("massachusetts", "springfield"));
+    assert.equal(getCityHub("massachusetts", "columbia"), undefined);
+    assert.equal(getCityHub("missouri", "springfield"), undefined);
+    assert.equal(getCityHub("missouri", "columbia-mo"), undefined);
+    assert.equal(getCityHub("massachusetts", "springfield-ma"), undefined);
+    assert.equal(getCityHub("massachusetts", "springfieldma"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -707,6 +753,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("kentucky").map((city) => city.slug),
       ["bowling-green"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("missouri").map((city) => city.slug),
+      ["columbia"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("massachusetts").map((city) => city.slug),
+      ["springfield"],
     );
   });
 
@@ -834,9 +888,20 @@ describe("city hubs", () => {
         ?.value,
       "Mark Ramirez, NMLS #1192984.",
     );
+    assert.equal(
+      getCityHub("missouri", "columbia")?.license.find((row) => row.label === "Loan officer")?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("massachusetts", "springfield")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
     for (const [state, city] of [
       ["alabama", "mobile"],
       ["kentucky", "bowling-green"],
+      ["missouri", "columbia"],
+      ["massachusetts", "springfield"],
     ] as const) {
       const hub = getCityHub(state, city);
       assert.ok(hub);
@@ -1012,6 +1077,8 @@ describe("city hubs", () => {
       { state: "nevada", city: "reno" },
       { state: "alabama", city: "mobile" },
       { state: "kentucky", city: "bowling-green" },
+      { state: "missouri", city: "columbia" },
+      { state: "massachusetts", city: "springfield" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -1172,6 +1239,26 @@ describe("city hubs", () => {
     );
     assert.equal(kentuckyHtml.includes('href="/mortgage/kentucky/bowling-green"'), true);
     assert.equal(kentuckyHtml.includes("Cities in Kentucky"), true);
+    const missouri = getStateHub("missouri");
+    assert.ok(missouri);
+    const missouriHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: missouri,
+        cities: getLiveCityHubsForState("missouri"),
+      }),
+    );
+    assert.equal(missouriHtml.includes('href="/mortgage/missouri/columbia"'), true);
+    assert.equal(missouriHtml.includes("Cities in Missouri"), true);
+    const massachusetts = getStateHub("massachusetts");
+    assert.ok(massachusetts);
+    const massachusettsHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: massachusetts,
+        cities: getLiveCityHubsForState("massachusetts"),
+      }),
+    );
+    assert.equal(massachusettsHtml.includes('href="/mortgage/massachusetts/springfield"'), true);
+    assert.equal(massachusettsHtml.includes("Cities in Massachusetts"), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -1248,6 +1335,8 @@ describe("city hubs", () => {
         "bowling-green",
         "Illustrative Bowling Green neighborhood. AI-generated image.",
       ],
+      ["missouri", "columbia", "Illustrative Columbia neighborhood. AI-generated image."],
+      ["massachusetts", "springfield", "Illustrative Springfield neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1300,6 +1389,10 @@ describe("city hubs", () => {
     const bowlingGreen = getCityHub("kentucky", "bowling-green");
     assert.deepEqual(mobile?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(bowlingGreen?.hero.focal, { x: 58, y: 50 });
+    const columbia = getCityHub("missouri", "columbia");
+    const springfieldMa = getCityHub("massachusetts", "springfield");
+    assert.deepEqual(columbia?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(springfieldMa?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
