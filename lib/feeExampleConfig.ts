@@ -8,13 +8,13 @@ import { FLAT_ORIGINATION_FEE } from "./constants";
  * that zone is Saturday or Sunday and confirmedDate is the preceding Friday.
  * Weekday is taken from the Pacific date key, not the local clock. Edit this
  * file to update the day or the figures.
- * Figures confirmed 12/23/2026 from OptimalBlue production pricing on Vesta beta loan 1112344 (1a070f6a-1486-4608-a845-5e5d7f01086e); evidence /workspace/compliance/evidence/hla-pricing-2026-12-23/. Root Conv 30yr Fixed (DU & LPA) at 6.750%, 0 discount points: $300,000 on $428,572 at -0.387 pts (credit), quoted 7:52:57 AM PT (job e116c6b3-79e9-4337-942c-ca851cd4180d); $600,000 on $857,143 at -0.150 pts (credit), quoted 7:53:09 AM PT (job b119b585-56fd-4146-b9b6-b243294673ab); $832,750 on $1,189,643 at -0.150 pts (credit), quoted 7:53:19 AM PT (job fe6fb2ea-4219-444a-98c4-325a5cdb7ed5). APRs per Sentinel's recompute, APR fees unchanged.
+ * Figures confirmed 12/24/2026 from OptimalBlue production pricing on Vesta beta loan 1112344; evidence /workspace/compliance/evidence/hla-pricing-2026-12-24/. Conv 30yr Fixed at 6.750%, 0 discount points: $300,000 at -0.400 pts (credit), quoted 7:56:53 AM PT (job 040e6f18-1caa-4e50-b166-52983430e3d2); $600,000 at -0.163 pts (credit) (job 119700eb-09fe-4f5c-bf71-42ef7b850086); $832,750 at -0.163 pts (credit), quoted 7:57:13 AM PT (job b218243e-72e2-434c-a9f0-b85ce3a6c55f). Quotes 07:56:53–07:57:13 AM PT. APRs per Sentinel's recompute, APR fees unchanged.
  */
 export const feeExampleConfig = {
-  confirmedDate: "2026-12-23",
+  confirmedDate: "2026-12-24",
 
-  asOfDate: "12/23/2026",
-  asOfDateTime: "12/23/2026, 7:53 a.m. PT",
+  asOfDate: "12/24/2026",
+  asOfDateTime: "12/24/2026, 7:57 a.m. PT",
 
   flatOriginationFee: FLAT_ORIGINATION_FEE,
   sliderMin: 100_000,
