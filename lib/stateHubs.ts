@@ -96,12 +96,7 @@ export type StateHub = {
 
 export const NMLS_COMPANY = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381";
 export const NMLS_INDIVIDUAL = "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1192984";
-const FHFA_2026 =
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026";
-const FHFA_2027 =
-  "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027";
 export const FHFA_COUNTY = "https://www.fhfa.gov/data/conforming-loan-limit";
-const FHFA_CLL = "https://www.fhfa.gov/CLL";
 const HUD_LOOKUP = "https://entp.hud.gov/idapp/html/hicostlook.cfm";
 
 export function text(value: string): RichPart {
@@ -168,15 +163,6 @@ export const CALLBACK_MICROCOPY =
 
 export const TALK_MICROCOPY =
   "This page is general information. It is not a loan approval, a commitment to lend, or a promise of a closing date. United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Loan officer: Mark Ramirez, NMLS #1192984.";
-
-const loanLimitLinks: RichBlock = {
-  kind: "ul",
-  items: [
-    [external(FHFA_2026, "2026 announcement")],
-    [external(FHFA_2027, "2027 announcement")],
-    [external(FHFA_COUNTY, "County lists and map"), text(" and "), external(FHFA_CLL, "CLL page")],
-  ],
-};
 
 const stateHubs: StateHub[] = [
   {
@@ -411,7 +397,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -716,7 +701,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -1041,7 +1025,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
           {
             kind: "p",
@@ -1404,7 +1387,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -1725,7 +1707,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -2066,7 +2047,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -2391,7 +2371,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -2736,7 +2715,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -3080,7 +3058,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -3414,7 +3391,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -3750,7 +3726,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -4062,7 +4037,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -4396,7 +4370,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -4740,7 +4713,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -5068,7 +5040,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -5411,7 +5382,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -5757,7 +5727,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
           {
             kind: "p",
@@ -6134,7 +6103,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -6462,7 +6430,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
@@ -6789,7 +6756,6 @@ const stateHubs: StateHub[] = [
               ),
             ],
           },
-          loanLimitLinks,
           { kind: "lookups" },
         ],
       },
