@@ -255,6 +255,25 @@ const MASSHOUSING_LENDERS = "https://www.masshousing.com/buy-a-home/masshousing-
 const HAMPDEN_REGISTRY = "https://massrods.com/hampden/contact/";
 const MGL_64D_1 = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1";
 
+const GJ_SENTINEL_SALT_FLATS =
+  "https://www.gjsentinel.com/news/western_colorado/council-explores-approval-of-the-next-salt-flats-phase/article_46dad326-380a-4195-a3bd-2faeb3f55790.html";
+const REALTOR_GRAND_JUNCTION =
+  "https://www.realtor.com/local/market/colorado/mesa-county/grand-junction";
+const CHFA_FIRSTSTEP = "https://www.chfainfo.com/single-family-participating-lenders/chfa-firststep";
+const CHFA_FIRSTGEN = "https://www.chfainfo.com/homeownership/chfa-firstgeneration-program";
+const CHFA_DPA = "https://www.chfainfo.com/homeownership/down-payment-assistance";
+const MESA_RECORDING = "https://www.mesacounty.us/departments-and-services/clerk-and-recorder/recording";
+const CO_DOC_FEE = "https://arl.colorado.gov/chapter-4-assessment-math";
+const WVIR_SKYLINE_RIDGE =
+  "https://www.29news.com/2026/12/23/30-million-funding-secured-charlottesville-apartment-development/";
+const REALTOR_CHARLOTTESVILLE = "https://www.realtor.com/local/market/virginia/charlottesville";
+const VH_HOME_LOANS = "https://www.virginiahousing.com/homebuyers/home-loans";
+const VH_DPA_GRANT = "https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant";
+const VH_LENDERS = "https://www.virginiahousing.com/homebuyers/find-lender";
+const CVILLE_CIRCUIT_COURT = "https://www.charlottesville.gov/174/Charlottesville-Circuit-Court";
+const VA_GRANTOR_TAX = "https://law.lis.virginia.gov/vacode/title58.1/chapter31/section58.1-802/";
+const VA_RECORDATION_TAX = "https://law.lis.virginia.gov/vacode/title58.1/chapter8/section58.1-801/";
+
 const phone: RichPart = { kind: "phone" };
 
 export type CityHub = {
@@ -9283,6 +9302,640 @@ const springfieldMa: CityHub = {
   ],
 };
 
+const grandJunction: CityHub = {
+  live: true,
+  slug: "grand-junction",
+  stateSlug: "colorado",
+  stateCode: "CO",
+  stateName: "Colorado",
+  name: "Grand Junction",
+  title: "Grand Junction, Colorado home loans",
+  description:
+    "Grand Junction, CO home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Mesa County loan limits and local context.",
+  canonicalPath: cityHubPath("colorado", "grand-junction"),
+  h1: "Grand Junction home loans with HomeLoanAgents",
+  eyebrow: "Grand Junction, Colorado city guide",
+  indexLabel: "Grand Junction home loans",
+  indexSummary:
+    "The Salt Flats housing plans, Mesa County loan limits, CHFA program links, and closing and recording customs for Grand Junction buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Grand Junction area for a new job, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Grand Junction, how Mesa County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. Regulated by the Division of Real Estate. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Grand Junction area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/grandjunction-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Grand Junction neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Tan stucco ranch home with a covered front porch and stone accents, a row of ranch homes and cottonwood trees along a Grand Junction street, and red sandstone mesa cliffs in golden-hour light",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Colorado mortgage company registration",
+      text: "United Fidelity Funding Corp. is regulated by the Division of Real Estate.",
+    },
+    {
+      icon: "calendar",
+      title: "Salt Flats housing plans reviewed",
+      text: "The Daily Sentinel reported that the Grand Junction City Council reviewed plans on Dec. 14, 2026 for The Ascent, a proposed 144-unit phase of the Salt Flats housing development.",
+    },
+    {
+      icon: "map",
+      title: "Mesa County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Grand Junction-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("CO"),
+  faqTitle: "Grand Junction FAQs",
+  sections: [
+    workingWithSection("Colorado", "colorado"),
+    {
+      id: "salt-flats-plans",
+      heading: "Salt Flats housing plans: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Daily Sentinel reported that the Grand Junction City Council met on Monday, Dec. 14, 2026, to discuss the next phase of the Salt Flats housing development at 450 28 Road. The developer, Brikwell, presented The Ascent, a proposed phase of four three-story buildings with 144 apartments, along with an early childhood center planned at the entrance off 28 Road (",
+            ),
+            external(GJ_SENTINEL_SALT_FLATS, "The Daily Sentinel"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said there was no vote at the workshop, and that the developer said construction on The Ascent could start as soon as June 2027 if all proceeds as planned. It also described a tentative timeline for the wider Salt Flats development, which the developer described as 465 homes. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Housing projects like this can matter to people who live or work in the Grand Junction area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project or city decision.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Grand Junction area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which title company or closing agent will handle the closing. A loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Grand Junction neighborhoods, Mesa County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Grand Junction, Colorado has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Grand Junction is in Mesa County. FHFA's county list places Mesa County alone in its metro area, and Mesa County shows the baseline conforming limits for 2026 and 2027. A listing with a Grand Junction mailing address can fall outside the city limits or in unincorporated county land, which can change which services, taxes, and rules apply, so confirm the property county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Grand Junction-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Grand Junction housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Grand Junction market page, with key indicators as of December 2026, showed 1,056 active listings citywide in Grand Junction, and said homes in Grand Junction spend a median of 60 days on the market (",
+            ),
+            external(REALTOR_GRAND_JUNCTION, "Realtor.com, Grand Junction, CO"),
+            text(
+              "). These are citywide figures for Grand Junction, not Mesa County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Mesa County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Grand Junction is in Mesa County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Mesa County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Grand Junction area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Grand Junction purchase usually moves through the same steps as elsewhere in Colorado: a purchase contract, a title company or closing agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The Colorado Housing and Finance Authority (CHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized, including ",
+            ),
+            external(CHFA_FIRSTSTEP, "CHFA FirstStep"),
+            text(" and "),
+            external(CHFA_FIRSTGEN, "CHFA FirstGeneration"),
+            text(". CHFA also lists its "),
+            external(CHFA_DPA, "down payment assistance"),
+            text(
+              " options. HomeLoanAgents does not claim on this page to be a CHFA authorized lender. See the ",
+            ),
+            internal("/mortgage/colorado#programs", "Colorado programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Mesa County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Grand Junction"),
+    costSection(),
+    howSection("Grand Junction"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Mesa County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Colorado purchase typically closes with a title company or closing agent. After closing, the deed and the deed of trust are recorded with the clerk and recorder in the county where the property is located, which for Grand Junction is the ",
+            ),
+            external(MESA_RECORDING, "Mesa County Clerk and Recorder Recording Department"),
+            text(
+              " at 200 S. Spruce Street, Grand Junction, CO 81501. Colorado imposes a documentary fee when a deed or other instrument conveying real property is recorded, and the county clerk and recorder collects it; see the ",
+            ),
+            external(CO_DOC_FEE, "Colorado Assessors' Library documentary fee section"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/colorado#closing", "Colorado state guide"),
+            text(
+              ". Your title company or closing agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Salt Flats housing plans, Grand Junction and Mesa County, Grand Junction housing activity, and loan limits come from these sources, read on Dec. 25, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                GJ_SENTINEL_SALT_FLATS,
+                "The Daily Sentinel, Grand Junction City Council reviews the next Salt Flats housing phase",
+              ),
+            ],
+            [external(REALTOR_GRAND_JUNCTION, "Realtor.com, Grand Junction, CO housing market")],
+            [external(CHFA_FIRSTSTEP, "Colorado Housing and Finance Authority, CHFA FirstStep")],
+            [external(CHFA_FIRSTGEN, "Colorado Housing and Finance Authority, CHFA FirstGeneration")],
+            [external(CHFA_DPA, "Colorado Housing and Finance Authority, down payment assistance")],
+            [external(MESA_RECORDING, "Mesa County Clerk and Recorder, Recording Department")],
+            [external(CO_DOC_FEE, "Colorado Assessors' Library, documentary fee section")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Grand Junction"),
+  ],
+  faqs: [
+    {
+      q: "How is United Fidelity Funding Corp. regulated in Colorado?",
+      a: [
+        text(
+          "United Fidelity Funding Corp. holds a Mortgage Company Registration, NMLS #34381, and is regulated by the Division of Real Estate. Mark Ramirez, NMLS #1192984, is the loan officer. The full registration block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Grand Junction?",
+      a: [
+        text(
+          "Grand Junction is in Mesa County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Do the Salt Flats housing plans change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a housing project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Grand Junction area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Grand Junction property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const charlottesville: CityHub = {
+  live: true,
+  slug: "charlottesville",
+  stateSlug: "virginia",
+  stateCode: "VA",
+  stateName: "Virginia",
+  name: "Charlottesville",
+  title: "Charlottesville, Virginia home loans",
+  description:
+    "Charlottesville, VA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Local loan limits and local context.",
+  canonicalPath: cityHubPath("virginia", "charlottesville"),
+  h1: "Charlottesville home loans with HomeLoanAgents",
+  eyebrow: "Charlottesville, Virginia city guide",
+  indexLabel: "Charlottesville home loans",
+  indexSummary:
+    "The Skyline Ridge apartment funding news, Charlottesville loan limits, Virginia Housing program links, and closing and recording customs for Charlottesville buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Charlottesville area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Charlottesville, how loan limits work for the city and nearby Albemarle County, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Virginia Lender License from the Virginia State Corporation Commission. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Charlottesville area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/charlottesville-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Charlottesville neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Red brick colonial home with black shutters and a white columned portico, a row of brick and clapboard homes with front porches along a Charlottesville street lined with autumn trees, and the Blue Ridge Mountains in warm late-afternoon light",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "Virginia lender license",
+      text: "United Fidelity Funding Corp. holds a Virginia Lender License from the Virginia State Corporation Commission.",
+    },
+    {
+      icon: "calendar",
+      title: "Skyline Ridge apartment funding",
+      text: "29News reported on Dec. 23, 2026 that funding had been secured for Skyline Ridge, a planned 100-unit apartment building at 281 Colonnade Drive in Charlottesville.",
+    },
+    {
+      icon: "map",
+      title: "Charlottesville loan limits",
+      text: "Limits follow the property locality. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Charlottesville-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("VA"),
+  faqTitle: "Charlottesville FAQs",
+  sections: [
+    workingWithSection("Virginia", "virginia"),
+    {
+      id: "skyline-ridge",
+      heading: "Skyline Ridge apartments: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "29News reported on Dec. 23, 2026 that funding had been secured for a new apartment development in Charlottesville. The report said the real estate company Northmarq arranged a construction plan for a 100-unit apartment building called Skyline Ridge at 281 Colonnade Drive (",
+            ),
+            external(WVIR_SKYLINE_RIDGE, "29News"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the building is expected to be completed in spring 2028 and will have seven stories with a mix of studio, one-bedroom, and two-bedroom apartments. These are reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Housing projects like this can matter to people who live or work in the Charlottesville area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project or company.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Charlottesville area often start with the basics: documents for a new job or a move between states, the locality that sets the loan limit, and which settlement agent will handle the closing. A loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Charlottesville neighborhoods, Albemarle County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Charlottesville, Virginia has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Charlottesville is an independent city in Virginia, which means it is a separate locality from the counties around it and is not part of Albemarle County, which surrounds it. FHFA's county list places Charlottesville city and Albemarle County in the same metro area with Fluvanna, Greene, and Nelson counties, and all of them show the same conforming limits for 2026 and 2027. A listing with a Charlottesville mailing address can be in Albemarle County rather than in the city, which can change which services, taxes, and recording office apply, so confirm the property locality before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Condominiums, and some townhomes and planned communities, have associations. Dues and rules, and the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the association documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Charlottesville housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Charlottesville market page, with key indicators as of December 2026, showed 765 active listings citywide in Charlottesville, and said homes in Charlottesville spend a median of 64 days on the market (",
+            ),
+            external(REALTOR_CHARLOTTESVILLE, "Realtor.com, Charlottesville, VA"),
+            text(
+              "). These are citywide figures from that page, not county or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Charlottesville loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Charlottesville is an independent city, listed by FHFA as Charlottesville city. FHFA sets conforming loan limits by county or county equivalent for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Charlottesville city:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Charlottesville area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Charlottesville purchase usually moves through the same steps as elsewhere in Virginia: a purchase contract, a settlement agent, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Virginia Housing offers mortgage loans and down payment assistance through its lending partners, including ",
+            ),
+            external(VH_HOME_LOANS, "Virginia Housing home loans"),
+            text(" and the "),
+            external(VH_DPA_GRANT, "Down Payment Assistance Grant"),
+            text(". Virginia Housing also lists a way to "),
+            external(VH_LENDERS, "find a Virginia Housing lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a Virginia Housing lending partner. See the ",
+            ),
+            internal("/mortgage/virginia#programs", "Virginia programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in the Charlottesville area. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Charlottesville"),
+    costSection(),
+    howSection("Charlottesville"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Charlottesville",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Virginia residential purchase is commonly closed by a settlement agent, which may be a title company or an attorney. After closing, the deed and the deed of trust are recorded with the clerk of the circuit court where the property is located. For property in the City of Charlottesville, that is the clerk of the ",
+            ),
+            external(CVILLE_CIRCUIT_COURT, "City of Charlottesville Circuit Court"),
+            text(
+              ", whose Clerk's Office and Records Room are on the lower level of the Circuit Courthouse at 315 East High Street, Charlottesville, VA 22902. Property in Albemarle County is recorded with the Albemarle County Circuit Court clerk instead. Virginia imposes a grantor's tax on many deeds that convey real estate that is sold; see ",
+            ),
+            external(VA_GRANTOR_TAX, "Code of Virginia Section 58.1-802"),
+            text(
+              ". Virginia also levies a state recordation tax on deeds admitted to record, unless an exemption applies; see ",
+            ),
+            external(VA_RECORDATION_TAX, "Code of Virginia Section 58.1-801"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/virginia#closing", "Virginia state guide"),
+            text(
+              ". Your settlement agent can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Skyline Ridge apartment funding, Charlottesville and Albemarle County, Charlottesville housing activity, and loan limits come from these sources, read on Dec. 25, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                WVIR_SKYLINE_RIDGE,
+                "29News, funding secured for Charlottesville apartment development",
+              ),
+            ],
+            [external(REALTOR_CHARLOTTESVILLE, "Realtor.com, Charlottesville, VA housing market")],
+            [external(VH_HOME_LOANS, "Virginia Housing, home loans")],
+            [external(VH_DPA_GRANT, "Virginia Housing, Down Payment Assistance Grant")],
+            [external(VH_LENDERS, "Virginia Housing, find a lender")],
+            [external(CVILLE_CIRCUIT_COURT, "City of Charlottesville Circuit Court and Clerk's Office")],
+            [external(VA_GRANTOR_TAX, "Code of Virginia Section 58.1-802, grantor's tax")],
+            [external(VA_RECORDATION_TAX, "Code of Virginia Section 58.1-801, recordation tax")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Charlottesville"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold a Virginia lender license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds Virginia Lender License No. MC-7052 from the Virginia State Corporation Commission, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Charlottesville?",
+      a: [
+        text(
+          "Charlottesville is an independent city, listed by FHFA as Charlottesville city. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units, and Albemarle County shows the same figures. Limits follow the property locality and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Skyline Ridge apartment news change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a housing project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Charlottesville area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Charlottesville property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+
 const cityHubs: CityHub[] = [
   phoenix,
   tucson,
@@ -9311,6 +9964,8 @@ const cityHubs: CityHub[] = [
   bowlingGreen,
   columbia,
   springfieldMa,
+  grandJunction,
+  charlottesville,
 ];
 
 export function getLiveCityHubs(): CityHub[] {

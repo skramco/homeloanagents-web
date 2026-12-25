@@ -569,6 +569,45 @@ const FIXTURES: Fixture[] = [
       "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64D/Section1",
     ],
   },
+  {
+    state: "colorado",
+    city: "grand-junction",
+    stateName: "Colorado",
+    county: "Mesa",
+    licenseMarker: "Mortgage Company Registration, NMLS #34381. Regulated by the Division of Real Estate.",
+    forbiddenLo: "CO Mortgage Loan Originator License",
+    imageSlug: "grandjunction",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.gjsentinel.com/news/western_colorado/council-explores-approval-of-the-next-salt-flats-phase/article_46dad326-380a-4195-a3bd-2faeb3f55790.html",
+      "https://www.realtor.com/local/market/colorado/mesa-county/grand-junction",
+      "https://www.chfainfo.com/single-family-participating-lenders/chfa-firststep",
+      "https://www.chfainfo.com/homeownership/chfa-firstgeneration-program",
+      "https://www.chfainfo.com/homeownership/down-payment-assistance",
+      "https://www.mesacounty.us/departments-and-services/clerk-and-recorder/recording",
+      "https://arl.colorado.gov/chapter-4-assessment-math",
+    ],
+  },
+  {
+    state: "virginia",
+    city: "charlottesville",
+    stateName: "Virginia",
+    county: "Charlottesville city",
+    licenseMarker: "Virginia Lender License No. MC-7052",
+    forbiddenLo: "MLO-81360VA",
+    imageSlug: "charlottesville",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.29news.com/2026/12/23/30-million-funding-secured-charlottesville-apartment-development/",
+      "https://www.realtor.com/local/market/virginia/charlottesville",
+      "https://www.virginiahousing.com/homebuyers/home-loans",
+      "https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant",
+      "https://www.virginiahousing.com/homebuyers/find-lender",
+      "https://www.charlottesville.gov/174/Charlottesville-Circuit-Court",
+      "https://law.lis.virginia.gov/vacode/title58.1/chapter31/section58.1-802/",
+      "https://law.lis.virginia.gov/vacode/title58.1/chapter8/section58.1-801/",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -620,10 +659,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, Bowling Green, Columbia, and Springfield as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, Bowling Green, Columbia, Springfield, Grand Junction, and Charlottesville as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green", "columbia", "springfield"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green", "columbia", "springfield", "grand-junction", "charlottesville"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -698,6 +737,12 @@ describe("city hubs", () => {
     assert.equal(getCityHub("missouri", "columbia-mo"), undefined);
     assert.equal(getCityHub("massachusetts", "springfield-ma"), undefined);
     assert.equal(getCityHub("massachusetts", "springfieldma"), undefined);
+    assert.ok(getCityHub("colorado", "grand-junction"));
+    assert.ok(getCityHub("virginia", "charlottesville"));
+    assert.equal(getCityHub("virginia", "grand-junction"), undefined);
+    assert.equal(getCityHub("colorado", "charlottesville"), undefined);
+    assert.equal(getCityHub("colorado", "grandjunction"), undefined);
+    assert.equal(getCityHub("colorado", "grand-junction-co"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -761,6 +806,14 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("massachusetts").map((city) => city.slug),
       ["springfield"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("colorado").map((city) => city.slug),
+      ["grand-junction"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("virginia").map((city) => city.slug),
+      ["charlottesville"],
     );
   });
 
@@ -897,11 +950,23 @@ describe("city hubs", () => {
         ?.value,
       "Mark Ramirez, NMLS #1192984.",
     );
+    assert.equal(
+      getCityHub("colorado", "grand-junction")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("virginia", "charlottesville")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
     for (const [state, city] of [
       ["alabama", "mobile"],
       ["kentucky", "bowling-green"],
       ["missouri", "columbia"],
       ["massachusetts", "springfield"],
+      ["colorado", "grand-junction"],
+      ["virginia", "charlottesville"],
     ] as const) {
       const hub = getCityHub(state, city);
       assert.ok(hub);
@@ -1079,6 +1144,8 @@ describe("city hubs", () => {
       { state: "kentucky", city: "bowling-green" },
       { state: "missouri", city: "columbia" },
       { state: "massachusetts", city: "springfield" },
+      { state: "colorado", city: "grand-junction" },
+      { state: "virginia", city: "charlottesville" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -1259,6 +1326,26 @@ describe("city hubs", () => {
     );
     assert.equal(massachusettsHtml.includes('href="/mortgage/massachusetts/springfield"'), true);
     assert.equal(massachusettsHtml.includes("Cities in Massachusetts"), true);
+    const colorado = getStateHub("colorado");
+    assert.ok(colorado);
+    const coloradoHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: colorado,
+        cities: getLiveCityHubsForState("colorado"),
+      }),
+    );
+    assert.equal(coloradoHtml.includes('href="/mortgage/colorado/grand-junction"'), true);
+    assert.equal(coloradoHtml.includes("Cities in Colorado"), true);
+    const virginia = getStateHub("virginia");
+    assert.ok(virginia);
+    const virginiaHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: virginia,
+        cities: getLiveCityHubsForState("virginia"),
+      }),
+    );
+    assert.equal(virginiaHtml.includes('href="/mortgage/virginia/charlottesville"'), true);
+    assert.equal(virginiaHtml.includes("Cities in Virginia"), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -1337,6 +1424,8 @@ describe("city hubs", () => {
       ],
       ["missouri", "columbia", "Illustrative Columbia neighborhood. AI-generated image."],
       ["massachusetts", "springfield", "Illustrative Springfield neighborhood. AI-generated image."],
+      ["colorado", "grand-junction", "Illustrative Grand Junction neighborhood. AI-generated image."],
+      ["virginia", "charlottesville", "Illustrative Charlottesville neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1393,6 +1482,10 @@ describe("city hubs", () => {
     const springfieldMa = getCityHub("massachusetts", "springfield");
     assert.deepEqual(columbia?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(springfieldMa?.hero.focal, { x: 58, y: 50 });
+    const grandJunction = getCityHub("colorado", "grand-junction");
+    const charlottesville = getCityHub("virginia", "charlottesville");
+    assert.deepEqual(grandJunction?.hero.focal, { x: 58, y: 50 });
+    assert.deepEqual(charlottesville?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
