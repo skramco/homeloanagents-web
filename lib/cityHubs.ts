@@ -274,6 +274,20 @@ const CVILLE_CIRCUIT_COURT = "https://www.charlottesville.gov/174/Charlottesvill
 const VA_GRANTOR_TAX = "https://law.lis.virginia.gov/vacode/title58.1/chapter31/section58.1-802/";
 const VA_RECORDATION_TAX = "https://law.lis.virginia.gov/vacode/title58.1/chapter8/section58.1-801/";
 
+const PATCH_PRINCETON_MASTER_PLAN =
+  "https://patch.com/new-jersey/princeton/princeton-master-plan-wins-2026-statewide-planning-award";
+const REALTOR_PRINCETON = "https://www.realtor.com/local/market/new-jersey/mercer-county/princeton";
+const NJHMFA_HOMEBUYERS = "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/homebuyers/";
+const NJHMFA_LENDERS = "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/lender/";
+const MERCER_CLERK_RECORDS = "https://records.mercercounty.org/RecordsNG_Search/";
+const NJ_REALTY_TRANSFER = "https://nj.gov/treasury/taxation/realty.shtml";
+
+const HCD_SACRAMENTO_HOMES =
+  "https://www.hcd.ca.gov/about-hcd/newsroom/sacramento-builds-300-homes-seniors-and-people-exiting-homelessness";
+const REALTOR_SACRAMENTO =
+  "https://www.realtor.com/local/market/california/sacramento-county/sacramento";
+const SACRAMENTO_CLERK_RECORDER = "https://ccr.saccounty.gov/";
+
 const phone: RichPart = { kind: "phone" };
 
 export type CityHub = {
@@ -9935,6 +9949,641 @@ const charlottesville: CityHub = {
   ],
 };
 
+const princeton: CityHub = {
+  live: true,
+  slug: "princeton",
+  stateSlug: "new-jersey",
+  stateCode: "NJ",
+  stateName: "New Jersey",
+  name: "Princeton",
+  title: "Princeton, New Jersey home loans",
+  description:
+    "Princeton, NJ home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Mercer County loan limits and local context.",
+  canonicalPath: cityHubPath("new-jersey", "princeton"),
+  h1: "Princeton home loans with HomeLoanAgents",
+  eyebrow: "Princeton, New Jersey city guide",
+  indexLabel: "Princeton home loans",
+  indexSummary:
+    "The Princeton Master Plan planning award news, Mercer County loan limits, NJHMFA program links, and closing and recording customs for Princeton buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Princeton area for a new job or school, buying a first home in one of the town's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Princeton, how loan limits work for Mercer County, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. holds a Residential Mortgage Lender License from the N.J. Department of Banking and Insurance. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Princeton area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/princeton-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Princeton neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Fieldstone colonial home with black shutters and a white columned porch, a row of brick and stone homes with front porches behind a low stone wall and black iron fence along a Princeton sidewalk, with bare winter trees and a light dusting of snow",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "New Jersey residential mortgage lender license",
+      text: "United Fidelity Funding Corp. holds a Residential Mortgage Lender License from the N.J. Department of Banking and Insurance.",
+    },
+    {
+      icon: "calendar",
+      title: "Princeton Master Plan award",
+      text: "Patch reported on Dec. 23, 2026 that Princeton's Master Plan, which recommends zoning changes to allow more types of housing, won a 2026 statewide planning award.",
+    },
+    {
+      icon: "map",
+      title: "Mercer County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Princeton-area borrowers buy a home or refinance one.",
+    },
+  ],
+  license: hubLicenseCard("NJ"),
+  faqTitle: "Princeton FAQs",
+  sections: [
+    workingWithSection("New Jersey", "new-jersey"),
+    {
+      id: "master-plan-award",
+      heading: "Princeton Master Plan award: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Patch reported on Dec. 23, 2026 that Princeton's Master Plan, which calls for zoning changes to allow more duplexes, townhouses, and other smaller homes, has won a statewide planning award. The New Jersey Chapter of the American Planning Association gave its 2026 Comprehensive Planning Award to the municipality and its consultant for the Princeton Master Plan and Reexamination Report, the town announced Dec. 22 (",
+            ),
+            external(PATCH_PRINCETON_MASTER_PLAN, "Patch"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report said the plan recommends revising zoning rules to allow more missing-middle housing, including duplexes, triplexes, fourplexes, townhouses, and courtyard apartments, and that a draft of the town's single land use code is expected in late 2027. These are recommendations and reported plans, and plans can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Planning news like this can matter to people who live or work in the Princeton area, but it does not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any plan or organization.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Princeton area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which attorney or title company will handle the closing. A loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Princeton neighborhoods, Mercer County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Princeton, New Jersey has residential neighborhoods across the municipality. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Princeton is a municipality in Mercer County, New Jersey. FHFA's county list places Mercer County in its own metro area, and Mercer County shows the baseline conforming limits for 2026 and 2027. A listing with a Princeton mailing address can be in a neighboring municipality or county, which can change which services, taxes, and recording office apply, so confirm the property municipality and county before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Condominiums, and some townhomes and planned communities, have associations. Dues and rules, and the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the association documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Princeton housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Princeton market page, with key indicators as of December 2026, showed 126 active listings citywide in Princeton, and said homes in Princeton spend a median of 71 days on the market (",
+            ),
+            external(REALTOR_PRINCETON, "Realtor.com, Princeton, NJ"),
+            text(
+              "). These are citywide figures from that page, not county or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Mercer County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Princeton is in Mercer County, New Jersey. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Mercer County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Princeton area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Princeton purchase usually moves through the same steps as elsewhere in New Jersey: a purchase contract, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The New Jersey Housing and Mortgage Finance Agency (NJHMFA) offers first-mortgage and down payment assistance programs for qualified first-time homebuyers through participating lenders; see ",
+            ),
+            external(NJHMFA_HOMEBUYERS, "NJHMFA homebuyer programs"),
+            text(". NJHMFA also lists a way to "),
+            external(NJHMFA_LENDERS, "find an NJHMFA lender"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be an NJHMFA participating lender. See the ",
+            ),
+            internal("/mortgage/new-jersey#programs", "New Jersey programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local municipal, county, and nonprofit programs may also exist in the Princeton area. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Princeton"),
+    costSection(),
+    howSection("Princeton"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Mercer County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A New Jersey residential purchase may close with an attorney or a title company, depending on local custom. After closing, the deed and the mortgage are recorded with the county recording officer. For property in Mercer County, that is the ",
+            ),
+            external(MERCER_CLERK_RECORDS, "Mercer County Clerk"),
+            text(
+              ", whose office keeps the county's official land records and offers an online public record search. New Jersey imposes a realty transfer fee on the seller for recording a deed, unless an exemption applies; see the ",
+            ),
+            external(NJ_REALTY_TRANSFER, "New Jersey Division of Taxation realty transfer fee page"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom; see the ",
+            ),
+            internal("/mortgage/new-jersey#closing", "New Jersey state guide"),
+            text(
+              ". Your attorney or title company can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Princeton Master Plan award, Princeton and Mercer County, Princeton housing activity, and loan limits come from these sources, read on Dec. 26, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                PATCH_PRINCETON_MASTER_PLAN,
+                "Patch, Princeton wins NJ planning award for Master Plan",
+              ),
+            ],
+            [external(REALTOR_PRINCETON, "Realtor.com, Princeton, NJ housing market")],
+            [external(NJHMFA_HOMEBUYERS, "NJHMFA, homebuyer programs")],
+            [external(NJHMFA_LENDERS, "NJHMFA, find a lender")],
+            [external(MERCER_CLERK_RECORDS, "Mercer County Clerk, online public record search")],
+            [external(NJ_REALTY_TRANSFER, "New Jersey Division of Taxation, realty transfer fee")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Princeton"),
+  ],
+  faqs: [
+    {
+      q: "Does United Fidelity Funding Corp. hold a New Jersey residential mortgage lender license?",
+      a: [
+        text(
+          "Yes. United Fidelity Funding Corp. holds a Residential Mortgage Lender License from the N.J. Department of Banking and Insurance, NMLS #34381. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Princeton?",
+      a: [
+        text(
+          "Princeton is in Mercer County, New Jersey. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Princeton Master Plan award news change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a local plan or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Princeton area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Princeton property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
+const sacramento: CityHub = {
+  live: true,
+  slug: "sacramento",
+  stateSlug: "california",
+  stateCode: "CA",
+  stateName: "California",
+  name: "Sacramento",
+  title: "Sacramento, California home loans",
+  description:
+    "Sacramento, CA home loan guide from United Fidelity Funding Corp. d/b/a HomeLoanAgents, NMLS #34381. Sacramento County loan limits and local context.",
+  canonicalPath: cityHubPath("california", "sacramento"),
+  h1: "Sacramento home loans with HomeLoanAgents",
+  eyebrow: "Sacramento, California city guide",
+  indexLabel: "Sacramento home loans",
+  indexSummary:
+    "The Sacramento affordable housing grand openings, Sacramento County loan limits, CalHFA program links, and closing and recording customs for Sacramento buyers and homeowners.",
+  intro:
+    "Maybe you are moving to the Sacramento area for a new job or school, buying a first home in one of the city's neighborhoods, or thinking about a refinance after years in the same house. This guide covers what is happening in Sacramento, how Sacramento County loan limits work, and what to confirm before you start.",
+  lead: [
+    text(
+      "HomeLoanAgents is the name United Fidelity Funding Corp. uses for this site. The company NMLS ID is 34381. United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law. Loans made or arranged pursuant to a California Financing Law license. Loan officer: Mark Ramirez, NMLS #1192984. If you are buying a home in the Sacramento area or refinancing one, you can call ",
+    ),
+    phone,
+    text(" anytime, send a text or email, or start on our "),
+    internal(APPLY_URL, "Get started"),
+    text(` page. ${CALLBACK_MICROCOPY}`),
+  ],
+  hero: {
+    base: "/images/cities/sacramento-hero",
+    focal: { x: 58, y: 50 },
+    credit: "Illustrative Sacramento neighborhood. AI-generated image.",
+    source: { kind: "generated", license: "Generated for HomeLoanAgents" },
+    alt: "Craftsman bungalow with a covered front porch on stone piers, a row of Craftsman and stucco homes with green lawns and hedges, and a canopy of mature shade trees along a Sacramento street in warm late-afternoon sunlight",
+  },
+  highlights: [
+    {
+      icon: "shield",
+      title: "California Financing Law license",
+      text: "United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law.",
+    },
+    {
+      icon: "calendar",
+      title: "Sacramento affordable housing openings",
+      text: "California HCD reported on Dec. 17, 2026 that the Sacramento region recently celebrated the grand opening of several affordable housing communities for seniors and people exiting homelessness.",
+    },
+    {
+      icon: "map",
+      title: "Sacramento County loan limits",
+      text: "Limits follow the property county. See the FHFA figures below.",
+    },
+    {
+      icon: "key",
+      title: "Purchase and refinance",
+      text: "We help Sacramento-area borrowers buy a home or refinance one.",
+    },
+  ],
+  // State hub keeps the California MLO license number. City pages stay NMLS-only.
+  license: hubLicenseCard("CA").map((row) =>
+    row.label === "Loan officer" ? { ...row, value: "Mark Ramirez, NMLS #1192984." } : row,
+  ),
+  faqTitle: "Sacramento FAQs",
+  sections: [
+    workingWithSection("California", "california"),
+    {
+      id: "affordable-housing-openings",
+      heading: "Sacramento affordable housing openings: what is happening",
+      icon: "calendar",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The California Department of Housing and Community Development (HCD) reported on Dec. 17, 2026 that the Sacramento region recently celebrated the grand opening of multiple affordable housing communities for seniors and people exiting homelessness. HCD said the County and City of Sacramento, which both hold HCD's Prohousing Designation, welcomed another 301 affordable homes, with more on the way (",
+            ),
+            external(HCD_SACRAMENTO_HOMES, "California HCD"),
+            text(")."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The report described four communities: Northview Pointe in northern Sacramento, Hope Landing in the Arden-Arcade area, Powell's Landing, and Glendon, a senior community built on two formerly vacant lots. These are reported openings of rental communities, and plans for future homes can change. We are not forecasting them.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "What can that mean for a home loan? Housing projects like this can matter to people who live or work in the Sacramento area, but they do not tell you what any home will cost, what a lender will offer you, or how long a loan will take. We do not predict home prices, interest rates, or availability, and this page is not an endorsement of any project or organization.",
+            ),
+          ],
+        },
+      ],
+      highlight: {
+        label: "Relocating for work?",
+        text: "Buyers moving to the Sacramento area often start with the basics: documents for a new job or a move between states, the property county that sets the loan limit, and which escrow holder will handle the closing. A licensed loan officer can walk through these with you. We do not promise an approval or a closing date.",
+      },
+    },
+    {
+      id: "neighborhoods",
+      heading: "Sacramento neighborhoods, Sacramento County, and what to confirm",
+      icon: "map",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Sacramento, California has residential neighborhoods across the city. This is not a ranking or a description of any area.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Sacramento is in Sacramento County; Realtor.com's Sacramento market page describes Sacramento as being in Sacramento County. FHFA's county list places Sacramento County in the same metro area as El Dorado, Placer, and Yolo counties. A listing with a Sacramento mailing address can fall outside the city limits, in unincorporated county areas such as Arden-Arcade, or in a neighboring city, which can change which services, taxes, and rules apply, so confirm the property location before you rely on a loan limit or a quote.",
+            ),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Many Sacramento-area communities have homeowners associations. Dues and rules, and for condominiums and some townhomes the association's financial and insurance documents, can affect your monthly cost and which loans are available, so ask for the HOA documents early.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "market",
+      heading: "Sacramento housing snapshot",
+      icon: "coins",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Realtor.com's Sacramento market page, with key indicators as of December 2026, showed 2,419 active listings citywide in Sacramento, and said homes in Sacramento spend a median of 47 days on the market (",
+            ),
+            external(REALTOR_SACRAMENTO, "Realtor.com, Sacramento, CA"),
+            text(
+              "). These are citywide figures for Sacramento, not Sacramento County or metro figures. That is one source's snapshot for one month, and the numbers change. We do not predict prices, and this page cannot tell you whether it is a good time to buy or refinance. Your agent can show you current listings, and a loan officer can walk through what a payment might look like on a specific home.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      heading: "Sacramento County loan limits",
+      icon: "map",
+      blocks: countyLimitBlocks(
+        "Sacramento is in Sacramento County. FHFA sets conforming loan limits by county for loans that Fannie Mae and Freddie Mac acquire in a given calendar year. FHFA's county lists show these limits for Sacramento County:",
+      ),
+    },
+    {
+      id: "buying",
+      heading: "Buying a home in the Sacramento area",
+      icon: "key",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "A Sacramento purchase usually moves through the same steps as elsewhere in California: a purchase contract, an escrow holder, a loan application and underwriting, an appraisal, and closing. Our ",
+            ),
+            internal("/buy/pre-approval", "pre-approval guide"),
+            text(" and "),
+            internal("/learn/mortgage-process", "mortgage process guide"),
+            text(" explain each step, and first-time buyers can start with the "),
+            internal("/buy/first-time-homebuyers", "first-time buyer guide"),
+            text("."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The California Housing Finance Agency (CalHFA) offers first-mortgage and down payment assistance programs through lenders it has authorized, including the ",
+            ),
+            external(CALHFA_MYHOME, "MyHome Assistance Program"),
+            text(" and "),
+            external(CALHFA_DREAM, "California Dream For All"),
+            text(". CalHFA lists its "),
+            external(CALHFA_PROGRAMS, "homebuyer loan programs"),
+            text(" and explains borrower eligibility, including its "),
+            external(CALHFA_BORROWER, "first-time homebuyer definition"),
+            text(
+              ". HomeLoanAgents does not claim on this page to be a CalHFA-authorized lender. See the ",
+            ),
+            internal("/mortgage/california#programs", "California programs section"),
+            text(" for the official links, and check each program's rules and lender list yourself."),
+          ],
+        },
+        {
+          kind: "p",
+          parts: [
+            text(
+              "Local city, county, and nonprofit programs may also exist in Sacramento County. This page does not list them, and we are not connected to any of them.",
+            ),
+          ],
+        },
+      ],
+    },
+    refinanceSection("Sacramento"),
+    costSection(),
+    howSection("Sacramento"),
+    {
+      id: "closing",
+      heading: "Closing and recording in Sacramento County",
+      icon: "stamp",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "California purchases typically close through an escrow holder, often a licensed escrow company or a title company offering escrow services, rather than a required attorney closing; the California Department of Real Estate publishes a ",
+            ),
+            external(DRE_RE23, "consumer pamphlet on the escrow process (RE 23)"),
+            text(
+              ". After closing, the deed is recorded with the county recorder in the county where the property is located, which for Sacramento is the ",
+            ),
+            external(SACRAMENTO_CLERK_RECORDER, "Sacramento County Clerk/Recorder"),
+            text(
+              ", whose office handles recording documents and preserves the county's official archive of recorded documents. California counties may impose a documentary transfer tax when a deed is recorded, and some cities add their own transfer tax; the statutory framework is in ",
+            ),
+            external(RTC_11911, "Revenue and Taxation Code section 11911"),
+            text(
+              ". This page does not quote a fee or a tax amount. Who pays which charge is set by the purchase contract and local custom, and it can vary by county; see the ",
+            ),
+            internal("/mortgage/california#closing", "California state guide"),
+            text(
+              ". Your escrow officer or the county recorder can confirm what applies to a specific property, and your Closing Disclosure lists the charges for your loan.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: "sources",
+      heading: "Sources and dates",
+      icon: "search",
+      blocks: [
+        {
+          kind: "p",
+          parts: [
+            text(
+              "The facts above about the Sacramento affordable housing openings, Sacramento and Sacramento County, Sacramento housing activity, and loan limits come from these sources, read on Dec. 26, 2026. They can change, and they are not a promise or a prediction by HomeLoanAgents.",
+            ),
+          ],
+        },
+        {
+          kind: "ul",
+          items: [
+            [
+              external(
+                HCD_SACRAMENTO_HOMES,
+                "California HCD, Sacramento builds homes for seniors and people exiting homelessness",
+              ),
+            ],
+            [external(REALTOR_SACRAMENTO, "Realtor.com, Sacramento, CA housing market")],
+            [external(CALHFA_PROGRAMS, "CalHFA, homebuyer loan programs")],
+            [external(CALHFA_MYHOME, "CalHFA, MyHome Assistance Program")],
+            [external(CALHFA_DREAM, "CalHFA, California Dream For All")],
+            [external(SACRAMENTO_CLERK_RECORDER, "Sacramento County Clerk/Recorder")],
+            [external(DRE_RE23, "California Department of Real Estate, escrow process pamphlet (RE 23)")],
+            [external(RTC_11911, "California Revenue and Taxation Code section 11911")],
+            [external(FHFA_COUNTY, "FHFA county loan limit lists")],
+          ],
+        },
+      ],
+    },
+    talkSection("Sacramento"),
+  ],
+  faqs: [
+    {
+      q: "Is HomeLoanAgents licensed to originate mortgages in Sacramento?",
+      a: [
+        text(
+          "Yes, in California. United Fidelity Funding Corp. is licensed by the California Department of Financial Protection and Innovation under the California Financing Law, License No. 603J733, NMLS #34381. Loans made or arranged pursuant to a California Financing Law license. Mark Ramirez, NMLS #1192984, is the loan officer. The full license block is on our Licensing and disclosures page. Confirm records on NMLS Consumer Access.",
+        ),
+      ],
+    },
+    {
+      q: "What is the conforming loan limit in Sacramento?",
+      a: [
+        text(
+          "Sacramento is in Sacramento County. FHFA's county lists show a one-unit limit of $832,750 for 2026 and $855,400 for 2027, with higher limits for two to four units. Limits follow the property county and change by year, and a loan limit is not a promise that a loan is available to you.",
+        ),
+      ],
+    },
+    {
+      q: "Does the Sacramento affordable housing news change what I can borrow?",
+      a: [
+        text(
+          "No. What you can borrow and the terms you are offered depend on your income, assets, credit, the property, and underwriting. News about a housing project or an employer does not change your file, and we do not promise an approval.",
+        ),
+      ],
+    },
+    {
+      q: "I am relocating to the Sacramento area for a job. Can I start before I arrive?",
+      a: [
+        text(
+          "You can call or use the Get started page from anywhere. A licensed loan officer can walk through what a purchase usually needs, such as income documents for a new role. Timing and approval are not promised.",
+        ),
+      ],
+    },
+    { q: "What does HomeLoanAgents charge?", a: feeFaq() },
+    {
+      q: "Can I call with questions about a Sacramento property?",
+      a: [
+        text("Yes. Call "),
+        phone,
+        text(
+          " anytime, or text or email, or use the Get started page. We do not promise a live conversation or a callback on a set timeline.",
+        ),
+      ],
+    },
+  ],
+};
+
 
 const cityHubs: CityHub[] = [
   phoenix,
@@ -9966,6 +10615,8 @@ const cityHubs: CityHub[] = [
   springfieldMa,
   grandJunction,
   charlottesville,
+  princeton,
+  sacramento,
 ];
 
 export function getLiveCityHubs(): CityHub[] {
