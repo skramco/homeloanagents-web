@@ -608,6 +608,45 @@ const FIXTURES: Fixture[] = [
       "https://law.lis.virginia.gov/vacode/title58.1/chapter8/section58.1-801/",
     ],
   },
+  {
+    state: "new-jersey",
+    city: "princeton",
+    stateName: "New Jersey",
+    county: "Mercer",
+    licenseMarker: "Residential Mortgage Lender License, NMLS #34381",
+    forbiddenLo: "NJ Mortgage Loan Originator License",
+    imageSlug: "princeton",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://patch.com/new-jersey/princeton/princeton-master-plan-wins-2026-statewide-planning-award",
+      "https://www.realtor.com/local/market/new-jersey/mercer-county/princeton",
+      "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/homebuyers/",
+      "https://www.nj.gov/dca/hmfa/homebuyers-and-renters/lender/",
+      "https://records.mercercounty.org/RecordsNG_Search/",
+      "https://nj.gov/treasury/taxation/realty.shtml",
+    ],
+  },
+  {
+    state: "california",
+    city: "sacramento",
+    stateName: "California",
+    county: "Sacramento",
+    licenseMarker: "California Financing Law License No. 603J733",
+    forbiddenLo: "CA Mortgage Loan Originator License",
+    imageSlug: "sacramento",
+    hrefs: [
+      ...FHFA_HREFS,
+      "https://www.hcd.ca.gov/about-hcd/newsroom/sacramento-builds-300-homes-seniors-and-people-exiting-homelessness",
+      "https://www.realtor.com/local/market/california/sacramento-county/sacramento",
+      "https://www.calhfa.ca.gov/homebuyer/programs/index.htm",
+      "https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm",
+      "https://www.calhfa.ca.gov/dream/",
+      "https://www.calhfa.ca.gov/homebuyer/borrower.htm",
+      "https://ccr.saccounty.gov/",
+      "https://www.dre.ca.gov/files/pdf/re23.pdf",
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911",
+    ],
+  },
 ];
 
 function partsOf(city: CityHub): RichPart[] {
@@ -659,10 +698,10 @@ function assertImages(city: CityHub, imageSlug = city.slug) {
 }
 
 describe("city hubs", () => {
-  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, Bowling Green, Columbia, Springfield, Grand Junction, and Charlottesville as the live city hubs", () => {
+  it("returns Phoenix, Tucson, Boise, Spokane, Sioux Falls, Eau Claire, Bend, Fort Wayne, Henderson, McKinney, Lakeland, Madison, Medford, Champaign, Bloomington, Fresno, Gainesville, Coeur d'Alene, Flagstaff, Bellingham, Rapid City, Naperville, Reno, Mobile, Bowling Green, Columbia, Springfield, Grand Junction, Charlottesville, Princeton, and Sacramento as the live city hubs", () => {
     assert.deepEqual(
       getLiveCityHubs().map((city) => city.slug),
-      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green", "columbia", "springfield", "grand-junction", "charlottesville"],
+      ["phoenix", "tucson", "boise", "spokane", "sioux-falls", "eau-claire", "bend", "fort-wayne", "henderson", "mckinney", "lakeland", "madison", "medford", "champaign", "bloomington", "fresno", "gainesville", "coeur-dalene", "flagstaff", "bellingham", "rapid-city", "naperville", "reno", "mobile", "bowling-green", "columbia", "springfield", "grand-junction", "charlottesville", "princeton", "sacramento"],
     );
     assert.ok(getCityHub("arizona", "phoenix"));
     assert.ok(getCityHub("arizona", "tucson"));
@@ -743,6 +782,12 @@ describe("city hubs", () => {
     assert.equal(getCityHub("colorado", "charlottesville"), undefined);
     assert.equal(getCityHub("colorado", "grandjunction"), undefined);
     assert.equal(getCityHub("colorado", "grand-junction-co"), undefined);
+    assert.ok(getCityHub("new-jersey", "princeton"));
+    assert.equal(getCityHub("new-jersey", "princeton-nj"), undefined);
+    assert.equal(getCityHub("virginia", "princeton"), undefined);
+    assert.ok(getCityHub("california", "sacramento"));
+    assert.equal(getCityHub("california", "sacramento-ca"), undefined);
+    assert.equal(getCityHub("new-jersey", "sacramento"), undefined);
     assert.deepEqual(
       getLiveCityHubsForState("arizona").map((city) => city.slug),
       ["phoenix", "tucson", "flagstaff"],
@@ -789,7 +834,7 @@ describe("city hubs", () => {
     );
     assert.deepEqual(
       getLiveCityHubsForState("california").map((city) => city.slug),
-      ["fresno"],
+      ["fresno", "sacramento"],
     );
     assert.deepEqual(
       getLiveCityHubsForState("alabama").map((city) => city.slug),
@@ -814,6 +859,10 @@ describe("city hubs", () => {
     assert.deepEqual(
       getLiveCityHubsForState("virginia").map((city) => city.slug),
       ["charlottesville"],
+    );
+    assert.deepEqual(
+      getLiveCityHubsForState("new-jersey").map((city) => city.slug),
+      ["princeton"],
     );
   });
 
@@ -960,6 +1009,16 @@ describe("city hubs", () => {
         ?.value,
       "Mark Ramirez, NMLS #1192984.",
     );
+    assert.equal(
+      getCityHub("new-jersey", "princeton")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
+    assert.equal(
+      getCityHub("california", "sacramento")?.license.find((row) => row.label === "Loan officer")
+        ?.value,
+      "Mark Ramirez, NMLS #1192984.",
+    );
     for (const [state, city] of [
       ["alabama", "mobile"],
       ["kentucky", "bowling-green"],
@@ -967,6 +1026,7 @@ describe("city hubs", () => {
       ["massachusetts", "springfield"],
       ["colorado", "grand-junction"],
       ["virginia", "charlottesville"],
+      ["new-jersey", "princeton"],
     ] as const) {
       const hub = getCityHub(state, city);
       assert.ok(hub);
@@ -1146,6 +1206,8 @@ describe("city hubs", () => {
       { state: "massachusetts", city: "springfield" },
       { state: "colorado", city: "grand-junction" },
       { state: "virginia", city: "charlottesville" },
+      { state: "new-jersey", city: "princeton" },
+      { state: "california", city: "sacramento" },
     ];
     assert.deepEqual(generateStaticParams(), params);
     assert.deepEqual(cityStaticParams(), params);
@@ -1284,6 +1346,7 @@ describe("city hubs", () => {
       }),
     );
     assert.equal(californiaHtml.includes('href="/mortgage/california/fresno"'), true);
+    assert.equal(californiaHtml.includes('href="/mortgage/california/sacramento"'), true);
     assert.equal(californiaHtml.includes("Cities in California"), true);
     assert.equal(californiaHtml.includes('href="#cities"'), true);
     const alabama = getStateHub("alabama");
@@ -1346,6 +1409,16 @@ describe("city hubs", () => {
     );
     assert.equal(virginiaHtml.includes('href="/mortgage/virginia/charlottesville"'), true);
     assert.equal(virginiaHtml.includes("Cities in Virginia"), true);
+    const newJersey = getStateHub("new-jersey");
+    assert.ok(newJersey);
+    const newJerseyHtml = renderToStaticMarkup(
+      createElement(StateHubArticle, {
+        hub: newJersey,
+        cities: getLiveCityHubsForState("new-jersey"),
+      }),
+    );
+    assert.equal(newJerseyHtml.includes('href="/mortgage/new-jersey/princeton"'), true);
+    assert.equal(newJerseyHtml.includes("Cities in New Jersey"), true);
 
     for (const fixture of FIXTURES) {
       const city = getCityHub(fixture.state, fixture.city);
@@ -1426,6 +1499,8 @@ describe("city hubs", () => {
       ["massachusetts", "springfield", "Illustrative Springfield neighborhood. AI-generated image."],
       ["colorado", "grand-junction", "Illustrative Grand Junction neighborhood. AI-generated image."],
       ["virginia", "charlottesville", "Illustrative Charlottesville neighborhood. AI-generated image."],
+      ["new-jersey", "princeton", "Illustrative Princeton neighborhood. AI-generated image."],
+      ["california", "sacramento", "Illustrative Sacramento neighborhood. AI-generated image."],
     ] as const) {
       const city = getCityHub(pair[0], pair[1]);
       assert.ok(city);
@@ -1486,6 +1561,10 @@ describe("city hubs", () => {
     const charlottesville = getCityHub("virginia", "charlottesville");
     assert.deepEqual(grandJunction?.hero.focal, { x: 58, y: 50 });
     assert.deepEqual(charlottesville?.hero.focal, { x: 58, y: 50 });
+    const princeton = getCityHub("new-jersey", "princeton");
+    assert.deepEqual(princeton?.hero.focal, { x: 58, y: 50 });
+    const sacramento = getCityHub("california", "sacramento");
+    assert.deepEqual(sacramento?.hero.focal, { x: 58, y: 50 });
   });
 
   it("keeps temporary-authority wording off future cities in those states", () => {
